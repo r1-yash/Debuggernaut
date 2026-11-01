@@ -86,42 +86,68 @@ Two pull requests are merged and two are open and unmerged because the author ha
 
 ## Benchmark (work in progress)
 
-The benchmark is a separate offline evaluation harness in `benchmark/`, driven by the `--config` flow; it is not how the app is normally used. It configures 13 real GitHub issues, each with a held-out failing test patch that is applied before the run and must fail first. A fix counts only if the tests then pass. The model is a free DeepSeek model via Token Harbor.
+The benchmark is a separate offline evaluation harness in `benchmark/`, driven by the `--config` flow; it is not how the app is normally used. It configures 13 real GitHub issues. Each entry has a failing test patch that is applied to the repository before the run and must fail first. The patch is visible to the agent, which cannot modify it, and a fix counts only if the tests then pass. The model is a free DeepSeek model via Token Harbor. The agent can read the test patch, so this is not hidden-test evaluation.
 
 The benchmark is incomplete. The numbers below cover only the first 5 entries run, up to and including `mashumaro#184`: **3/5 resolved**.
 
 | Issue | Outcome | Reason |
 | --- | --- | --- |
-| `pyupgrade#936` | Resolved | The fix passed the held-out tests. |
-| `dynamic-yaml#28` | Resolved | The fix passed the held-out tests. |
-| `pymdown-extensions#2243` | Resolved | The fix passed the held-out tests. |
+| `pyupgrade#936` | Resolved | The fix passed the patched tests. |
+| `dynamic-yaml#28` | Resolved | The fix passed the patched tests. |
+| `pymdown-extensions#2243` | Resolved | The fix passed the patched tests. |
 | `sqlparse#763` | Not resolved | The model returned an empty or null fix for a 961-line rewrite. |
 | `mashumaro#184` | Not resolved | Fix generation was blocked because the input-size estimate exceeded the 120K limit; the estimator over-counted real usage by roughly 1.6x to 2.6x. |
 
 fixup_shaper_svg#2 and shtab#165 were also attempted afterwards and not resolved; the remaining 6 entries have not been run yet.
 
-- The first full run (0 of 13) happened before the exploration-loop fixes.
-- The token estimator over-counted and was replaced by a more accurate tokenizer afterwards; results were not rerun.
-- `sqlparse#763` and `mashumaro#184` were rerun after harness fixes, and the table shows the latest outcome.
-- The remaining entries are not failures, just not run yet. This section will be updated when the benchmark completes.
+### Notes on these numbers
 
-## Limitations
+The first full run (0 of 13) happened before the exploration-loop fixes. The token estimator over-counted real usage by roughly 1.6x to 2.6x, and a more accurate tokenizer was added later. fixup_shaper_svg#2 and mashumaro#184 have not been rerun since. `sqlparse#763` and `mashumaro#184` were rerun after harness fixes; the table shows the latest outcome. The remaining 6 entries are not failures, just not run yet, and this section will be updated when the benchmark completes.
 
-- Python repositories only. The agent produces a full-file rewrite, not a partial patch.
-- One issue is processed at a time; runs are not parallelized.
-- The Streamlit UI does not provide benchmark isolation, baseline validation, or run reports.
-- Tests are visible to the agent and protected from modification. This is not hidden-test evaluation.
-- Opening pull requests requires a `GITHUB_TOKEN` with permission to fork the repository and create a pull request.
+### Run records and statuses
+
+Each entry writes a JSON record to `runs/` as `<timestamp>_<owner>-<repository>_<issue>.json`. A record contains the repository, issue, commit, provider, model, status, failure class, reason, and error text, timing, attempt and LLM-call counts, token usage, applied test-patch paths, baseline and environment summaries, per-attempt details, and any PR URL. A run also writes `<timestamp>_benchmark_summary.json` with counts by status and the paths of the included reports.
+
+On resume, an entry is skipped when `runs/` has a record with the same repository, issue, commit, provider, model, and base-URL host and a status from the table below. `--retry-errored` makes `errored`, `could_not_install`, and `provider_unavailable` eligible to run again.
+
+| Status | Meaning |
+| --- | --- |
+| `success` | The fix passed the configured tests. |
+| `failed` | The agent did not produce a passing fix. |
+| `test_timeout` | An agent test command timed out. |
+| `context_too_large` | A request exceeded the configured input limit. |
+| `could_not_install` | The entry's environment could not be installed. |
+| `provider_unavailable` | The provider rejected a required feature or stayed unavailable. |
+| `errored` | Clone, checkout, baseline, or another setup step failed. |
 
 ## Project layout
 
 ```text
-main.py                 Benchmark and validation CLI
-streamlit_app.py        Streamlit UI
-benchmark/              Benchmark config, test patches, and tooling
+main.py                    Benchmark and validation CLI
+streamlit_app.py           Streamlit UI
+pyproject.toml             Project metadata and dependencies
 src/swe_agent/
-  agent/                Exploration, fixes, execution, diagnosis, PRs
-  ingestion/            Cloning and GitHub issue fetching
-  benchmark/            Environments, baseline checks, runner, reports
-tests/                  Test suite
+  llm.py                   Provider clients, retries, and usage accounting
+  agent/
+    loop.py                Propose, test, diagnose, and retry loop
+    fixer.py               Exploration tools and fix proposal
+    executor.py            Apply, test, and revert fixes
+    guardrails.py          Test-file and proposal guardrails
+    pr.py                  Fork, commit, push, and PR creation
+  ingestion/
+    clone.py               Repository cloning
+    issues.py              GitHub issue fetching
+  benchmark/
+    config.py              Config loading and validation
+    environment.py         Isolated per-entry environments
+    baseline.py            Baseline failure classification
+    test_patch.py          Test patch application
+    validate.py            Zero-LLM reproduction checks
+    runner.py              Entry lifecycle, resume, and statuses
+    reporting.py           Run records and summaries
+benchmark/
+  repos.json               Committed benchmark config
+  final_ids.txt            Selected benchmark entries
+  patches/                 Test patches used by the config
+  tools/                   Candidate builder and benchmark tooling
 ```

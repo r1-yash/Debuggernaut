@@ -73,36 +73,81 @@ A config maps `owner/repository` to an issue number, the full 40-character commi
 
 ## Results on a toy repo
 
-[`r1-yash/toy-bug-repo`](https://github.com/r1-yash/toy-bug-repo) contains four isolated single-file bugs, each with a pytest file and a GitHub issue. The agent solved 4/4 issues.
+[`r1-yash/toy-bug-repo`](https://github.com/r1-yash/toy-bug-repo) contains four isolated single-file bugs, each with a pytest file and a GitHub issue. The agent resolved all 4/4 issues, and all four pull requests have been merged.
 
-| Issue | File | Pull request |
-| --- | --- | --- |
-| #1 Senior discount not applied at exactly 65 | `calc.py` | [#5](https://github.com/r1-yash/toy-bug-repo/pull/5), merged |
-| #2 Multiline parser drops the final line | `parser.py` | [#7](https://github.com/r1-yash/toy-bug-repo/pull/7), open |
-| #3 `TypeError` when validating `None` | `validator.py` | [#8](https://github.com/r1-yash/toy-bug-repo/pull/8), open |
-| #4 Reorder check uses the wrong threshold | `inventory.py` | [#6](https://github.com/r1-yash/toy-bug-repo/pull/6), merged |
+| Issue | Outcome | File changed | Proposed solution |
+| --- | --- | --- | --- |
+| #1 Senior discount not applied at exactly 65 | Resolved ([PR #5](https://github.com/r1-yash/toy-bug-repo/pull/5), merged) | `calc.py` | Changed `age > 65` to `age >= 65` so customers aged exactly 65 receive the senior discount. |
+| #2 Multiline parser drops the final line | Resolved ([PR #7](https://github.com/r1-yash/toy-bug-repo/pull/7), merged) | `parser.py` | Removed the off-by-one iteration bug by processing every line returned by `splitlines()`, while retaining whitespace cleanup and empty-line filtering. |
+| #3 `TypeError` when validating `None` | Resolved ([PR #8](https://github.com/r1-yash/toy-bug-repo/pull/8), merged) | `validator.py` | Added explicit input validation: `None` raises `ValueError`, non-string values raise `TypeError`, and valid strings are checked for length and alphanumeric characters. |
+| #4 Reorder check uses the wrong threshold | Resolved ([PR #6](https://github.com/r1-yash/toy-bug-repo/pull/6), merged) | `inventory.py` | Corrected the condition from `stock_level > threshold` to `stock_level <= threshold`, triggering reordering when stock reaches or falls below the threshold. |
 
-Two pull requests are merged and two are open and unmerged because the author has not merged them yet. The open pull requests are not failures.
+## Benchmark
 
-## Benchmark (work in progress)
+The benchmark is a separate evaluation harness in `benchmark/`, driven by the `--config` flow. It is not the Streamlit UI workflow. Each candidate is pinned to the commit before the fix, its test patch is applied before the agent runs, and the baseline tests must fail before the agent starts. The agent can read the test patch but cannot modify it. A candidate is resolved only when the configured benchmark tests pass, not when the entire repository test suite passes; this is not hidden-test evaluation. The reported runs used a free DeepSeek model via Token Harbor.
 
-The benchmark is a separate offline evaluation harness in `benchmark/`, driven by the `--config` flow; it is not how the app is normally used. It configures 13 real GitHub issues. Each entry has a failing test patch that is applied to the repository before the run and must fail first. The patch is visible to the agent, which cannot modify it, and a fix counts only if the tests then pass. The model is a free DeepSeek model via Token Harbor. The agent can read the test patch, so this is not hidden-test evaluation.
+The Streamlit UI is the interactive workflow: it clones a repository's default branch, lets you select an open issue and a test command, runs one issue at a time, and can open a pull request. It does not use the benchmark's pinned commits, isolated environments, baseline gate, or run reports.
 
-The benchmark is incomplete. The numbers below cover only the first 5 entries run, up to and including `mashumaro#184`: **3/5 resolved**.
+### Dataset and candidate selection
+
+The candidates were sourced from [SWE-bench-Extra](https://huggingface.co/datasets/nebius/SWE-bench-extra), the `nebius/SWE-bench-extra` dataset hosted by Nebius on Hugging Face.
+
+`benchmark/tools/build_candidates.py` reads a pinned dataset revision and screens rows for Debuggernaut's Python-focused scope. It requires a Python test patch, exactly one modified Python source file (excluding test, documentation, and CI paths), a fix file that exists at the pinned base commit, and a pytest command derived from the test patch. It also requires a real GitHub issue closed by the corresponding fix PR, with a matching title, and excludes repositories with heavy or system-level test dependencies.
+
+The selected entries in `benchmark/final_ids.txt` and `benchmark/repos.json` pin the pre-fix commits and apply the chosen test patches so each failure is reproduced before the agent runs.
+
+Thirteen candidates were configured and selected. Twelve were evaluated. One configured candidate was omitted before evaluation because its repository contained C code and dependencies outside the Python-focused benchmark scope; it is not counted as a failure.
+
+Of the 12 attempted candidates, 6 succeeded, 5 failed for agent-related reasons, and 1 could not be installed because an infrastructure dependency download failed. The agent benchmark result is **6/11 resolved (54.5%)**, excluding the infrastructure failure from the agent success-rate denominator. Counting every attempted candidate gives **6/12 (50%)**; the extra non-pass in that denominator is the infrastructure failure.
+
+These results are test outcomes, not pull requests. The successful benchmark run records contain no PR URLs, and all six successful fixes passed the configured benchmark tests.
+
+### Successful candidates
+
+| Issue | Outcome | File changed | Proposed solution |
+| --- | --- | --- | --- |
+| `pyupgrade#936` | Resolved | `pyupgrade/_plugins/shlex_join.py` | Restricted the `shlex.join()` rewrite to joins using exactly a single-space separator, preventing incorrect rewrites for other separators. |
+| `dynamic-yaml#28` | Resolved | `dynamic_yaml/__init__.py` | Defaulted `sort_keys` to `False` using `kwargs.setdefault`, preserving insertion order while retaining explicit sorting support. |
+| `pymdown-extensions#2243` | Resolved | `pymdownx/keys.py` | Added link-context detection to prevent keyboard shortcut processing from modifying link and image URLs, including base64 data URIs. |
+| `pre-commit-hooks#1038` | Resolved | `pre_commit_hooks/pretty_format_json.py` | Changed an early `return 1` to `continue` so processing continues for subsequent files while preserving the non-zero failure status. |
+| `pyrsistent#280` | Resolved | `pyrsistent/_helpers.py` | Replaced an exact `dict` type check with `isinstance(o, dict)` so dictionary subclasses are recursively frozen. |
+| `towncrier#584` | Resolved | `src/towncrier/_builder.py` | Added a digit-only guard before integer conversion to avoid incorrectly interpreting non-numeric fragments as integer strings. |
+
+### Run metrics
+
+| Issue | Attempts | LLM calls | Input tokens | Output tokens | Total tokens |
+|---|---:|---:|---:|---:|---:|
+| `pyupgrade#936` | 1 | 6 | 41,008 | 5,744 | 46,752 |
+| `dynamic-yaml#28` | 1 | 11 | 89,059 | 5,197 | 94,256 |
+| `pymdown-extensions#2243` | 1 | 11 | 100,808 | 11,994 | 112,802 |
+| `pre-commit-hooks#1038` | 1 | 9 | 77,320 | 3,484 | 80,804 |
+| `pyrsistent#280` | 1 | 9 | 85,504 | 4,925 | 90,429 |
+| `towncrier#584` | 1 | 11 | 130,947 | 13,581 | 144,528 |
+| **Total** | **6** | **57** | **524,646** | **44,925** | **569,571** |
+
+These metrics cover only the six successful runs, not the total cost of the full benchmark.
+
+### Unsuccessful candidates
 
 | Issue | Outcome | Reason |
 | --- | --- | --- |
-| `pyupgrade#936` | Resolved | The fix passed the patched tests. |
-| `dynamic-yaml#28` | Resolved | The fix passed the patched tests. |
-| `pymdown-extensions#2243` | Resolved | The fix passed the patched tests. |
-| `sqlparse#763` | Not resolved | The model returned an empty or null fix for a 961-line rewrite. |
-| `mashumaro#184` | Not resolved | Fix generation was blocked because the input-size estimate exceeded the 120K limit; the estimator over-counted real usage by roughly 1.6x to 2.6x. |
+| `sqlparse#763` | Agent failure | Invalid proposal/schema responses; required proposal fields were missing. |
+| `mashumaro#184` | Agent failure | Localized code fragments were treated as full-file replacements, corrupting the target module. |
+| `shtab#165` | Agent failure | Malformed generated source and partial-file replacement caused syntax/import failures. |
+| `scitokens#192` | Agent failure | Repeated invalid proposal/schema responses; required fields were missing. |
+| `pyserde#435` | Agent failure | Malformed proposal output and incomplete full-file replacement caused syntax/name errors. |
+| `fixup_shaper_svg#2` | Infrastructure failure | Dependency installation failed because fetching pytest from PyPI timed out; this is not an agent reasoning failure. |
 
-fixup_shaper_svg#2 and shtab#165 were also attempted afterwards and not resolved; the remaining 6 entries have not been run yet.
+### Combined results
 
-### Notes on these numbers
+| Evaluation | Resolved |
+| --- | --- |
+| Toy repository | 4/4 |
+| Real-world benchmark, agent denominator | 6/11 |
+| Real-world benchmark, all attempted | 6/12 |
+| Combined, toy plus all attempted benchmark candidates | 10/16 (62.5%) |
 
-The first full run (0 of 13) happened before the exploration-loop fixes. The token estimator over-counted real usage by roughly 1.6x to 2.6x, and a more accurate tokenizer was added later. fixup_shaper_svg#2 and mashumaro#184 have not been rerun since. `sqlparse#763` and `mashumaro#184` were rerun after harness fixes; the table shows the latest outcome. The remaining 6 entries are not failures, just not run yet, and this section will be updated when the benchmark completes.
+The 10/16 figure combines the 4 toy-repo issues with all 12 attempted benchmark candidates, including the infrastructure failure. It aggregates two different evaluation sets and is not a single benchmark score.
 
 ### Run records and statuses
 

@@ -1,0 +1,313 @@
+{
+  "schema_version": 4,
+  "repository": "facelessuser/pymdown-extensions",
+  "issue": 2243,
+  "commit": "cf97b062b63675ace395955c16ef94968f4132a5",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "failed",
+  "failure_class": "agent",
+  "status_reason": "Model exhausted the repository tool-call limit without a final response.",
+  "error": "Model exhausted the repository tool-call limit without a final response.",
+  "started_at": "2026-10-26T13:13:14.904569+00:00",
+  "finished_at": "2026-10-26T13:14:16.610202+00:00",
+  "duration_seconds": 61.705634700000246,
+  "attempts": 0,
+  "llm_calls": 4,
+  "input_tokens": 12385,
+  "output_tokens": 464,
+  "total_tokens": 12849,
+  "estimated_input_tokens": 8892,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:08.620548Z",
+      "success": true,
+      "input_tokens": 1246,
+      "output_tokens": 117,
+      "total_tokens": 1363,
+      "latency_seconds": 3.362725153000156,
+      "estimated_input_tokens": 2361,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:10.726429Z",
+      "success": true,
+      "input_tokens": 1930,
+      "output_tokens": 54,
+      "total_tokens": 1984,
+      "latency_seconds": 2.0935273769996456,
+      "estimated_input_tokens": 3602,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:13.650098Z",
+      "success": true,
+      "input_tokens": 4364,
+      "output_tokens": 205,
+      "total_tokens": 4569,
+      "latency_seconds": 2.923167248000027,
+      "estimated_input_tokens": 7937,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:16.561008Z",
+      "success": true,
+      "input_tokens": 4845,
+      "output_tokens": 88,
+      "total_tokens": 4933,
+      "latency_seconds": 2.9101105529998677,
+      "estimated_input_tokens": 8892,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/test_extensions/test_keys.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "        \"\"\"Test complex case where `**text*text***` may be detected on accident.\"\"\"\n    \n>       self.check_markdown(\n            \"![](data:image/png;base64,aaaaa++a++aaaa) ++ctrl+a++ ++ctrl+'custom'++\",\n            '<p><img alt=\"\" src=\"data:image/png;base64,aaaaa++a++aaaa\" /> <span class=\"keys\"><kbd class=\"key-control\">Ctrl</kbd><span>+</span><kbd class=\"key-a\">A</kbd></span> <span class=\"keys\"><kbd class=\"key-control\">Ctrl</kbd><span>+</span><kbd>custom</kbd></span></p>'  # noqa: E501\n        )\n\ntests/test_extensions/test_keys.py:15: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/util.py:91: in check_markdown\n    self.assertTrue(not diff)\nE   AssertionError: False is not true\n----------------------------- Captured stdout call -----------------------------\n--- Expected\n+++ Actual\n@@ -1 +1 @@\n-<p><img alt=\"\" src=\"data:image/png;base64,aaaaa++a++aaaa\" /> <span class=\"keys\"><kbd class=\"key-control\">Ctrl</kbd><span>+</span><kbd class=\"key-a\">A</kbd></span> <span class=\"keys\"><kbd class=\"key-control\">Ctrl</kbd><span>+</span><kbd>custom</kbd></span></p>+<p><img alt=\"\" src=\"data:image/png;base64,aaaaaAaaaa\" /> <span class=\"keys\"><kbd class=\"key-control\">Ctrl</kbd><span>+</span><kbd class=\"key-a\">A</kbd></span> <span class=\"keys\"><kbd class=\"key-control\">Ctrl</kbd><span>+</span><kbd>custom</kbd></span></p>\n=========================== short test summary info ============================\nFAILED tests/test_extensions/test_keys.py::TestKeys::test_avoid_base64 - AssertionError: False is not true\n============================== 1 failed in 0.19s ===============================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.046614504999979545,
+      "log_tail": "Installed Python 3.11.17 in 35ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.01203799400036587,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:plain",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.030488788999718963,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 5 packages in 2ms\nInstalled 5 packages in 15ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.1.1",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 41.89565349400027,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 3 packages in 41.27s\n   Building pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\n      Built pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\nPrepared 1 package in 446ms\nInstalled 3 packages in 3ms\n + markdown==3.11.2\n + pymdown-extensions==10.4 (from file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions)\n + pyyaml==6.0.3\nwarning: The package `pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions` does not have an extra named `test`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.5314328590002333,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 3 packages in 881ms\n   Building pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\n      Built pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\nPrepared 1 package in 466ms\nUninstalled 1 package in 0.69ms\nInstalled 1 package in 1ms\n ~ pymdown-extensions==10.4 (from file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions)\nwarning: The package `pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.3941439190002711,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 3 packages in 804ms\n   Building pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\n      Built pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\nPrepared 1 package in 434ms\nUninstalled 1 package in 0.79ms\nInstalled 1 package in 1ms\n ~ pymdown-extensions==10.4 (from file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions)\nwarning: The package `pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.3342966669997622,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 3 packages in 735ms\n   Building pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\n      Built pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\nPrepared 1 package in 447ms\nUninstalled 1 package in 0.72ms\nInstalled 1 package in 1ms\n ~ pymdown-extensions==10.4 (from file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions)\nwarning: The package `pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions` does not have an extra named `dev`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:plain",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv/bin/python",
+            "-e",
+            "."
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.3084860919998391,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 3 packages in 716ms\n   Building pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\n      Built pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\nPrepared 1 package in 433ms\nUninstalled 1 package in 0.71ms\nInstalled 1 package in 1ms\n ~ pymdown-extensions==10.4 (from file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions)",
+          "log_truncated": false
+        },
+        {
+          "name": "requirements:requirements/test.txt",
+          "phase": "requirements",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv/bin/python",
+            "-r",
+            "requirements/test.txt"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.02113706000000093,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 8 packages in 4ms\nInstalled 2 packages in 4ms\n + coverage==7.17.0\n + pytest-cov==7.1.0",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [
+        "requirements/test.txt"
+      ],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/facelessuser__pymdown-extensions__2243/venv\nResolved 3 packages in 716ms\n   Building pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\n      Built pymdown-extensions @ file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions\nPrepared 1 package in 433ms\nUninstalled 1 package in 0.71ms\nInstalled 1 package in 1ms\n ~ pymdown-extensions==10.4 (from file:///workspaces/Debuggernaut/workspace/facelessuser__pymdown-extensions)",
+      "log_truncated": false,
+      "duration_seconds": 47.516320632000316
+    },
+    "setup_duration_seconds": 47.59614030499961,
+    "cleanup_errors": []
+  }
+}

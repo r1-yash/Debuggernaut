@@ -1,0 +1,23 @@
+{
+  "schema_version": 4,
+  "started_at": "2026-11-02T14:46:40.534119+00:00",
+  "finished_at": "2026-11-02T14:58:47.124527+00:00",
+  "duration_seconds": 726.5904043819996,
+  "counts": {
+    "total": 5,
+    "succeeded": 3,
+    "failed": 2,
+    "test_timeout": 0,
+    "context_too_large": 0,
+    "could_not_install": 0,
+    "provider_unavailable": 0,
+    "errored": 0
+  },
+  "reports": [
+    "runs/20261102T144640Z_pre-commit-pre-commit-hooks_1038.json",
+    "runs/20261102T144749Z_scitokens-scitokens_192.json",
+    "runs/20261102T144903Z_tobgu-pyrsistent_280.json",
+    "runs/20261102T145015Z_twisted-towncrier_584.json",
+    "runs/20261102T145302Z_yukinarit-pyserde_435.json"
+  ]
+}

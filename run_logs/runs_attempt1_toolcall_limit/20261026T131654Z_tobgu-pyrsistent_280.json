@@ -1,0 +1,289 @@
+{
+  "schema_version": 4,
+  "repository": "tobgu/pyrsistent",
+  "issue": 280,
+  "commit": "b091106b970fc45e0e0bee7fdb9484a80f3510ec",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "failed",
+  "failure_class": "agent",
+  "status_reason": "Model exhausted the repository tool-call limit without a final response.",
+  "error": "Model exhausted the repository tool-call limit without a final response.",
+  "started_at": "2026-10-26T13:16:54.170118+00:00",
+  "finished_at": "2026-10-26T13:17:17.564976+00:00",
+  "duration_seconds": 23.394860536000124,
+  "attempts": 0,
+  "llm_calls": 4,
+  "input_tokens": 10933,
+  "output_tokens": 342,
+  "total_tokens": 11275,
+  "estimated_input_tokens": 9178,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:17:10.169350Z",
+      "success": true,
+      "input_tokens": 1204,
+      "output_tokens": 83,
+      "total_tokens": 1287,
+      "latency_seconds": 2.217112240000006,
+      "estimated_input_tokens": 2250,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:17:12.557104Z",
+      "success": true,
+      "input_tokens": 1724,
+      "output_tokens": 45,
+      "total_tokens": 1769,
+      "latency_seconds": 2.3800964110000677,
+      "estimated_input_tokens": 3170,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:17:15.189182Z",
+      "success": true,
+      "input_tokens": 2742,
+      "output_tokens": 157,
+      "total_tokens": 2899,
+      "latency_seconds": 2.631182871999954,
+      "estimated_input_tokens": 5056,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:17:17.527670Z",
+      "success": true,
+      "input_tokens": 5263,
+      "output_tokens": 57,
+      "total_tokens": 5320,
+      "latency_seconds": 2.326230327000303,
+      "estimated_input_tokens": 9178,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/freeze_test.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "__________________ test_freeze_recurse_in_defaultdict_values ___________________\n\n    def test_freeze_recurse_in_defaultdict_values():\n        test_dict = collections.defaultdict(dict)\n        test_dict['a'] = [1]\n        result = freeze(test_dict)\n        assert result == m(a=v(1))\n>       assert type(result['a']) is type(v())\nE       AssertionError: assert <class 'list'> is <class 'pvectorc.PVector'>\nE        +  where <class 'list'> = type([1])\nE        +  and   <class 'pvectorc.PVector'> = type(pvector([]))\nE        +    where pvector([]) = v()\n\ntests/freeze_test.py:42: AssertionError\n=========================== short test summary info ============================\nFAILED tests/freeze_test.py::test_freeze_recurse_in_defaultdict_values - AssertionError: assert <class 'list'> is <class 'pvectorc.PVector'>\n +  where <class 'list'> = type([1])\n +  and   <class 'pvectorc.PVector'> = type(pvector([]))\n +    where pvector([]) = v()\n========================= 1 failed, 25 passed in 0.11s =========================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.046805478000351286,
+      "log_tail": "Installed Python 3.11.17 in 35ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.0140969529998074,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:plain",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.032876761999887094,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 5 packages in 2ms\nInstalled 5 packages in 17ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.1.1",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.8742082150001806,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.22s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 1.48s\nInstalled 1 package in 1ms\n + pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `test`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.1285206679999646,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.30s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 638ms\nUninstalled 1 package in 0.72ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.0277919770001063,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.19s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 645ms\nUninstalled 1 package in 0.80ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.2493780519998836,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.39s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 628ms\nUninstalled 1 package in 0.78ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `dev`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:plain",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            "."
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.0828669329998775,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.28s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 609ms\nUninstalled 1 package in 1ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.28s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 609ms\nUninstalled 1 package in 1ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)",
+      "log_truncated": false,
+      "duration_seconds": 11.396170912999878
+    },
+    "setup_duration_seconds": 11.475894886999868,
+    "cleanup_errors": []
+  }
+}

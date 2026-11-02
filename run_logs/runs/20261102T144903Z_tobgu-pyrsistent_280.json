@@ -1,0 +1,732 @@
+{
+  "schema_version": 4,
+  "repository": "tobgu/pyrsistent",
+  "issue": 280,
+  "commit": "b091106b970fc45e0e0bee7fdb9484a80f3510ec",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "success",
+  "failure_class": null,
+  "status_reason": null,
+  "error": null,
+  "started_at": "2026-11-02T14:49:03.522606+00:00",
+  "finished_at": "2026-11-02T14:50:15.030692+00:00",
+  "duration_seconds": 71.5080921560002,
+  "attempts": 1,
+  "exploration_rounds": 8,
+  "llm_calls": 9,
+  "input_tokens": 85504,
+  "output_tokens": 4925,
+  "total_tokens": 90429,
+  "estimated_input_tokens": 20398,
+  "input_token_limit": 120000,
+  "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+  "input_token_count_reason": null,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:49:23.825461Z",
+      "success": true,
+      "input_tokens": 1204,
+      "output_tokens": 75,
+      "total_tokens": 1279,
+      "latency_seconds": 2.8932360060002793,
+      "estimated_input_tokens": 1204,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 2,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:49:25.411443Z",
+      "success": true,
+      "input_tokens": 1716,
+      "output_tokens": 45,
+      "total_tokens": 1761,
+      "latency_seconds": 1.5714465619998919,
+      "estimated_input_tokens": 1716,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 5,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:49:29.320419Z",
+      "success": true,
+      "input_tokens": 2734,
+      "output_tokens": 269,
+      "total_tokens": 3003,
+      "latency_seconds": 3.904781526000079,
+      "estimated_input_tokens": 2734,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 7,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:49:32.358890Z",
+      "success": true,
+      "input_tokens": 5257,
+      "output_tokens": 60,
+      "total_tokens": 5317,
+      "latency_seconds": 3.024018186000376,
+      "estimated_input_tokens": 5257,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 9,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 5,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:49:40.825637Z",
+      "success": true,
+      "input_tokens": 7032,
+      "output_tokens": 876,
+      "total_tokens": 7908,
+      "latency_seconds": 8.458121238999865,
+      "estimated_input_tokens": 7032,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 11,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 6,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:49:48.796505Z",
+      "success": true,
+      "input_tokens": 13625,
+      "output_tokens": 791,
+      "total_tokens": 14416,
+      "latency_seconds": 7.953245695000078,
+      "estimated_input_tokens": 13625,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 13,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 7,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:49:51.945476Z",
+      "success": true,
+      "input_tokens": 14755,
+      "output_tokens": 200,
+      "total_tokens": 14955,
+      "latency_seconds": 3.122850914999617,
+      "estimated_input_tokens": 14755,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 15,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 8,
+      "purpose": "exploration",
+      "timestamp": "2026-11-02T14:50:01.467768Z",
+      "success": true,
+      "input_tokens": 20398,
+      "output_tokens": 1000,
+      "total_tokens": 21398,
+      "latency_seconds": 9.500134918000185,
+      "estimated_input_tokens": 20398,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 17,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "tool_names": [
+          "repository_read_file",
+          "repository_list_directory",
+          "repository_search_code"
+        ]
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 9,
+      "purpose": "fix_generation",
+      "timestamp": "2026-11-02T14:50:14.238390Z",
+      "success": true,
+      "input_tokens": 18783,
+      "output_tokens": 1609,
+      "total_tokens": 20392,
+      "latency_seconds": 12.74872857299988,
+      "estimated_input_tokens": 18783,
+      "input_token_limit": 120000,
+      "input_token_count_method": "deepseek-v4.1-prompt-encoding",
+      "input_token_count_reason": null,
+      "request_config": {
+        "message_count": 19,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "user"
+        ],
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "http_status": null,
+      "error": null,
+      "compatibility": null,
+      "validation": null
+    }
+  ],
+  "attempt_records": [
+    {
+      "attempt": 1,
+      "file_path": "pyrsistent/_helpers.py",
+      "reasoning": "Root cause: freeze() in pyrsistent/_helpers.py dispatches on the exact runtime type via `typ = type(o)` and only enters the mapping branch when `typ is dict`. A collections.defaultdict (or any dict subclass such as OrderedDict/Counter) has type defaultdict, so the condition is False and freeze falls through to `return o`, returning the original mutable defaultdict unchanged instead of a PMap. The reason this went unnoticed is that PMap.__eq__ in pyrsistent/_pmap.py compares equal to a plain dict, so the existing test_freeze_defaultdict assertion `result == m(a='b')` passes even though the returned object is still a defaultdict (the test never asserts the result type, unlike test_freeze_dict which does `type(freeze({'a': 'b'})) is type(m())`).\n\nFix: replace the exact-type identity check for the mapping case with a subclass-aware isinstance check: `if isinstance(o, dict) or (strict and isinstance(o, PMap)):`. This is the smallest possible change that addresses the root cause, since the line already ORs in the PMap check and only the `typ is dict` portion is wrong for subclasses. The other branches (list, tuple, set) are intentionally left untouched because the issue only concerns mappings and the existing tests for those branches rely on exact built-in types; changing them would be a broader behavioral change beyond the reported bug.\n\nSafety considerations:\n- PMap is declared as `class PMap(object)` in pyrsistent/_pmap.py (it is only registered as a virtual Mapping via `Mapping.register(PMap)`), so `isinstance(o, dict)` is False for PMap and PRecord instances. The existing `(strict and isinstance(o, PMap))` clause therefore still governs the PMap branch exactly as before, and the strict=False + PMap case is unchanged.\n- For a straightforward dict the behavior is identical (isinstance dict is also True).\n- For dict subclasses the mapping now recursively freezes values through `.items()`, producing a PMap, which is the documented and expected behavior.\n- `typ` remains used by the subsequent list/tuple/set branches, so it must not be removed.\n- The change is localized to one line; no comments, docstrings, imports, or other code are modified.\n\nVerification: tests/freeze_test.py::test_freeze_defaultdict and tests/freeze_test.py::test_freeze_recurse_in_defaultdict_values exercise this path; running `python -m pytest tests/freeze_test.py -q` should pass. The reported snippet will then output <class 'pyrsistent._pmap.PMap'>.",
+      "diff": "--- a/pyrsistent/_helpers.py\n+++ b/pyrsistent/_helpers.py\n@@ -31,7 +31,7 @@\n     (1, pvector([]))\n     \"\"\"\n     typ = type(o)\n-    if typ is dict or (strict and isinstance(o, PMap)):\n+    if isinstance(o, dict) or (strict and isinstance(o, PMap)):\n         return pmap({k: freeze(v, strict) for k, v in o.items()})\n     if typ is list or (strict and isinstance(o, PVector)):\n         curried_freeze = lambda x: freeze(x, strict)\n",
+      "diff_truncated": false,
+      "test": {
+        "passed": true,
+        "return_code": 0,
+        "timed_out": false,
+        "started": true,
+        "timeout_seconds": null,
+        "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0\nrootdir: /workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nconfigfile: pytest.ini (WARNING: ignoring pytest config in tox.ini!)\ncollected 26 items\n\ntests/freeze_test.py ..........................                          [100%]\n\n============================== 26 passed in 0.07s ==============================",
+        "output_truncated": false
+      },
+      "diagnosis": null,
+      "diagnosis_error": null,
+      "avoid_file_paths_after": [],
+      "exploration_rounds": 8,
+      "exploration": [
+        {
+          "tool": "list_directory",
+          "arguments": {
+            "dir_path": "."
+          },
+          "ok": true,
+          "result_size": 25,
+          "result_unit": "entries",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "def freeze"
+          },
+          "ok": true,
+          "result_size": 6,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "pyrsistent/_helpers.py"
+          },
+          "ok": true,
+          "result_size": 3232,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "freeze"
+          },
+          "ok": true,
+          "result_size": 51,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/freeze_test.py"
+          },
+          "ok": true,
+          "result_size": 4856,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "CHANGES.txt"
+          },
+          "ok": true,
+          "result_size": 19374,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "class PMap"
+          },
+          "ok": true,
+          "result_size": 8,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "pyrsistent/_pmap.py"
+          },
+          "ok": true,
+          "result_size": 18781,
+          "result_unit": "characters",
+          "error": null
+        }
+      ],
+      "exploration_truncated": false,
+      "proposal_attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "raw_response_present": true,
+          "parsed_proposal_present": true,
+          "validation_error": null
+        }
+      ],
+      "proposal_artifact": {
+        "schema_version": 1,
+        "path": "artifacts/20261102T144903Z_tobgu-pyrsistent_280/attempt-1-proposal.json",
+        "bytes": 21634,
+        "sha256": "13878b10bab4d1e9ab056e3a7cf033a28dc095e71fbb43ada69dd4839eb2a843",
+        "includes": [
+          "original_content",
+          "new_content",
+          "proposal_attempts"
+        ]
+      }
+    }
+  ],
+  "guard_events": [],
+  "proposal_failures": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/freeze_test.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "__________________ test_freeze_recurse_in_defaultdict_values ___________________\n\n    def test_freeze_recurse_in_defaultdict_values():\n        test_dict = collections.defaultdict(dict)\n        test_dict['a'] = [1]\n        result = freeze(test_dict)\n        assert result == m(a=v(1))\n>       assert type(result['a']) is type(v())\nE       AssertionError: assert <class 'list'> is <class 'pvectorc.PVector'>\nE        +  where <class 'list'> = type([1])\nE        +  and   <class 'pvectorc.PVector'> = type(pvector([]))\nE        +    where pvector([]) = v()\n\ntests/freeze_test.py:42: AssertionError\n=========================== short test summary info ============================\nFAILED tests/freeze_test.py::test_freeze_recurse_in_defaultdict_values - AssertionError: assert <class 'list'> is <class 'pvectorc.PVector'>\n +  where <class 'list'> = type([1])\n +  and   <class 'pvectorc.PVector'> = type(pvector([]))\n +    where pvector([]) = v()\n========================= 1 failed, 25 passed in 0.10s =========================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.04821661400001176,
+      "log_tail": "Installed Python 3.11.17 in 36ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.013830849999976635,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:plain",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.9206924099999014,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 5 packages in 2ms\nInstalled 5 packages in 14ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.2.0",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 5.772769206999783,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.36s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 4.21s\nInstalled 1 package in 1ms\n + pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `test`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.063777655999729,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.21s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 663ms\nUninstalled 1 package in 0.79ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.093762935000086,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.24s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 667ms\nUninstalled 1 package in 0.80ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.0716144220000388,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.23s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 629ms\nUninstalled 1 package in 0.73ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)\nwarning: The package `pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent` does not have an extra named `dev`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:plain",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv/bin/python",
+            "-e",
+            "."
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.1032412710001154,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.28s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 627ms\nUninstalled 1 package in 0.94ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobgu__pyrsistent__280/venv\nResolved 1 package in 1.28s\n   Building pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\n      Built pyrsistent @ file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent\nPrepared 1 package in 627ms\nUninstalled 1 package in 0.94ms\nInstalled 1 package in 1ms\n ~ pyrsistent==0.19.3 (from file:///workspaces/Debuggernaut/workspace/tobgu__pyrsistent)",
+      "log_truncated": false,
+      "duration_seconds": 15.026528293999945
+    },
+    "setup_duration_seconds": 15.12332769800014,
+    "cleanup_errors": []
+  }
+}

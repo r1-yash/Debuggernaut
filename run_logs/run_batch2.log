@@ -1,0 +1,12 @@
+nohup: ignoring input
+2026-10-28T13:33:10Z asottile/pyupgrade#936 skipped (recorded status: success)
+2026-10-28T13:33:10Z childsish/dynamic-yaml#28 skipped (recorded status: success)
+2026-10-28T13:33:10Z facelessuser/pymdown-extensions#2243 skipped (recorded status: success)
+2026-10-28T13:33:10Z HBehrens/fixup_shaper_svg#2 skipped (recorded status: context_too_large)
+2026-10-28T13:33:15Z andialbrecht/sqlparse#763 started
+2026-10-28T13:39:12Z andialbrecht/sqlparse#763 finished status=errored failure_class=infrastructure attempts=1 exploration_rounds=7 total_tokens=- duration_seconds=356.60 report=runs/20261028T133315Z_andialbrecht-sqlparse_763.json
+2026-10-28T13:39:12Z Fatal1ty/mashumaro#184 started
+2026-10-28T13:47:01Z Fatal1ty/mashumaro#184 finished status=context_too_large failure_class=agent attempts=2 exploration_rounds=20 total_tokens=- duration_seconds=468.74 report=runs/20261028T133912Z_Fatal1ty-mashumaro_184.json
+2026-10-28T13:47:01Z iterative/shtab#165 started
+2026-10-28T13:57:44Z iterative/shtab#165 finished status=errored failure_class=infrastructure attempts=2 exploration_rounds=20 total_tokens=- duration_seconds=643.29 report=runs/20261028T134701Z_iterative-shtab_165.json
+2026-10-28T13:57:44Z pre-commit/pre-commit-hooks#1038 started

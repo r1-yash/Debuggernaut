@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "repository": "Fatal1ty/mashumaro",
+  "issue": 184,
+  "commit": "6cd3924476872a913faf68b5165e2620c645abbd",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "failed",
+  "failure_class": "agent",
+  "status_reason": "Model exhausted the repository tool-call limit without a final response.",
+  "error": "Model exhausted the repository tool-call limit without a final response.",
+  "started_at": "2026-10-26T13:14:16.610758+00:00",
+  "finished_at": "2026-10-26T13:14:40.026137+00:00",
+  "duration_seconds": 23.41535695099992,
+  "attempts": 0,
+  "llm_calls": 4,
+  "input_tokens": 11057,
+  "output_tokens": 297,
+  "total_tokens": 11354,
+  "estimated_input_tokens": 8464,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:33.627591Z",
+      "success": true,
+      "input_tokens": 1971,
+      "output_tokens": 52,
+      "total_tokens": 2023,
+      "latency_seconds": 2.1830919650001306,
+      "estimated_input_tokens": 3694,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:35.606611Z",
+      "success": true,
+      "input_tokens": 2101,
+      "output_tokens": 87,
+      "total_tokens": 2188,
+      "latency_seconds": 1.978571887000271,
+      "estimated_input_tokens": 3990,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:37.471116Z",
+      "success": true,
+      "input_tokens": 2258,
+      "output_tokens": 101,
+      "total_tokens": 2359,
+      "latency_seconds": 1.8578670580000107,
+      "estimated_input_tokens": 4363,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:14:39.851853Z",
+      "success": true,
+      "input_tokens": 4727,
+      "output_tokens": 57,
+      "total_tokens": 4784,
+      "latency_seconds": 2.368288381000184,
+      "estimated_input_tokens": 8464,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/test_discriminated_unions/test_parent_via_config.py",
+      "tests/test_discriminated_unions/test_union_by_field.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "        ):\n>           assert func({\"x\": {\"type\": \"variantwitcustomtagger1\"}}) == cls(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                VariantWitCustomTagger1()\n            )\n\ntests/test_discriminated_unions/test_union_by_field.py:785: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = <class 'tests.test_discriminated_unions.test_union_by_field.VariantWitCustomTaggerWithMultipleTagsOwner'>\nd = {'x': {'type': 'variantwitcustomtagger1'}}, dialect = None\n\n>   ???\nE   mashumaro.exceptions.InvalidFieldValue: Field \"x\" of type Union[VariantWitCustomTagger1, VariantWitCustomTagger2] in VariantWitCustomTaggerWithMultipleTagsOwner has invalid value {'type': 'variantwitcustomtagger1'}\n\n<string>:10: InvalidFieldValue\n=========================== short test summary info ============================\nFAILED tests/test_discriminated_unions/test_parent_via_config.py::test_by_subtypes_with_custom_variant_tagger_and_multiple_tags - TypeError: unhashable type: 'list'\nFAILED tests/test_discriminated_unions/test_union_by_field.py::test_by_field_with_subtypes_with_custom_variant_tagger_and_multiple_tags - mashumaro.exceptions.InvalidFieldValue: Field \"x\" of type Union[VariantWitCustomTagger1, VariantWitCustomTagger2] in VariantWitCustomTaggerWithMultipleTagsOwner has invalid value {'type': 'variantwitcustomtagger1'}\n========================= 2 failed, 16 passed in 0.57s =========================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.04838299699986237,
+      "log_tail": "Installed Python 3.11.17 in 37ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.017568340999787324,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:plain",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.03280467700005829,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv\nResolved 5 packages in 4ms\nInstalled 5 packages in 17ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.1.1",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.307170292000137,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv\nResolved 2 packages in 1.45s\n   Building mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\n      Built mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\nPrepared 1 package in 654ms\nInstalled 2 packages in 1ms\n + mashumaro==3.11 (from file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro)\n + typing-extensions==4.16.0\nwarning: The package `mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro` does not have an extra named `test`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.082325161999961,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv\nResolved 2 packages in 1.25s\n   Building mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\n      Built mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\nPrepared 1 package in 628ms\nUninstalled 1 package in 0.72ms\nInstalled 1 package in 1ms\n ~ mashumaro==3.11 (from file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro)\nwarning: The package `mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.0248830890000136,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv\nResolved 2 packages in 1.20s\n   Building mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\n      Built mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\nPrepared 1 package in 632ms\nUninstalled 1 package in 0.75ms\nInstalled 1 package in 1ms\n ~ mashumaro==3.11 (from file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro)\nwarning: The package `mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.1019965579998825,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv\nResolved 2 packages in 1.21s\n   Building mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\n      Built mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\nPrepared 1 package in 705ms\nUninstalled 1 package in 0.78ms\nInstalled 1 package in 1ms\n ~ mashumaro==3.11 (from file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro)\nwarning: The package `mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro` does not have an extra named `dev`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:plain",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv/bin/python",
+            "-e",
+            "."
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.0237807919997977,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv\nResolved 2 packages in 1.21s\n   Building mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\n      Built mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\nPrepared 1 package in 621ms\nUninstalled 1 package in 0.86ms\nInstalled 1 package in 1ms\n ~ mashumaro==3.11 (from file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro)",
+          "log_truncated": false
+        },
+        {
+          "name": "requirements:requirements-dev.txt",
+          "phase": "requirements",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv/bin/python",
+            "-r",
+            "requirements-dev.txt"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.0284801590000825,
+          "log_tail": " + mdurl==0.1.2\n + msgpack==1.2.3\n + multidict==7.2.1\n + mypy==2.4.0\n + mypy-extensions==1.1.0\n + orjson==3.13.0\n + pathspec==1.1.1\n + pathvalidate==3.3.1\n + pendulum==3.3.0\n + platformdirs==4.13.5\n + propcache==0.5.4\n + psutil==7.2.2\n + pydantic==2.5.1\n + pydantic-core==2.14.3\n + pyperf==2.10.0\n + pytablewriter==1.2.1\n + pytest-cov==7.1.0\n + pytest-mock==3.17.0\n + python-dateutil==2.9.0.post0\n + pytz==2026.5\n + pyyaml==6.0.3\n + requests==2.34.2\n + rich==15.0.0\n + ruff==0.17.2\n + setuptools==84.2.1\n + shellingham==1.5.4\n + six==1.17.0\n + tabledata==1.3.5\n + tcolorpy==0.1.7\n + termtables==0.2.4\n + tomli-w==1.2.0\n + typepy==1.3.5\n + typer==0.27.3\n + types-backports==0.1.3\n + types-dataclasses==0.6.6\n + types-pyyaml==6.0.12.20260906\n + typing-inspect==0.9.0\n + tzdata==2026.5\n + urllib3==2.8.0\n + yarl==1.25.1",
+          "log_truncated": true
+        }
+      ],
+      "requirement_files": [
+        "requirements-dev.txt"
+      ],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/Fatal1ty__mashumaro__184/venv\nResolved 2 packages in 1.21s\n   Building mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\n      Built mashumaro @ file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro\nPrepared 1 package in 621ms\nUninstalled 1 package in 0.86ms\nInstalled 1 package in 1ms\n ~ mashumaro==3.11 (from file:///workspaces/Debuggernaut/workspace/Fatal1ty__mashumaro)",
+      "log_truncated": false,
+      "duration_seconds": 11.60204609900029
+    },
+    "setup_duration_seconds": 11.695349981000163,
+    "cleanup_errors": []
+  }
+}

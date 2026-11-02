@@ -1,0 +1,19 @@
+{
+  "schema_version": 4,
+  "started_at": "2026-10-29T13:59:19.887325+00:00",
+  "finished_at": "2026-10-29T14:05:16.112307+00:00",
+  "duration_seconds": 356.2249800110003,
+  "counts": {
+    "total": 1,
+    "succeeded": 0,
+    "failed": 0,
+    "test_timeout": 0,
+    "context_too_large": 0,
+    "could_not_install": 0,
+    "provider_unavailable": 0,
+    "errored": 1
+  },
+  "reports": [
+    "runs/20261029T135919Z_andialbrecht-sqlparse_763.json"
+  ]
+}

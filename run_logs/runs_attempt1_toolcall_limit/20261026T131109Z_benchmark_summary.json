@@ -1,0 +1,31 @@
+{
+  "schema_version": 4,
+  "started_at": "2026-10-26T13:11:09.027664+00:00",
+  "finished_at": "2026-10-26T13:18:38.552286+00:00",
+  "duration_seconds": 449.52462084499984,
+  "counts": {
+    "total": 13,
+    "succeeded": 0,
+    "failed": 12,
+    "test_timeout": 0,
+    "context_too_large": 1,
+    "could_not_install": 0,
+    "provider_unavailable": 0,
+    "errored": 0
+  },
+  "reports": [
+    "runs/20261026T131109Z_andialbrecht-sqlparse_763.json",
+    "runs/20261026T131152Z_asottile-pyupgrade_936.json",
+    "runs/20261026T131254Z_childsish-dynamic-yaml_28.json",
+    "runs/20261026T131314Z_facelessuser-pymdown-extensions_2243.json",
+    "runs/20261026T131416Z_Fatal1ty-mashumaro_184.json",
+    "runs/20261026T131440Z_HBehrens-fixup_shaper_svg_2.json",
+    "runs/20261026T131514Z_iterative-shtab_165.json",
+    "runs/20261026T131554Z_pre-commit-pre-commit-hooks_1038.json",
+    "runs/20261026T131625Z_scitokens-scitokens_192.json",
+    "runs/20261026T131654Z_tobgu-pyrsistent_280.json",
+    "runs/20261026T131717Z_tobymao-sqlglot_3384.json",
+    "runs/20261026T131741Z_twisted-towncrier_584.json",
+    "runs/20261026T131803Z_yukinarit-pyserde_435.json"
+  ]
+}

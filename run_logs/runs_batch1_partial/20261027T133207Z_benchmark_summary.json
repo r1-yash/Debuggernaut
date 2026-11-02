@@ -1,0 +1,25 @@
+{
+  "schema_version": 4,
+  "started_at": "2026-10-27T13:32:07.216739+00:00",
+  "finished_at": "2026-10-27T13:41:38.651679+00:00",
+  "duration_seconds": 571.434939321,
+  "counts": {
+    "total": 7,
+    "succeeded": 3,
+    "failed": 0,
+    "test_timeout": 0,
+    "context_too_large": 1,
+    "could_not_install": 0,
+    "provider_unavailable": 2,
+    "errored": 1
+  },
+  "reports": [
+    "runs/20261027T073937Z_andialbrecht-sqlparse_763.json",
+    "runs/20261027T074150Z_asottile-pyupgrade_936.json",
+    "runs/20261027T074249Z_childsish-dynamic-yaml_28.json",
+    "runs/20261027T074357Z_facelessuser-pymdown-extensions_2243.json",
+    "runs/20261027T074704Z_Fatal1ty-mashumaro_184.json",
+    "runs/20261027T133207Z_HBehrens-fixup_shaper_svg_2.json",
+    "runs/20261027T133940Z_iterative-shtab_165.json"
+  ]
+}

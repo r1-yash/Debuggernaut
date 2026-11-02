@@ -1,0 +1,502 @@
+{
+  "schema_version": 4,
+  "repository": "andialbrecht/sqlparse",
+  "issue": 763,
+  "commit": "f101546dafa921edfea5b3107731504665b758ea",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "errored",
+  "failure_class": "infrastructure",
+  "status_reason": "3 validation errors for _FixProposal\nfile_path\n  Field required [type=missing, input_value={'tool_calls': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nnew_content\n  Field required [type=missing, input_value={'tool_calls': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nreasoning\n  Field required [type=missing, input_value={'tool_calls': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+  "error": "3 validation errors for _FixProposal\nfile_path\n  Field required [type=missing, input_value={'tool_calls': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nnew_content\n  Field required [type=missing, input_value={'tool_calls': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nreasoning\n  Field required [type=missing, input_value={'tool_calls': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+  "started_at": "2026-10-28T13:33:15.197499+00:00",
+  "finished_at": "2026-10-28T13:39:11.799612+00:00",
+  "duration_seconds": 356.6021168729999,
+  "attempts": 1,
+  "exploration_rounds": 7,
+  "llm_calls": 12,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": null,
+  "estimated_input_tokens": 147690175,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:34:15.693907Z",
+      "success": true,
+      "input_tokens": 1476,
+      "output_tokens": 50,
+      "total_tokens": 1526,
+      "latency_seconds": 2.8172894490001,
+      "estimated_input_tokens": 2723,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:34:20.195950Z",
+      "success": true,
+      "input_tokens": 10067,
+      "output_tokens": 350,
+      "total_tokens": 10417,
+      "latency_seconds": 4.501346999999896,
+      "estimated_input_tokens": 15955,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:34:22.788182Z",
+      "success": true,
+      "input_tokens": 11176,
+      "output_tokens": 65,
+      "total_tokens": 11241,
+      "latency_seconds": 2.578314101999922,
+      "estimated_input_tokens": 17920,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:34:45.656730Z",
+      "success": true,
+      "input_tokens": 17515,
+      "output_tokens": 3367,
+      "total_tokens": 20882,
+      "latency_seconds": 22.867774854000118,
+      "estimated_input_tokens": 27939,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 5,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:35:10.413600Z",
+      "success": true,
+      "input_tokens": 21049,
+      "output_tokens": 3052,
+      "total_tokens": 24101,
+      "latency_seconds": 24.745178105999912,
+      "estimated_input_tokens": 33932,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 6,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:35:17.465502Z",
+      "success": true,
+      "input_tokens": 24343,
+      "output_tokens": 584,
+      "total_tokens": 24927,
+      "latency_seconds": 7.03874794599983,
+      "estimated_input_tokens": 39514,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 7,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:35:30.069775Z",
+      "success": true,
+      "input_tokens": 29737,
+      "output_tokens": 1444,
+      "total_tokens": 31181,
+      "latency_seconds": 12.603394966999986,
+      "estimated_input_tokens": 48714,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 8,
+      "purpose": "fix_generation",
+      "timestamp": "2026-10-28T13:35:46.199126Z",
+      "success": true,
+      "input_tokens": 23131,
+      "output_tokens": 1680,
+      "total_tokens": 24811,
+      "latency_seconds": 16.128680694999957,
+      "estimated_input_tokens": 51110,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 9,
+      "purpose": "diagnosis",
+      "timestamp": "2026-10-28T13:36:08.033356Z",
+      "success": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_seconds": 0.0,
+      "estimated_input_tokens": 147690175,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 10,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:36:11.141381Z",
+      "success": true,
+      "input_tokens": 1758,
+      "output_tokens": 102,
+      "total_tokens": 1860,
+      "latency_seconds": 2.6029246849998344,
+      "estimated_input_tokens": 3253,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 11,
+      "purpose": "exploration",
+      "timestamp": "2026-10-28T13:36:13.699627Z",
+      "success": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_seconds": 2.557468724999808,
+      "estimated_input_tokens": 16781,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 12,
+      "purpose": "fix_generation",
+      "timestamp": "2026-10-28T13:39:11.734943Z",
+      "success": true,
+      "input_tokens": 10106,
+      "output_tokens": 9530,
+      "total_tokens": 19636,
+      "latency_seconds": 178.03506616100003,
+      "estimated_input_tokens": 16484,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [
+    {
+      "attempt": 1,
+      "file_path": "sqlparse/keywords.py",
+      "reasoning": "",
+      "diff": "--- a/sqlparse/keywords.py\n+++ b/sqlparse/keywords.py\n@@ -1,961 +0,0 @@\n-#\n-# Copyright (C) 2009-2020 the sqlparse authors and contributors\n-# <see AUTHORS file>\n-#\n-# This module is part of python-sqlparse and is released under\n-# the BSD License: https://opensource.org/licenses/BSD-3-Clause\n-\n-from sqlparse import tokens\n-\n-# object() only supports \"is\" and is useful as a marker\n-# use this marker to specify that the given regex in SQL_REGEX\n-# shall be processed further through a lookup in the KEYWORDS dictionaries\n-PROCESS_AS_KEYWORD = object()\n-\n-\n-SQL_REGEX = [\n-    (r'(--|# )\\+.*?(\\r\\n|\\r|\\n|$)', tokens.Comment.Single.Hint),\n-    (r'/\\*\\+[\\s\\S]*?\\*/', tokens.Comment.Multiline.Hint),\n-\n-    (r'(--|# ).*?(\\r\\n|\\r|\\n|$)', tokens.Comment.Single),\n-    (r'/\\*[\\s\\S]*?\\*/', tokens.Comment.Multiline),\n-\n-    (r'(\\r\\n|\\r|\\n)', tokens.Newline),\n-    (r'\\s+?', tokens.Whitespace),\n-\n-    (r':=', tokens.Assignment),\n-    (r'::', tokens.Punctuation),\n-\n-    (r'\\*', tokens.Wildcard),\n-\n-    (r\"`(``|[^`])*`\", tokens.Name),\n-    (r\"\u00b4(\u00b4\u00b4|[^\u00b4])*\u00b4\", tokens.Name),\n-    (r'((?<!\\S)\\$(?:[_A-Z\u00c0-\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\n-\n-    (r'\\?', tokens.Name.Placeholder),\n-    (r'%(\\(\\w+\\))?s', tokens.Name.Placeholder),\n-    (r'(?<!\\w)[$:?]\\w+', tokens.Name.Placeholder),\n-\n-    (r'\\\\\\w+', tokens.Command),\n-\n-    # FIXME(andi): VALUES shouldn't be listed here\n-    # see https://github.com/andialbrecht/sqlparse/pull/64\n-    # AS and IN are special, it may be followed by a parenthesis, but\n-    # are never functions, see issue183 and issue507\n-    (r'(CASE|IN|VALUES|USING|FROM|AS)\\b', tokens.Keyword),\n-\n-    (r'(@|##|#)[A-Z\u00c0-\u00dc]\\w+', tokens.Name),\n-\n-    # see issue #39\n-    # Spaces around period `schema . name` are valid identifier\n-    # TODO: Spaces before period not implemented\n-    (r'[A-Z\u00c0-\u00dc]\\w*(?=\\s*\\.)', tokens.Name),  # 'Name'.\n-    # FIXME(atronah): never match,\n-    # because `re.match` doesn't work with look-behind regexp feature\n-    (r'(?<=\\.)[A-Z\u00c0-\u00dc]\\w*', tokens.Name),  # .'Name'\n-    (r'[A-Z\u00c0-\u00dc]\\w*(?=\\()', tokens.Name),  # side effect: change kw to func\n-    (r'-?0x[\\dA-F]+', tokens.Number.Hexadecimal),\n-    (r'-?\\d+(\\.\\d+)?E-?\\d+', tokens.Number.Float),\n-    (r'(?![_A-Z\u00c0-\u00dc])-?(\\d+(\\.\\d*)|\\.\\d+)(?![_A-Z\u00c0-\u00dc])',\n-     tokens.Number.Float),\n-    (r'(?![_A-Z\u00c0-\u00dc])-?\\d+(?![_A-Z\u00c0-\u00dc])', tokens.Number.Integer),\n-    (r\"'(''|\\\\'|[^'])*'\", tokens.String.Single),\n-    # not a real string literal in ANSI SQL:\n-    (r'\"(\"\"|\\\\\"|[^\"])*\"', tokens.String.Symbol),\n-    (r'(\"\"|\".*?[^\\\\]\")', tokens.String.Symbol),\n-    # sqlite names can be escaped with [square brackets]. left bracket\n-    # cannot be preceded by word character or a right bracket --\n-    # otherwise it's probably an array index\n-    (r'(?<![\\w\\])])(\\[[^\\]\\[]+\\])', tokens.Name),\n-    (r'((LEFT\\s+|RIGHT\\s+|FULL\\s+)?(INNER\\s+|OUTER\\s+|STRAIGHT\\s+)?'\n-     r'|(CROSS\\s+|NATURAL\\s+)?)?JOIN\\b', tokens.Keyword),\n-    (r'END(\\s+IF|\\s+LOOP|\\s+WHILE)?\\b', tokens.Keyword),\n-    (r'NOT\\s+NULL\\b', tokens.Keyword),\n-    (r'NULLS\\s+(FIRST|LAST)\\b', tokens.Keyword),\n-    (r'UNION\\s+ALL\\b', tokens.Keyword),\n-    (r'CREATE(\\s+OR\\s+REPLACE)?\\b', tokens.Keyword.DDL),\n-    (r'DOUBLE\\s+PRECISION\\b', tokens.Name.Builtin),\n-    (r'GROUP\\s+BY\\b', tokens.Keyword),\n-    (r'ORDER\\s+BY\\b', tokens.Keyword),\n-    (r'HANDLER\\s+FOR\\b', tokens.Keyword),\n-    (r'(LATERAL\\s+VIEW\\s+)'\n-     r'(EXPLODE|INLINE|PARSE_URL_TUPLE|POSEXPLODE|STACK)\\b',\n-     tokens.Keyword),\n-    (r\"(AT|WITH')\\s+TIME\\s+ZONE\\s+'[^']+'\", tokens.Keyword.TZCast),\n-    (r'(NOT\\s+)?(LIKE|ILIKE|RLIKE)\\b', tokens.Operator.Comparison),\n-    (r'(NOT\\s+)?(REGEXP)\\b', tokens.Operator.Comparison),\n-    # Check for keywords, also returns tokens.Name if regex matches\n-    # but the match isn't a keyword.\n-    (r'\\w[$#\\w]*', PROCESS_AS_KEYWORD),\n-    (r'[;:()\\[\\],\\.]', tokens.Punctuation),\n-    (r'[<>=~!]+', tokens.Operator.Comparison),\n-    (r'[+/@#%^&|^-]+', tokens.Operator),\n-]\n-\n-KEYWORDS = {\n-    'ABORT': tokens.Keyword,\n-    'ABS': tokens.Keyword,\n-    'ABSOLUTE': tokens.Keyword,\n-    'ACCESS': tokens.Keyword,\n-    'ADA': tokens.Keyword,\n-    'ADD': tokens.Keyword,\n-    'ADMIN': tokens.Keyword,\n-    'AFTER': tokens.Keyword,\n-    'AGGREGATE': tokens.Keyword,\n-    'ALIAS': tokens.Keyword,\n-    'ALL': tokens.Keyword,\n-    'ALLOCATE': tokens.Keyword,\n-    'ANALYSE': tokens.Keyword,\n-    'ANALYZE': tokens.Keyword,\n-    'ANY': tokens.Keyword,\n-    'ARRAYLEN': tokens.Keyword,\n-    'ARE': tokens.Keyword,\n-    'ASC': tokens.Keyword.Order,\n-    'ASENSITIVE': tokens.Keyword,\n-    'ASSERTION': tokens.Keyword,\n-    'ASSIGNMENT': tokens.Keyword,\n-    'ASYMMETRIC': tokens.Keyword,\n-    'AT': tokens.Keyword,\n-    'ATOMIC': tokens.Keyword,\n-    'AUDIT': tokens.Keyword,\n-    'AUTHORIZATION': tokens.Keyword,\n-    'AUTO_INCREMENT': tokens.Keyword,\n-    'AVG': tokens.Keyword,\n-\n-    'BACKWARD': tokens.Keyword,\n-    'BEFORE': tokens.Keyword,\n-    'BEGIN': tokens.Keyword,\n-    'BETWEEN': tokens.Keyword,\n-    'BITVAR': tokens.Keyword,\n-    'BIT_LENGTH': tokens.Keyword,\n-    'BOTH': tokens.Keyword,\n-    'BREADTH': tokens.Keyword,\n-\n-    # 'C': tokens.Keyword,  # most likely this is an alias\n-    'CACHE': tokens.Keyword,\n-    'CALL': tokens.Keyword,\n-    'CALLED': tokens.Keyword,\n-    'CARDINALITY': tokens.Keyword,\n-    'CASCADE': tokens.Keyword,\n-    'CASCADED': tokens.Keyword,\n-    'CAST': tokens.Keyword,\n-    'CATALOG': tokens.Keyword,\n-    'CATALOG_NAME': tokens.Keyword,\n-    'CHAIN': tokens.Keyword,\n-    'CHARACTERISTICS': tokens.Keyword,\n-    'CHARACTER_LENGTH': tokens.Keyword,\n-    'CHARACTER_SET_CATALOG': tokens.Keyword,\n-    'CHARACTER_SET_NAME': tokens.Keyword,\n-    'CHARACTER_SET_SCHEMA': tokens.Keyword,\n-    'CHAR_LENGTH': tokens.Keyword,\n-    'CHARSET': tokens.Keyword,\n-    'CHECK': tokens.Keyword,\n-    'CHECKED': tokens.Keyword,\n-    'CHECKPOINT': tokens.Keyword,\n-    'CLASS': tokens.Keyword,\n-    'CLASS_ORIGIN': tokens.Keyword,\n-    'CLOB': tokens.Keyword,\n-    'CLOSE': tokens.Keyword,\n-    'CLUSTER': tokens.Keyword,\n-    'COALESCE': tokens.Keyword,\n-    'COBOL': tokens.Keyword,\n-    'COLLATE': tokens.Keyword,\n-    'COLLATION': tokens.Keyword,\n-    'COLLATION_CATALOG': tokens.Keyword,\n-    'COLLATION_NAME': tokens.Keyword,\n-    'COLLATION_SCHEMA': tokens.Keyword,\n-    'COLLECT': tokens.Keyword,\n-    'COLUMN': tokens.Keyword,\n-    'COLUMN_NAME': tokens.Keyword,\n-    'COMPRESS': tokens.Keyword,\n-    'COMMAND_FUNCTION': tokens.Keyword,\n-    'COMMAND_FUNCTION_CODE': tokens.Keyword,\n-    'COMMENT': tokens.Keyword,\n-    'COMMIT': tokens.Keyword.DML,\n-    'COMMITTED': tokens.Keyword,\n-    'COMPLETION': tokens.Keyword,\n-    'CONCURRENTLY': tokens.Keyword,\n-    'CONDITION_NUMBER': tokens.Keyword,\n-    'CONNECT': tokens.Keyword,\n-    'CONNECTION': tokens.Keyword,\n-    'CONNECTION_NAME': tokens.Keyword,\n-    'CONSTRAINT': tokens.Keyword,\n-    'CONSTRAINTS': tokens.Keyword,\n-    'CONSTRAINT_CATALOG': tokens.Keyword,\n-    'CONSTRAINT_NAME': tokens.Keyword,\n-    'CONSTRAINT_SCHEMA': tokens.Keyword,\n-    'CONSTRUCTOR': tokens.Keyword,\n-    'CONTAINS': tokens.Keyword,\n-    'CONTINUE': tokens.Keyword,\n-    'CONVERSION': tokens.Keyword,\n-    'CONVERT': tokens.Keyword,\n-    'COPY': tokens.Keyword,\n-    'CORRESPONDING': tokens.Keyword,\n-    'COUNT': tokens.Keyword,\n-    'CREATEDB': tokens.Keyword,\n-    'CREATEUSER': tokens.Keyword,\n-    'CROSS': tokens.Keyword,\n-    'CUBE': tokens.Keyword,\n-    'CURRENT': tokens.Keyword,\n-    'CURRENT_DATE': tokens.Keyword,\n-    'CURRENT_PATH': tokens.Keyword,\n-    'CURRENT_ROLE': tokens.Keyword,\n-    'CURRENT_TIME': tokens.Keyword,\n-    'CURRENT_TIMESTAMP': tokens.Keyword,\n-    'CURRENT_USER': tokens.Keyword,\n-    'CURSOR': tokens.Keyword,\n-    'CURSOR_NAME': tokens.Keyword,\n-    'CYCLE': tokens.Keyword,\n-\n-    'DATA': tokens.Keyword,\n-    'DATABASE': tokens.Keyword,\n-    'DATETIME_INTERVAL_CODE': tokens.Keyword,\n-    'DATETIME_INTERVAL_PRECISION': tokens.Keyword,\n-    'DAY': tokens.Keyword,\n-    'DEALLOCATE': tokens.Keyword,\n-    'DECLARE': tokens.Keyword,\n-    'DEFAULT",
+      "diff_truncated": true,
+      "test": {
+        "passed": false,
+        "return_code": 1,
+        "timed_out": false,
+        "started": true,
+        "timeout_seconds": null,
+        "output_tail": "  +     ),\n  +     (\n  +         Token.Error,\n  +         'P',\n  +     ),\n  +     (\n  +         Token.Error,\n  +         'A',\n  +     ),\n  +     (\n  +         Token.Error,\n  +         'M',\n  +     ),\n  +     (\n  +         Token.Error,\n  +         ' ',\n  +     ),\n  +     (\n  +         Token.Error,\n  +         'E',\n  +     ),\n  +     (\n  +         Token.Error,\n  +         'G',\n  +     ),\n  +     (\n  +         Token.Error,\n  +         'G',\n  +     ),\n  +     (\n  +         Token.Error,\n  +         'S',\n  +     ),\n  +     (\n  +         Token.Error,\n            ';',\n        ),\n    ]\nFAILED tests/test_parse.py::test_configurable_regex - AttributeError: module 'sqlparse.keywords' has no attribute 'SQL_REGEX'\n======================== 68 failed, 7 passed in 15.72s =========================",
+        "output_truncated": true
+      },
+      "diagnosis": null,
+      "diagnosis_error": "ContextTooLarge: Estimated input 147690175 tokens exceeds configured limit 120000.",
+      "avoid_file_paths_after": [],
+      "exploration_rounds": 7,
+      "exploration": [
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "sqlparse/keywords.py"
+          },
+          "ok": true,
+          "result_size": 24029,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "$$"
+          },
+          "ok": true,
+          "result_size": 13,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "dollar"
+          },
+          "ok": true,
+          "result_size": 6,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_parse.py"
+          },
+          "ok": true,
+          "result_size": 17790,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "tokens.Literal"
+          },
+          "ok": true,
+          "result_size": 1,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "list_directory",
+          "arguments": {
+            "dir_path": "."
+          },
+          "ok": true,
+          "result_size": 17,
+          "result_unit": "entries",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "(?<!\\S)"
+          },
+          "ok": true,
+          "result_size": 0,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "_A-Z"
+          },
+          "ok": true,
+          "result_size": 3,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_regressions.py"
+          },
+          "ok": true,
+          "result_size": 14346,
+          "result_unit": "characters",
+          "error": null
+        }
+      ],
+      "exploration_truncated": false
+    }
+  ],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/test_parse.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "        t = sqlparse.split(\"\"\"\n        CREATE OR REPLACE FUNCTION testfunc1(integer) RETURNS integer AS $PROC_1$\n              ....\n        $PROC_1$ LANGUAGE plpgsql;\n        CREATE OR REPLACE FUNCTION testfunc2(integer) RETURNS integer AS $PROC_2$\n              ....\n        $PROC_2$ LANGUAGE plpgsql;\"\"\")\n        assert len(t) == 2\n    \n        # operators are valid infront of dollar quoted strings\n        t = sqlparse.split(\"\"\"UPDATE SET foo =$$bar;SELECT bar$$\"\"\")\n>       assert len(t) == 1\nE       AssertionError: assert 2 == 1\nE        +  where 2 = len(['UPDATE SET foo =$$bar;', 'SELECT bar$$'])\n\ntests/test_parse.py:185: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_parse.py::test_psql_quotation_marks - AssertionError: assert 2 == 1\n +  where 2 = len(['UPDATE SET foo =$$bar;', 'SELECT bar$$'])\n========================= 1 failed, 74 passed in 0.24s =========================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.05395059800002855,
+      "log_tail": "Installed Python 3.11.17 in 40ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.024542930000052365,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:dev",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.07323137200000929,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 5 packages in 4ms\nInstalled 5 packages in 35ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.2.0",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 2,
+          "succeeded": false,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 49.24132820400018,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nerror: Failed to build `sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse`\n  cause: Failed to resolve requirements from `build-system.requires`\n  cause: No solution found when resolving: `flit-core>=3.2, <4`\n  cause: Request failed after 3 retries in 48.9s\n  cause: Failed to fetch: https://pypi.org/simple/flit-core/\n  cause: error sending request for url (https://pypi.org/simple/flit-core/)\n  cause: client error (Connect)\n  cause: operation timed out",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.7157752510001956,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 1 package in 1.09s\n   Building sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\n      Built sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\nPrepared 1 package in 440ms\nInstalled 1 package in 3ms\n + sqlparse==0.5.0.dev0 (from file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse)\nwarning: The package `sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.5388193650001085,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 1 package in 925ms\n   Building sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\n      Built sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\nPrepared 1 package in 352ms\nUninstalled 1 package in 0.90ms\nInstalled 1 package in 6ms\n ~ sqlparse==0.5.0.dev0 (from file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse)\nwarning: The package `sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 1.7551042500001586,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 8 packages in 1.09s\n   Building sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\n      Built sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\nPrepared 7 packages in 459ms\nUninstalled 1 package in 1ms\nInstalled 7 packages in 14ms\n + build==1.6.1\n + flake8==7.4.1\n + mccabe==0.7.0\n + pycodestyle==2.15.0\n + pyflakes==4.0.3\n + pyproject-hooks==1.3.3\n ~ sqlparse==0.5.0.dev0 (from file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse)",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 8 packages in 1.09s\n   Building sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\n      Built sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\nPrepared 7 packages in 459ms\nUninstalled 1 package in 1ms\nInstalled 7 packages in 14ms\n + build==1.6.1\n + flake8==7.4.1\n + mccabe==0.7.0\n + pycodestyle==2.15.0\n + pyflakes==4.0.3\n + pyproject-hooks==1.3.3\n ~ sqlparse==0.5.0.dev0 (from file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse)",
+      "log_truncated": false,
+      "duration_seconds": 54.32476824200012
+    },
+    "setup_duration_seconds": 54.47592491899991,
+    "cleanup_errors": []
+  }
+}

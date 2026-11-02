@@ -1,0 +1,237 @@
+{
+  "schema_version": 4,
+  "repository": "tobymao/sqlglot",
+  "issue": 3384,
+  "commit": "f85b8e1017acb9d6b64489076a461d647076b419",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "context_too_large",
+  "failure_class": "agent",
+  "status_reason": "Estimated input 8814608 tokens exceeds configured limit 120000.",
+  "error": "Estimated input 8814608 tokens exceeds configured limit 120000.",
+  "started_at": "2026-10-26T13:17:17.565556+00:00",
+  "finished_at": "2026-10-26T13:17:41.752835+00:00",
+  "duration_seconds": 24.18728197700011,
+  "attempts": 0,
+  "llm_calls": 2,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": null,
+  "estimated_input_tokens": 8814608,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:17:40.612554Z",
+      "success": true,
+      "input_tokens": 2664,
+      "output_tokens": 116,
+      "total_tokens": 2780,
+      "latency_seconds": 3.1423372330000348,
+      "estimated_input_tokens": 4498,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:17:41.488613Z",
+      "success": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_seconds": 0.0,
+      "estimated_input_tokens": 8814608,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/dialects/test_trino.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "            f\"{message}. Line {token.line}, Col: {token.col}.\\n\"\n            f\"  {start_context}\\033[4m{highlight}\\033[0m{end_context}\",\n            description=message,\n            line=token.line,\n            col=token.col,\n            start_context=start_context,\n            highlight=highlight,\n            end_context=end_context,\n        )\n    \n        if self.error_level == ErrorLevel.IMMEDIATE:\n>           raise error\nE           sqlglot.errors.ParseError: Expecting ). Line 1, Col: 20.\nE             SELECT TRIM('!' \u001b[4mFROM\u001b[0m '!foo!')\n\nsqlglot/parser.py:1285: ParseError\n=========================== short test summary info ============================\nFAILED tests/dialects/test_trino.py::TestTrino::test_trim - sqlglot.errors.ParseError: Expecting ). Line 1, Col: 20.\n  SELECT TRIM('!' \u001b[4mFROM\u001b[0m '!foo!')\n============================== 1 failed in 1.55s ===============================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.04898456399996576,
+      "log_tail": "Installed Python 3.11.17 in 35ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.01199134700027571,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:dev",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.0345500040002662,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv\nResolved 5 packages in 2ms\nInstalled 5 packages in 14ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.1.1",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.509315373999925,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv\nResolved 1 package in 1.55s\n   Building sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\n      Built sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\nPrepared 1 package in 784ms\nInstalled 1 package in 1ms\n + sqlglot==0.0.1.dev1 (from file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot)\nwarning: The package `sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot` does not have an extra named `test`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.5032835079996403,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv\nResolved 1 package in 1.50s\n   Building sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\n      Built sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\nPrepared 1 package in 784ms\nUninstalled 1 package in 0.79ms\nInstalled 1 package in 1ms\n ~ sqlglot==0.0.1.dev1 (from file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot)\nwarning: The package `sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.2987230489998183,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv\nResolved 1 package in 1.32s\n   Building sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\n      Built sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\nPrepared 1 package in 773ms\nUninstalled 1 package in 0.77ms\nInstalled 1 package in 1ms\n ~ sqlglot==0.0.1.dev1 (from file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot)\nwarning: The package `sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 3.2704780059998484,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv\nResolved 35 packages in 1.94s\n   Building sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\n      Built sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\nPrepared 1 package in 853ms\nUninstalled 1 package in 0.74ms\nInstalled 33 packages in 234ms\n + ast-serialize==0.13.1\n + cfgv==3.5.0\n + distlib==0.4.4\n + duckdb==2.0.0\n + filelock==4.2.4\n + identify==2.6.20\n + jinja2==3.1.6\n + librt==0.16.0\n + markdown2==2.5.5\n + markupsafe==3.0.4\n + maturin==1.15.0\n + mypy==2.4.0\n + mypy-extensions==1.1.0\n + nodeenv==1.11.0\n + numpy==2.4.6\n + pandas==3.1.0\n + pandas-stubs==3.0.5.260914\n + pathspec==1.1.1\n + pdoc==16.0.0\n + platformdirs==4.13.5\n + pre-commit==4.7.0\n + py4j==0.10.9.9\n + pyspark==4.2.0\n + python-dateutil==3.0.0\n + python-discovery==1.6.4\n + pyyaml==6.0.3\n + ruff==0.3.2\n + six==1.17.0\n ~ sqlglot==0.0.1.dev1 (from file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot)\n + types-python-dateutil==2.9.0.20261021\n + typing-extensions==4.16.0\n + tzdata==2026.5\n + virtualenv==21.14.13",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/tobymao__sqlglot__3384/venv\nResolved 35 packages in 1.94s\n   Building sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\n      Built sqlglot @ file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot\nPrepared 1 package in 853ms\nUninstalled 1 package in 0.74ms\nInstalled 33 packages in 234ms\n + ast-serialize==0.13.1\n + cfgv==3.5.0\n + distlib==0.4.4\n + duckdb==2.0.0\n + filelock==4.2.4\n + identify==2.6.20\n + jinja2==3.1.6\n + librt==0.16.0\n + markdown2==2.5.5\n + markupsafe==3.0.4\n + maturin==1.15.0\n + mypy==2.4.0\n + mypy-extensions==1.1.0\n + nodeenv==1.11.0\n + numpy==2.4.6\n + pandas==3.1.0\n + pandas-stubs==3.0.5.260914\n + pathspec==1.1.1\n + pdoc==16.0.0\n + platformdirs==4.13.5\n + pre-commit==4.7.0\n + py4j==0.10.9.9\n + pyspark==4.2.0\n + python-dateutil==3.0.0\n + python-discovery==1.6.4\n + pyyaml==6.0.3\n + ruff==0.3.2\n + six==1.17.0\n ~ sqlglot==0.0.1.dev1 (from file:///workspaces/Debuggernaut/workspace/tobymao__sqlglot)\n + types-python-dateutil==2.9.0.20261021\n + typing-extensions==4.16.0\n + tzdata==2026.5\n + virtualenv==21.14.13",
+      "log_truncated": false,
+      "duration_seconds": 10.616831897999873
+    },
+    "setup_duration_seconds": 10.701838857999974,
+    "cleanup_errors": []
+  }
+}

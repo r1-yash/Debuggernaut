@@ -1,0 +1,22 @@
+{
+  "schema_version": 4,
+  "started_at": "2026-11-02T14:04:51.417554+00:00",
+  "finished_at": "2026-11-02T14:35:38.754975+00:00",
+  "duration_seconds": 1847.337419159,
+  "counts": {
+    "total": 4,
+    "succeeded": 0,
+    "failed": 3,
+    "test_timeout": 0,
+    "context_too_large": 0,
+    "could_not_install": 1,
+    "provider_unavailable": 0,
+    "errored": 0
+  },
+  "reports": [
+    "runs/20261102T140451Z_andialbrecht-sqlparse_763.json",
+    "runs/20261102T140840Z_Fatal1ty-mashumaro_184.json",
+    "runs/20261102T141815Z_HBehrens-fixup_shaper_svg_2.json",
+    "runs/20261102T141901Z_iterative-shtab_165.json"
+  ]
+}

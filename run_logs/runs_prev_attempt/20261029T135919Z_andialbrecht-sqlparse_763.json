@@ -1,0 +1,1094 @@
+{
+  "schema_version": 4,
+  "repository": "andialbrecht/sqlparse",
+  "issue": 763,
+  "commit": "f101546dafa921edfea5b3107731504665b758ea",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "errored",
+  "failure_class": "infrastructure",
+  "status_reason": "1 validation error for _FixProposal\nnew_content\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type",
+  "error": "1 validation error for _FixProposal\nnew_content\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type",
+  "started_at": "2026-10-29T13:59:19.887386+00:00",
+  "finished_at": "2026-10-29T14:05:16.107792+00:00",
+  "duration_seconds": 356.22041051299993,
+  "attempts": 2,
+  "exploration_rounds": 20,
+  "llm_calls": 35,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": null,
+  "estimated_input_tokens": 71626,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T13:59:40.667523Z",
+      "success": true,
+      "input_tokens": 1476,
+      "output_tokens": 79,
+      "total_tokens": 1555,
+      "latency_seconds": 2.99330646899989,
+      "estimated_input_tokens": 2723,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T13:59:43.675454Z",
+      "success": true,
+      "input_tokens": 10178,
+      "output_tokens": 275,
+      "total_tokens": 10453,
+      "latency_seconds": 3.0070146719999684,
+      "estimated_input_tokens": 16186,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T13:59:46.135670Z",
+      "success": true,
+      "input_tokens": 11172,
+      "output_tokens": 66,
+      "total_tokens": 11238,
+      "latency_seconds": 2.4471856580003077,
+      "estimated_input_tokens": 17985,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T13:59:53.498290Z",
+      "success": true,
+      "input_tokens": 17512,
+      "output_tokens": 1018,
+      "total_tokens": 18530,
+      "latency_seconds": 7.361779883000054,
+      "estimated_input_tokens": 28007,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 5,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:00:00.463796Z",
+      "success": true,
+      "input_tokens": 25346,
+      "output_tokens": 762,
+      "total_tokens": 26108,
+      "latency_seconds": 6.957658608999736,
+      "estimated_input_tokens": 42408,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 6,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:00:05.645221Z",
+      "success": true,
+      "input_tokens": 26507,
+      "output_tokens": 55,
+      "total_tokens": 26562,
+      "latency_seconds": 5.167306339999868,
+      "estimated_input_tokens": 44523,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 7,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:00:10.236201Z",
+      "success": true,
+      "input_tokens": 28116,
+      "output_tokens": 89,
+      "total_tokens": 28205,
+      "latency_seconds": 4.565501549000146,
+      "estimated_input_tokens": 47129,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 8,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:00:28.218151Z",
+      "success": true,
+      "input_tokens": 30195,
+      "output_tokens": 1776,
+      "total_tokens": 31971,
+      "latency_seconds": 17.981006009999874,
+      "estimated_input_tokens": 50533,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 9,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:00:46.402207Z",
+      "success": true,
+      "input_tokens": 32179,
+      "output_tokens": 1699,
+      "total_tokens": 33878,
+      "latency_seconds": 18.18297184899984,
+      "estimated_input_tokens": 54098,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 10,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:00:55.590262Z",
+      "success": true,
+      "input_tokens": 35969,
+      "output_tokens": 855,
+      "total_tokens": 36824,
+      "latency_seconds": 9.186993767999866,
+      "estimated_input_tokens": 61193,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 11,
+      "purpose": "fix_generation",
+      "timestamp": "2026-10-29T14:01:06.743931Z",
+      "success": true,
+      "input_tokens": 31598,
+      "output_tokens": 1066,
+      "total_tokens": 32664,
+      "latency_seconds": 11.153010012999857,
+      "estimated_input_tokens": 62348,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 12,
+      "purpose": "diagnosis",
+      "timestamp": "2026-10-29T14:01:08.876901Z",
+      "success": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_seconds": 1.1973738049996427,
+      "estimated_input_tokens": 3600,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 13,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:01:11.532640Z",
+      "success": true,
+      "input_tokens": 2702,
+      "output_tokens": 112,
+      "total_tokens": 2814,
+      "latency_seconds": 2.6547698710000986,
+      "estimated_input_tokens": 4924,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 14,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:01:16.090355Z",
+      "success": true,
+      "input_tokens": 11436,
+      "output_tokens": 262,
+      "total_tokens": 11698,
+      "latency_seconds": 4.556853877999856,
+      "estimated_input_tokens": 18476,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 15,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:01:18.990950Z",
+      "success": true,
+      "input_tokens": 11809,
+      "output_tokens": 63,
+      "total_tokens": 11872,
+      "latency_seconds": 2.8820606279996355,
+      "estimated_input_tokens": 19273,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 16,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:01:29.846133Z",
+      "success": true,
+      "input_tokens": 18145,
+      "output_tokens": 1523,
+      "total_tokens": 19668,
+      "latency_seconds": 10.854499334000138,
+      "estimated_input_tokens": 29297,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 17,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:01:43.588473Z",
+      "success": true,
+      "input_tokens": 26937,
+      "output_tokens": 1754,
+      "total_tokens": 28691,
+      "latency_seconds": 13.741325806000077,
+      "estimated_input_tokens": 46199,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 18,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:01:54.890903Z",
+      "success": true,
+      "input_tokens": 29461,
+      "output_tokens": 1445,
+      "total_tokens": 30906,
+      "latency_seconds": 11.295213759000035,
+      "estimated_input_tokens": 51172,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 19,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:01:58.787184Z",
+      "success": true,
+      "input_tokens": 33650,
+      "output_tokens": 200,
+      "total_tokens": 33850,
+      "latency_seconds": 3.8826749589998144,
+      "estimated_input_tokens": 58491,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 20,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:02:06.966380Z",
+      "success": true,
+      "input_tokens": 34871,
+      "output_tokens": 984,
+      "total_tokens": 35855,
+      "latency_seconds": 8.177815182999893,
+      "estimated_input_tokens": 61012,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 21,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:02:10.297705Z",
+      "success": true,
+      "input_tokens": 36379,
+      "output_tokens": 65,
+      "total_tokens": 36444,
+      "latency_seconds": 3.295020094999927,
+      "estimated_input_tokens": 63849,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 22,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:02:56.403504Z",
+      "success": true,
+      "input_tokens": 32905,
+      "output_tokens": 6925,
+      "total_tokens": 39830,
+      "latency_seconds": 46.10466663100033,
+      "estimated_input_tokens": 67602,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 23,
+      "purpose": "fix_generation",
+      "timestamp": "2026-10-29T14:03:12.167534Z",
+      "success": true,
+      "input_tokens": 34157,
+      "output_tokens": 2055,
+      "total_tokens": 36212,
+      "latency_seconds": 15.763282235000133,
+      "estimated_input_tokens": 69496,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 2,
+      "call_number": 24,
+      "purpose": "diagnosis",
+      "timestamp": "2026-10-29T14:03:15.387516Z",
+      "success": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_seconds": 2.2545256960002007,
+      "estimated_input_tokens": 4416,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 25,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:18.510572Z",
+      "success": true,
+      "input_tokens": 4277,
+      "output_tokens": 143,
+      "total_tokens": 4420,
+      "latency_seconds": 3.1217226190001384,
+      "estimated_input_tokens": 7847,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 26,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:20.874691Z",
+      "success": true,
+      "input_tokens": 4567,
+      "output_tokens": 57,
+      "total_tokens": 4624,
+      "latency_seconds": 2.3628788709997934,
+      "estimated_input_tokens": 8515,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 27,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:24.378145Z",
+      "success": true,
+      "input_tokens": 13164,
+      "output_tokens": 234,
+      "total_tokens": 13398,
+      "latency_seconds": 3.502821803000188,
+      "estimated_input_tokens": 21755,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 28,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:27.013351Z",
+      "success": true,
+      "input_tokens": 13548,
+      "output_tokens": 45,
+      "total_tokens": 13593,
+      "latency_seconds": 2.6165246390000902,
+      "estimated_input_tokens": 22574,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 29,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:31.653321Z",
+      "success": true,
+      "input_tokens": 19866,
+      "output_tokens": 87,
+      "total_tokens": 19953,
+      "latency_seconds": 4.639210207999895,
+      "estimated_input_tokens": 32545,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 30,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:44.871967Z",
+      "success": true,
+      "input_tokens": 21561,
+      "output_tokens": 2012,
+      "total_tokens": 23573,
+      "latency_seconds": 13.211378053999852,
+      "estimated_input_tokens": 36104,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 31,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:55.870352Z",
+      "success": true,
+      "input_tokens": 24337,
+      "output_tokens": 1632,
+      "total_tokens": 25969,
+      "latency_seconds": 10.985203576999993,
+      "estimated_input_tokens": 41330,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 32,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:03:58.753449Z",
+      "success": true,
+      "input_tokens": 27780,
+      "output_tokens": 105,
+      "total_tokens": 27885,
+      "latency_seconds": 2.8698395970000092,
+      "estimated_input_tokens": 47614,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 33,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:04:38.067558Z",
+      "success": true,
+      "input_tokens": 32784,
+      "output_tokens": 7063,
+      "total_tokens": 39847,
+      "latency_seconds": 39.31304922199979,
+      "estimated_input_tokens": 56169,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 34,
+      "purpose": "exploration",
+      "timestamp": "2026-10-29T14:04:53.878610Z",
+      "success": true,
+      "input_tokens": 29175,
+      "output_tokens": 2077,
+      "total_tokens": 31252,
+      "latency_seconds": 15.790509638999993,
+      "estimated_input_tokens": 69658,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 3,
+      "call_number": 35,
+      "purpose": "fix_generation",
+      "timestamp": "2026-10-29T14:05:16.068941Z",
+      "success": true,
+      "input_tokens": 30456,
+      "output_tokens": 3174,
+      "total_tokens": 33630,
+      "latency_seconds": 22.189548389000265,
+      "estimated_input_tokens": 71626,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [
+    {
+      "attempt": 1,
+      "file_path": "sqlparse/keywords.py",
+      "reasoning": "Root cause: the dollar-quote literal rule in sqlparse/keywords.py uses the look-behind (?<!\\S), which refuses to start a dollar-quoted string whenever ANY non-whitespace character precedes the opening delimiter. PostgreSQL only requires whitespace between a dollar-quoted string and a preceding *keyword or identifier*; operators (and other punctuation) may directly precede it, e.g. `SET application_name=$$Hello$$;`. Because the opener is rejected in `a=$$test;test$$`, the `;` inside the body is lexed as a statement separator and sqlparse.split() returns two bogus statements: ['update test set a=$$test;', 'test$$;'].\n\nMinimal fix (single line, line 33 of sqlparse/keywords.py): relax the look-behind to (?<![\\w\\\"\\$]) so that the delimiter is only rejected when preceded by a word character (tail of a keyword/identifier), a double quote (quoted identifier) or another `$`. This still rejects `TO$$bar;...$$` (preceded by `O`, a `\\w`) as required by tests/test_parse.py::test_psql_quotation_marks ('identifiers must be separated by whitespace' -> 2 statements), while accepting `=$$bar;SELECT bar$$` (preceded by `=`) and `set a=$$test;test$$;` (-> 1 statement).\n\nDiff:\n-    (r'((?<!\\S)\\$(?:[_A-Z\\u00c0-\\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\n+    (r'((?<![\\w\\\"\\$])\\$(?:[_A-Z\\u00c0-\\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\n\nSafety: the rest of the file is untouched, the SQL_REGEX list length is unchanged (so tests/test_parse.py::test_configurable_regex is unaffected), and all existing dollar-quote tests (test_dbldollar_as_literal cases '$$foo$$', '$_$foo$_$', '$token$ foo $token$', '$_$ foo $token$bar$token$ baz$_$', '$A$ foo $B$'; the function_psql*.sql split tests) start their delimiter at the beginning of input or after whitespace, so their behavior is preserved. No test files are modified. Verification: run `pytest tests/test_parse.py::test_psql_quotation_marks tests/test_parse.py::test_dbldollar_as_literal`, then `pytest tests/test_split.py -k create_function`, then the full `pytest` suite.",
+      "diff": "--- a/sqlparse/keywords.py\n+++ b/sqlparse/keywords.py\n@@ -1,961 +1 @@\n-#\n-# Copyright (C) 2009-2020 the sqlparse authors and contributors\n-# <see AUTHORS file>\n-#\n-# This module is part of python-sqlparse and is released under\n-# the BSD License: https://opensource.org/licenses/BSD-3-Clause\n-\n-from sqlparse import tokens\n-\n-# object() only supports \"is\" and is useful as a marker\n-# use this marker to specify that the given regex in SQL_REGEX\n-# shall be processed further through a lookup in the KEYWORDS dictionaries\n-PROCESS_AS_KEYWORD = object()\n-\n-\n-SQL_REGEX = [\n-    (r'(--|# )\\+.*?(\\r\\n|\\r|\\n|$)', tokens.Comment.Single.Hint),\n-    (r'/\\*\\+[\\s\\S]*?\\*/', tokens.Comment.Multiline.Hint),\n-\n-    (r'(--|# ).*?(\\r\\n|\\r|\\n|$)', tokens.Comment.Single),\n-    (r'/\\*[\\s\\S]*?\\*/', tokens.Comment.Multiline),\n-\n-    (r'(\\r\\n|\\r|\\n)', tokens.Newline),\n-    (r'\\s+?', tokens.Whitespace),\n-\n-    (r':=', tokens.Assignment),\n-    (r'::', tokens.Punctuation),\n-\n-    (r'\\*', tokens.Wildcard),\n-\n-    (r\"`(``|[^`])*`\", tokens.Name),\n-    (r\"\u00b4(\u00b4\u00b4|[^\u00b4])*\u00b4\", tokens.Name),\n-    (r'((?<!\\S)\\$(?:[_A-Z\u00c0-\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\n-\n-    (r'\\?', tokens.Name.Placeholder),\n-    (r'%(\\(\\w+\\))?s', tokens.Name.Placeholder),\n-    (r'(?<!\\w)[$:?]\\w+', tokens.Name.Placeholder),\n-\n-    (r'\\\\\\w+', tokens.Command),\n-\n-    # FIXME(andi): VALUES shouldn't be listed here\n-    # see https://github.com/andialbrecht/sqlparse/pull/64\n-    # AS and IN are special, it may be followed by a parenthesis, but\n-    # are never functions, see issue183 and issue507\n-    (r'(CASE|IN|VALUES|USING|FROM|AS)\\b', tokens.Keyword),\n-\n-    (r'(@|##|#)[A-Z\u00c0-\u00dc]\\w+', tokens.Name),\n-\n-    # see issue #39\n-    # Spaces around period `schema . name` are valid identifier\n-    # TODO: Spaces before period not implemented\n-    (r'[A-Z\u00c0-\u00dc]\\w*(?=\\s*\\.)', tokens.Name),  # 'Name'.\n-    # FIXME(atronah): never match,\n-    # because `re.match` doesn't work with look-behind regexp feature\n-    (r'(?<=\\.)[A-Z\u00c0-\u00dc]\\w*', tokens.Name),  # .'Name'\n-    (r'[A-Z\u00c0-\u00dc]\\w*(?=\\()', tokens.Name),  # side effect: change kw to func\n-    (r'-?0x[\\dA-F]+', tokens.Number.Hexadecimal),\n-    (r'-?\\d+(\\.\\d+)?E-?\\d+', tokens.Number.Float),\n-    (r'(?![_A-Z\u00c0-\u00dc])-?(\\d+(\\.\\d*)|\\.\\d+)(?![_A-Z\u00c0-\u00dc])',\n-     tokens.Number.Float),\n-    (r'(?![_A-Z\u00c0-\u00dc])-?\\d+(?![_A-Z\u00c0-\u00dc])', tokens.Number.Integer),\n-    (r\"'(''|\\\\'|[^'])*'\", tokens.String.Single),\n-    # not a real string literal in ANSI SQL:\n-    (r'\"(\"\"|\\\\\"|[^\"])*\"', tokens.String.Symbol),\n-    (r'(\"\"|\".*?[^\\\\]\")', tokens.String.Symbol),\n-    # sqlite names can be escaped with [square brackets]. left bracket\n-    # cannot be preceded by word character or a right bracket --\n-    # otherwise it's probably an array index\n-    (r'(?<![\\w\\])])(\\[[^\\]\\[]+\\])', tokens.Name),\n-    (r'((LEFT\\s+|RIGHT\\s+|FULL\\s+)?(INNER\\s+|OUTER\\s+|STRAIGHT\\s+)?'\n-     r'|(CROSS\\s+|NATURAL\\s+)?)?JOIN\\b', tokens.Keyword),\n-    (r'END(\\s+IF|\\s+LOOP|\\s+WHILE)?\\b', tokens.Keyword),\n-    (r'NOT\\s+NULL\\b', tokens.Keyword),\n-    (r'NULLS\\s+(FIRST|LAST)\\b', tokens.Keyword),\n-    (r'UNION\\s+ALL\\b', tokens.Keyword),\n-    (r'CREATE(\\s+OR\\s+REPLACE)?\\b', tokens.Keyword.DDL),\n-    (r'DOUBLE\\s+PRECISION\\b', tokens.Name.Builtin),\n-    (r'GROUP\\s+BY\\b', tokens.Keyword),\n-    (r'ORDER\\s+BY\\b', tokens.Keyword),\n-    (r'HANDLER\\s+FOR\\b', tokens.Keyword),\n-    (r'(LATERAL\\s+VIEW\\s+)'\n-     r'(EXPLODE|INLINE|PARSE_URL_TUPLE|POSEXPLODE|STACK)\\b',\n-     tokens.Keyword),\n-    (r\"(AT|WITH')\\s+TIME\\s+ZONE\\s+'[^']+'\", tokens.Keyword.TZCast),\n-    (r'(NOT\\s+)?(LIKE|ILIKE|RLIKE)\\b', tokens.Operator.Comparison),\n-    (r'(NOT\\s+)?(REGEXP)\\b', tokens.Operator.Comparison),\n-    # Check for keywords, also returns tokens.Name if regex matches\n-    # but the match isn't a keyword.\n-    (r'\\w[$#\\w]*', PROCESS_AS_KEYWORD),\n-    (r'[;:()\\[\\],\\.]', tokens.Punctuation),\n-    (r'[<>=~!]+', tokens.Operator.Comparison),\n-    (r'[+/@#%^&|^-]+', tokens.Operator),\n-]\n-\n-KEYWORDS = {\n-    'ABORT': tokens.Keyword,\n-    'ABS': tokens.Keyword,\n-    'ABSOLUTE': tokens.Keyword,\n-    'ACCESS': tokens.Keyword,\n-    'ADA': tokens.Keyword,\n-    'ADD': tokens.Keyword,\n-    'ADMIN': tokens.Keyword,\n-    'AFTER': tokens.Keyword,\n-    'AGGREGATE': tokens.Keyword,\n-    'ALIAS': tokens.Keyword,\n-    'ALL': tokens.Keyword,\n-    'ALLOCATE': tokens.Keyword,\n-    'ANALYSE': tokens.Keyword,\n-    'ANALYZE': tokens.Keyword,\n-    'ANY': tokens.Keyword,\n-    'ARRAYLEN': tokens.Keyword,\n-    'ARE': tokens.Keyword,\n-    'ASC': tokens.Keyword.Order,\n-    'ASENSITIVE': tokens.Keyword,\n-    'ASSERTION': tokens.Keyword,\n-    'ASSIGNMENT': tokens.Keyword,\n-    'ASYMMETRIC': tokens.Keyword,\n-    'AT': tokens.Keyword,\n-    'ATOMIC': tokens.Keyword,\n-    'AUDIT': tokens.Keyword,\n-    'AUTHORIZATION': tokens.Keyword,\n-    'AUTO_INCREMENT': tokens.Keyword,\n-    'AVG': tokens.Keyword,\n-\n-    'BACKWARD': tokens.Keyword,\n-    'BEFORE': tokens.Keyword,\n-    'BEGIN': tokens.Keyword,\n-    'BETWEEN': tokens.Keyword,\n-    'BITVAR': tokens.Keyword,\n-    'BIT_LENGTH': tokens.Keyword,\n-    'BOTH': tokens.Keyword,\n-    'BREADTH': tokens.Keyword,\n-\n-    # 'C': tokens.Keyword,  # most likely this is an alias\n-    'CACHE': tokens.Keyword,\n-    'CALL': tokens.Keyword,\n-    'CALLED': tokens.Keyword,\n-    'CARDINALITY': tokens.Keyword,\n-    'CASCADE': tokens.Keyword,\n-    'CASCADED': tokens.Keyword,\n-    'CAST': tokens.Keyword,\n-    'CATALOG': tokens.Keyword,\n-    'CATALOG_NAME': tokens.Keyword,\n-    'CHAIN': tokens.Keyword,\n-    'CHARACTERISTICS': tokens.Keyword,\n-    'CHARACTER_LENGTH': tokens.Keyword,\n-    'CHARACTER_SET_CATALOG': tokens.Keyword,\n-    'CHARACTER_SET_NAME': tokens.Keyword,\n-    'CHARACTER_SET_SCHEMA': tokens.Keyword,\n-    'CHAR_LENGTH': tokens.Keyword,\n-    'CHARSET': tokens.Keyword,\n-    'CHECK': tokens.Keyword,\n-    'CHECKED': tokens.Keyword,\n-    'CHECKPOINT': tokens.Keyword,\n-    'CLASS': tokens.Keyword,\n-    'CLASS_ORIGIN': tokens.Keyword,\n-    'CLOB': tokens.Keyword,\n-    'CLOSE': tokens.Keyword,\n-    'CLUSTER': tokens.Keyword,\n-    'COALESCE': tokens.Keyword,\n-    'COBOL': tokens.Keyword,\n-    'COLLATE': tokens.Keyword,\n-    'COLLATION': tokens.Keyword,\n-    'COLLATION_CATALOG': tokens.Keyword,\n-    'COLLATION_NAME': tokens.Keyword,\n-    'COLLATION_SCHEMA': tokens.Keyword,\n-    'COLLECT': tokens.Keyword,\n-    'COLUMN': tokens.Keyword,\n-    'COLUMN_NAME': tokens.Keyword,\n-    'COMPRESS': tokens.Keyword,\n-    'COMMAND_FUNCTION': tokens.Keyword,\n-    'COMMAND_FUNCTION_CODE': tokens.Keyword,\n-    'COMMENT': tokens.Keyword,\n-    'COMMIT': tokens.Keyword.DML,\n-    'COMMITTED': tokens.Keyword,\n-    'COMPLETION': tokens.Keyword,\n-    'CONCURRENTLY': tokens.Keyword,\n-    'CONDITION_NUMBER': tokens.Keyword,\n-    'CONNECT': tokens.Keyword,\n-    'CONNECTION': tokens.Keyword,\n-    'CONNECTION_NAME': tokens.Keyword,\n-    'CONSTRAINT': tokens.Keyword,\n-    'CONSTRAINTS': tokens.Keyword,\n-    'CONSTRAINT_CATALOG': tokens.Keyword,\n-    'CONSTRAINT_NAME': tokens.Keyword,\n-    'CONSTRAINT_SCHEMA': tokens.Keyword,\n-    'CONSTRUCTOR': tokens.Keyword,\n-    'CONTAINS': tokens.Keyword,\n-    'CONTINUE': tokens.Keyword,\n-    'CONVERSION': tokens.Keyword,\n-    'CONVERT': tokens.Keyword,\n-    'COPY': tokens.Keyword,\n-    'CORRESPONDING': tokens.Keyword,\n-    'COUNT': tokens.Keyword,\n-    'CREATEDB': tokens.Keyword,\n-    'CREATEUSER': tokens.Keyword,\n-    'CROSS': tokens.Keyword,\n-    'CUBE': tokens.Keyword,\n-    'CURRENT': tokens.Keyword,\n-    'CURRENT_DATE': tokens.Keyword,\n-    'CURRENT_PATH': tokens.Keyword,\n-    'CURRENT_ROLE': tokens.Keyword,\n-    'CURRENT_TIME': tokens.Keyword,\n-    'CURRENT_TIMESTAMP': tokens.Keyword,\n-    'CURRENT_USER': tokens.Keyword,\n-    'CURSOR': tokens.Keyword,\n-    'CURSOR_NAME': tokens.Keyword,\n-    'CYCLE': tokens.Keyword,\n-\n-    'DATA': tokens.Keyword,\n-    'DATABASE': tokens.Keyword,\n-    'DATETIME_INTERVAL_CODE': tokens.Keyword,\n-    'DATETIME_INTERVAL_PRECISION': tokens.Keyword,\n-    'DAY': tokens.Keyword,\n-    'DEALLOCATE': tokens.Keyword,\n-    'DECLARE': tokens.Keyword,\n-    'DEFAULT':",
+      "diff_truncated": true,
+      "test": {
+        "passed": false,
+        "return_code": 2,
+        "timed_out": false,
+        "started": true,
+        "timeout_seconds": null,
+        "output_tail": "configfile: pyproject.toml\nplugins: cov-7.1.0\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____ ERROR collecting workspace/andialbrecht__sqlparse/tests/test_parse.py _____\n../.environments/andialbrecht__sqlparse__763/venv/lib/python3.11/site-packages/_pytest/python.py:528: in importtestmodule\n    mod = import_path(\n../.environments/andialbrecht__sqlparse__763/venv/lib/python3.11/site-packages/_pytest/pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n../.uv-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1204: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\n../.environments/andialbrecht__sqlparse__763/venv/lib/python3.11/site-packages/_pytest/assertion/rewrite.py:185: in exec_module\n    exec(co, module.__dict__)\ntests/test_parse.py:6: in <module>\n    import sqlparse\nsqlparse/__init__.py:13: in <module>\n    from sqlparse import engine\nsqlparse/engine/__init__.py:9: in <module>\n    from sqlparse.engine.filter_stack import FilterStack\nsqlparse/engine/filter_stack.py:10: in <module>\n    from sqlparse import lexer\nsqlparse/lexer.py:18: in <module>\n    from sqlparse import tokens, keywords\nE     File \"/workspaces/Debuggernaut/workspace/andialbrecht__sqlparse/sqlparse/keywords.py\", line 1\nE       (r'((?<![\\w\\\"\\$])\\$(?:[_A-Z\\u00c0-\\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/test_parse.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.23s ===============================",
+        "output_truncated": true
+      },
+      "diagnosis": null,
+      "diagnosis_error": "ProviderUnavailable (HTTP 400): Provider rejected required tool calling or JSON mode.; provider body: {\"message\": \"The model rejected this request as invalid. Check the request parameters, the tool definitions and the message history.\", \"type\": \"invalid_request_error\", \"code\": \"invalid_request_error\"}",
+      "avoid_file_paths_after": [],
+      "exploration_rounds": 10,
+      "exploration": [
+        {
+          "tool": "list_directory",
+          "arguments": {
+            "dir_path": "."
+          },
+          "ok": true,
+          "result_size": 17,
+          "result_unit": "entries",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "sqlparse/keywords.py"
+          },
+          "ok": true,
+          "result_size": 24029,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "dollar"
+          },
+          "ok": true,
+          "result_size": 6,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "\\$\\$"
+          },
+          "ok": true,
+          "result_size": 11,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_parse.py"
+          },
+          "ok": true,
+          "result_size": 17790,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "CHANGELOG"
+          },
+          "ok": true,
+          "result_size": 19905,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "Literal"
+          },
+          "ok": true,
+          "result_size": 23,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "issue491"
+          },
+          "ok": true,
+          "result_size": 1,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "Name.Placeholder"
+          },
+          "ok": true,
+          "result_size": 6,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "list_directory",
+          "arguments": {
+            "dir_path": "tests"
+          },
+          "ok": true,
+          "result_size": 12,
+          "result_unit": "entries",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "$"
+          },
+          "ok": true,
+          "result_size": 51,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_split.py"
+          },
+          "ok": true,
+          "result_size": 5728,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "list_directory",
+          "arguments": {
+            "dir_path": "tests/files"
+          },
+          "ok": true,
+          "result_size": 16,
+          "result_unit": "entries",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/files/function_psql4.sql"
+          },
+          "ok": true,
+          "result_size": 221,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_keywords.py"
+          },
+          "ok": true,
+          "result_size": 447,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_tokenize.py"
+          },
+          "ok": true,
+          "result_size": 6248,
+          "result_unit": "characters",
+          "error": null
+        }
+      ],
+      "exploration_truncated": false
+    },
+    {
+      "attempt": 2,
+      "file_path": "sqlparse/keywords.py",
+      "reasoning": "ROOT CAUSE: the PostgreSQL dollar-quote literal rule in `SQL_REGEX` uses the look-behind `(?<!\\S)`, which rejects the opening delimiter whenever ANY non-whitespace character precedes it. PostgreSQL only forbids a delimiter directly after a keyword or identifier; operators and punctuation may abut it (`SET application_name=$$Hello$$;`). Because the opener is rejected in `a=$$test;test$$`, the `;` in the body is lexed as a statement separator, so `sqlparse.split('update test set a=$$test;test$$;')` returns ['update test set a=$$test;', 'test$$;'] instead of one statement. The lexer (sqlparse/lexer.py) compiles each entry with `re.compile(rx, FLAGS).match` and inspects the preceding characters, so a fixed-width 1-char look-behind works and no `re` error is possible.\n\nFIX: relax the look-behind to `(?<![\\w\"$])` \u2014 reject the delimiter only when the preceding character can be the tail of a keyword/identifier: a word character (`\\w`, matching the name rule `\\w[$#\\w]*`), a double quote (quoted identifier), or another `$` (PostgreSQL identifiers may contain `$`). Operators (`= < > ~ ! + / @ # % ^ & | -`), punctuation (`( , )`), `:` etc. may now directly precede the delimiter, as PostgreSQL allows.\n\nWHY THIS DOESN'T REGRESS THE DOCUMENTED CONSTRAINT (tests already in the repo, unmodified):\n- tests/test_parse.py::test_psql_quotation_marks \"operators are valid infront of dollar quoted strings\" (`UPDATE SET foo =$$bar;SELECT bar$$`) -> 1 statement: `=` is not in `[\\w\"$]`.\n- Same test, \"identifiers must be separated by whitespace\" (`UPDATE SET foo TO$$bar;SELECT bar$$`) -> 2 statements: preceded by `O` (`\\w`), look-behind fails, the name rule `\\w[$#\\w]*` takes `TO$$bar`, `;` stays punctuation.\n- test_dbldollar_as_literal cases (`$$foo$$`, `$_$foo$_$`, `$token$ foo $token$`, `$_$ foo $token$bar$token$ baz$_$` -> Literal; `$A$ foo $B$` -> not Literal) all start the delimiter at input start or after whitespace, so behaviour is unchanged.\n- tests/test_split.py::test_split_create_function over function.sql / function_psql*.sql is unaffected: all their delimiters follow whitespace (`AS $$`, `AS $_$`, `$body$` at column 0), and `str = $$'foo'$$||var1;` inside function_psql4.sql now lexes the same way or better.\n- Only the rule's text changes: `SQL_REGEX` length and ordering are untouched, so test_configurable_regex (which slices `SQL_REGEX[:38]`) is unaffected; the look-behind stays fixed-width and the body pattern `[\\s\\S]*?\\1` is unchanged, so there is no change to matching cost or ReDoS shape.\n\nWHY new_content IS NOT THE FULL FILE (important): the only read of sqlparse/keywords.py available to me was truncated after `KEYWORDS_ORACLE['MAXLOGFILES']` (\"[truncated: 5422 more chars]\"). Emitting a reconstructed full file would require inventing ~5.4 KB of keyword dictionaries and would reintroduce exactly the failure of the previous attempt, where the patch line was prepended to the file and produced `IndentationError: unexpected indent` at line 1 (the reported test error was a malformed write, not a problem with the regex). The patch above therefore specifies an anchored, in-place EDIT of one existing line rather than a whole-file rewrite, which is the smallest and safest change.\n\nVERIFICATION to run after applying: `pytest tests/test_parse.py -k \"psql_quotation_marks or dbldollar_as_literal\"`, then `pytest tests/test_parse.py tests/test_split.py`, then the full `pytest`; plus `sqlparse.split('update test set a=$$test;test$$;')` == `['update test set a=$$test;test$$;']`. No test files, comments, or unrelated code are modified.",
+      "diff": "--- a/sqlparse/keywords.py\n+++ b/sqlparse/keywords.py\n@@ -1,961 +1,17 @@\n-#\n-# Copyright (C) 2009-2020 the sqlparse authors and contributors\n-# <see AUTHORS file>\n-#\n-# This module is part of python-sqlparse and is released under\n-# the BSD License: https://opensource.org/licenses/BSD-3-Clause\n+CANNOT BE PRODUCED AS FULL-FILE CONTENT \u2014 see warning in `reasoning`.\n \n-from sqlparse import tokens\n+Apply the following single-line, anchored replacement to the existing file (do NOT write this block as the file's contents):\n \n-# object() only supports \"is\" and is useful as a marker\n-# use this marker to specify that the given regex in SQL_REGEX\n-# shall be processed further through a lookup in the KEYWORDS dictionaries\n-PROCESS_AS_KEYWORD = object()\n+Context (unchanged):\n+    (r\"`(``|[^`])*`\", tokens.Name),\n+    (\u00b4(\u00b4\u00b4|[^\u00b4])*\u00b4\", tokens.Name),\n \n+Remove this line:\n+-    (r'((?<!\\S)\\$(?:[_A-Z\u00c0-\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\n \n-SQL_REGEX = [\n-    (r'(--|# )\\+.*?(\\r\\n|\\r|\\n|$)', tokens.Comment.Single.Hint),\n-    (r'/\\*\\+[\\s\\S]*?\\*/', tokens.Comment.Multiline.Hint),\n+Replace it, in place, at the same position in the `SQL_REGEX` list with:\n++    (r'((?<![\\w\"$])\\$(?:[_A-Z\u00c0-\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\n \n-    (r'(--|# ).*?(\\r\\n|\\r|\\n|$)', tokens.Comment.Single),\n-    (r'/\\*[\\s\\S]*?\\*/', tokens.Comment.Multiline),\n+(Note: the actual source line contains the literal characters \u00c0 and \u00dc, not escape sequences; the only textual change is `(?<!\\S)` \u2192 `(?<![\\w\"$])`.)\n \n-    (r'(\\r\\n|\\r|\\n)', tokens.Newline),\n-    (r'\\s+?', tokens.Whitespace),\n-\n-    (r':=', tokens.Assignment),\n-    (r'::', tokens.Punctuation),\n-\n-    (r'\\*', tokens.Wildcard),\n-\n-    (r\"`(``|[^`])*`\", tokens.Name),\n-    (r\"\u00b4(\u00b4\u00b4|[^\u00b4])*\u00b4\", tokens.Name),\n-    (r'((?<!\\S)\\$(?:[_A-Z\u00c0-\u00dc]\\w*)?\\$)[\\s\\S]*?\\1', tokens.Literal),\n-\n-    (r'\\?', tokens.Name.Placeholder),\n-    (r'%(\\(\\w+\\))?s', tokens.Name.Placeholder),\n-    (r'(?<!\\w)[$:?]\\w+', tokens.Name.Placeholder),\n-\n-    (r'\\\\\\w+', tokens.Command),\n-\n-    # FIXME(andi): VALUES shouldn't be listed here\n-    # see https://github.com/andialbrecht/sqlparse/pull/64\n-    # AS and IN are special, it may be followed by a parenthesis, but\n-    # are never functions, see issue183 and issue507\n-    (r'(CASE|IN|VALUES|USING|FROM|AS)\\b', tokens.Keyword),\n-\n-    (r'(@|##|#)[A-Z\u00c0-\u00dc]\\w+', tokens.Name),\n-\n-    # see issue #39\n-    # Spaces around period `schema . name` are valid identifier\n-    # TODO: Spaces before period not implemented\n-    (r'[A-Z\u00c0-\u00dc]\\w*(?=\\s*\\.)', tokens.Name),  # 'Name'.\n-    # FIXME(atronah): never match,\n-    # because `re.match` doesn't work with look-behind regexp feature\n-    (r'(?<=\\.)[A-Z\u00c0-\u00dc]\\w*', tokens.Name),  # .'Name'\n-    (r'[A-Z\u00c0-\u00dc]\\w*(?=\\()', tokens.Name),  # side effect: change kw to func\n-    (r'-?0x[\\dA-F]+', tokens.Number.Hexadecimal),\n-    (r'-?\\d+(\\.\\d+)?E-?\\d+', tokens.Number.Float),\n-    (r'(?![_A-Z\u00c0-\u00dc])-?(\\d+(\\.\\d*)|\\.\\d+)(?![_A-Z\u00c0-\u00dc])',\n-     tokens.Number.Float),\n-    (r'(?![_A-Z\u00c0-\u00dc])-?\\d+(?![_A-Z\u00c0-\u00dc])', tokens.Number.Integer),\n-    (r\"'(''|\\\\'|[^'])*'\", tokens.String.Single),\n-    # not a real string literal in ANSI SQL:\n-    (r'\"(\"\"|\\\\\"|[^\"])*\"', tokens.String.Symbol),\n-    (r'(\"\"|\".*?[^\\\\]\")', tokens.String.Symbol),\n-    # sqlite names can be escaped with [square brackets]. left bracket\n-    # cannot be preceded by word character or a right bracket --\n-    # otherwise it's probably an array index\n-    (r'(?<![\\w\\])])(\\[[^\\]\\[]+\\])', tokens.Name),\n-    (r'((LEFT\\s+|RIGHT\\s+|FULL\\s+)?(INNER\\s+|OUTER\\s+|STRAIGHT\\s+)?'\n-     r'|(CROSS\\s+|NATURAL\\s+)?)?JOIN\\b', tokens.Keyword),\n-    (r'END(\\s+IF|\\s+LOOP|\\s+WHILE)?\\b', tokens.Keyword),\n-    (r'NOT\\s+NULL\\b', tokens.Keyword),\n-    (r'NULLS\\s+(FIRST|LAST)\\b', tokens.Keyword),\n-    (r'UNION\\s+ALL\\b', tokens.Keyword),\n-    (r'CREATE(\\s+OR\\s+REPLACE)?\\b', tokens.Keyword.DDL),\n-    (r'DOUBLE\\s+PRECISION\\b', tokens.Name.Builtin),\n-    (r'GROUP\\s+BY\\b', tokens.Keyword),\n-    (r'ORDER\\s+BY\\b', tokens.Keyword),\n-    (r'HANDLER\\s+FOR\\b', tokens.Keyword),\n-    (r'(LATERAL\\s+VIEW\\s+)'\n-     r'(EXPLODE|INLINE|PARSE_URL_TUPLE|POSEXPLODE|STACK)\\b',\n-     tokens.Keyword),\n-    (r\"(AT|WITH')\\s+TIME\\s+ZONE\\s+'[^']+'\", tokens.Keyword.TZCast),\n-    (r'(NOT\\s+)?(LIKE|ILIKE|RLIKE)\\b', tokens.Operator.Comparison),\n-    (r'(NOT\\s+)?(REGEXP)\\b', tokens.Operator.Comparison),\n-    # Check for keywords, also returns tokens.Name if regex matches\n-    # but the match isn't a keyword.\n-    (r'\\w[$#\\w]*', PROCESS_AS_KEYWORD),\n-    (r'[;:()\\[\\],\\.]', tokens.Punctuation),\n-    (r'[<>=~!]+', tokens.Operator.Comparison),\n-    (r'[+/@#%^&|^-]+', tokens.Operator),\n-]\n-\n-KEYWORDS = {\n-    'ABORT': tokens.Keyword,\n-    'ABS': tokens.Keyword,\n-    'ABSOLUTE': tokens.Keyword,\n-    'ACCESS': tokens.Keyword,\n-    'ADA': tokens.Keyword,\n-    'ADD': tokens.Keyword,\n-    'ADMIN': tokens.Keyword,\n-    'AFTER': tokens.Keyword,\n-    'AGGREGATE': tokens.Keyword,\n-    'ALIAS': tokens.Keyword,\n-    'ALL': tokens.Keyword,\n-    'ALLOCATE': tokens.Keyword,\n-    'ANALYSE': tokens.Keyword,\n-    'ANALYZE': tokens.Keyword,\n-    'ANY': tokens.Keyword,\n-    'ARRAYLEN': tokens.Keyword,\n-    'ARE': tokens.Keyword,\n-    'ASC': tokens.Keyword.Order,\n-    'ASENSITIVE': tokens.Keyword,\n-    'ASSERTION': tokens.Keyword,\n-    'ASSIGNMENT': tokens.Keyword,\n-    'ASYMMETRIC': tokens.Keyword,\n-    'AT': tokens.Keyword,\n-    'ATOMIC': tokens.Keyword,\n-    'AUDIT': tokens.Keyword,\n-    'AUTHORIZATION': tokens.Keyword,\n-    'AUTO_INCREMENT': tokens.Keyword,\n-    'AVG': tokens.Keyword,\n-\n-    'BACKWARD': tokens.Keyword,\n-    'BEFORE': tokens.Keyword,\n-    'BEGIN': tokens.Keyword,\n-    'BETWEEN': tokens.Keyword,\n-    'BITVAR': tokens.Keyword,\n-    'BIT_LENGTH': tokens.Keyword,\n-    'BOTH': tokens.Keyword,\n-    'BREADTH': tokens.Keyword,\n-\n-    # 'C': tokens.Keyword,  # most likely this is an alias\n-    'CACHE': tokens.Keyword,\n-    'CALL': tokens.Keyword,\n-    'CALLED': tokens.Keyword,\n-    'CARDINALITY': tokens.Keyword,\n-    'CASCADE': tokens.Keyword,\n-    'CASCADED': tokens.Keyword,\n-    'CAST': tokens.Keyword,\n-    'CATALOG': tokens.Keyword,\n-    'CATALOG_NAME': tokens.Keyword,\n-    'CHAIN': tokens.Keyword,\n-    'CHARACTERISTICS': tokens.Keyword,\n-    'CHARACTER_LENGTH': tokens.Keyword,\n-    'CHARACTER_SET_CATALOG': tokens.Keyword,\n-    'CHARACTER_SET_NAME': tokens.Keyword,\n-    'CHARACTER_SET_SCHEMA': tokens.Keyword,\n-    'CHAR_LENGTH': tokens.Keyword,\n-    'CHARSET': tokens.Keyword,\n-    'CHECK': tokens.Keyword,\n-    'CHECKED': tokens.Keyword,\n-    'CHECKPOINT': tokens.Keyword,\n-    'CLASS': tokens.Keyword,\n-    'CLASS_ORIGIN': tokens.Keyword,\n-    'CLOB': tokens.Keyword,\n-    'CLOSE': tokens.Keyword,\n-    'CLUSTER': tokens.Keyword,\n-    'COALESCE': tokens.Keyword,\n-    'COBOL': tokens.Keyword,\n-    'COLLATE': tokens.Keyword,\n-    'COLLATION': tokens.Keyword,\n-    'COLLATION_CATALOG': tokens.Keyword,\n-    'COLLATION_NAME': tokens.Keyword,\n-    'COLLATION_SCHEMA': tokens.Keyword,\n-    'COLLECT': tokens.Keyword,\n-    'COLUMN': tokens.Keyword,\n-    'COLUMN_NAME': tokens.Keyword,\n-    'COMPRESS': tokens.Keyword,\n-    'COMMAND_FUNCTION': tokens.Keyword,\n-    'COMMAND_FUNCTION_CODE': tokens.Keyword,\n-    'COMMENT': tokens.Keyword,\n-    'COMMIT': tokens.Keyword.DML,\n-    'COMMITTED': tokens.Keyword,\n-    'COMPLETION': tokens.Keyword,\n-    'CONCURRENTLY': tokens.Keyword,\n-    'CONDITION_NUMBER': tokens.Keyword,\n-    'CONNECT': tokens.Keyword,\n-    'CONNECTION': tokens.Keyword,\n-    'CONNECTION_NAME': tokens.Keyword,\n-    'CONSTRAINT': tokens.Keyword,\n-    'CONSTRAINTS': tokens.Keyword,\n-    'CONSTRAINT_CATALOG': tokens.Keyword,\n-    'CONSTRAINT_NAME': tokens.Keyword,\n-    'CONSTRAINT_SCHEMA': tokens.Keyword,\n-    'CONSTRUCTOR': tokens.Keyword,\n-    'CONTAINS': tokens.Keyword,\n-    'CONTINUE': tokens.Keyword,\n-    'CONVERSION': tokens.Keyword,\n-    'CONVERT': tokens.Keyword,\n-    'COPY': tokens.Keyword,\n-    'CORRESPONDING': tokens.Keyword,\n-    'COUNT': tokens.Keyword,\n-    'CREATEDB': tokens.Keyword,\n-    'CREATEUSER': tokens.Keyword,\n-    'CROS",
+      "diff_truncated": true,
+      "test": {
+        "passed": false,
+        "return_code": 2,
+        "timed_out": false,
+        "started": true,
+        "timeout_seconds": null,
+        "output_tail": "plugins: cov-7.1.0\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____ ERROR collecting workspace/andialbrecht__sqlparse/tests/test_parse.py _____\n../.environments/andialbrecht__sqlparse__763/venv/lib/python3.11/site-packages/_pytest/python.py:528: in importtestmodule\n    mod = import_path(\n../.environments/andialbrecht__sqlparse__763/venv/lib/python3.11/site-packages/_pytest/pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n../.uv-python/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1204: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1176: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:690: in _load_unlocked\n    ???\n../.environments/andialbrecht__sqlparse__763/venv/lib/python3.11/site-packages/_pytest/assertion/rewrite.py:185: in exec_module\n    exec(co, module.__dict__)\ntests/test_parse.py:6: in <module>\n    import sqlparse\nsqlparse/__init__.py:13: in <module>\n    from sqlparse import engine\nsqlparse/engine/__init__.py:9: in <module>\n    from sqlparse.engine.filter_stack import FilterStack\nsqlparse/engine/filter_stack.py:10: in <module>\n    from sqlparse import lexer\nsqlparse/lexer.py:18: in <module>\n    from sqlparse import tokens, keywords\nE     File \"/workspaces/Debuggernaut/workspace/andialbrecht__sqlparse/sqlparse/keywords.py\", line 1\nE       CANNOT BE PRODUCED AS FULL-FILE CONTENT \u2014 see warning in `reasoning`.\nE                                               ^\nE   SyntaxError: invalid character '\u2014' (U+2014)\n=========================== short test summary info ============================\nERROR tests/test_parse.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.24s ===============================",
+        "output_truncated": true
+      },
+      "diagnosis": null,
+      "diagnosis_error": "ProviderUnavailable (HTTP 400): Provider rejected required tool calling or JSON mode.; provider body: {\"message\": \"The model rejected this request as invalid. Check the request parameters, the tool definitions and the message history.\", \"type\": \"invalid_request_error\", \"code\": \"invalid_request_error\"}",
+      "avoid_file_paths_after": [],
+      "exploration_rounds": 10,
+      "exploration": [
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "sqlparse/keywords.py"
+          },
+          "ok": true,
+          "result_size": 24029,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "list_directory",
+          "arguments": {
+            "dir_path": "."
+          },
+          "ok": true,
+          "result_size": 17,
+          "result_unit": "entries",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "test_psql_quotation_marks"
+          },
+          "ok": true,
+          "result_size": 1,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "test_dbldollar_as_literal"
+          },
+          "ok": true,
+          "result_size": 1,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "(?<!\\S)\\$"
+          },
+          "ok": true,
+          "result_size": 0,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_parse.py"
+          },
+          "ok": true,
+          "result_size": 17790,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "sqlparse/lexer.py"
+          },
+          "ok": true,
+          "result_size": 5786,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "CHANGELOG"
+          },
+          "ok": true,
+          "result_size": 19905,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "(?<!\\S)"
+          },
+          "ok": true,
+          "result_size": 0,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "pyproject.toml"
+          },
+          "ok": true,
+          "result_size": 2097,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "$$"
+          },
+          "ok": true,
+          "result_size": 13,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "dollar"
+          },
+          "ok": true,
+          "result_size": 6,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_split.py"
+          },
+          "ok": true,
+          "result_size": 5728,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/files/function_psql4.sql"
+          },
+          "ok": true,
+          "result_size": 221,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/files/function_psql.sql"
+          },
+          "ok": true,
+          "result_size": 3065,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/files/function_psql2.sql"
+          },
+          "ok": true,
+          "result_size": 177,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/files/function_psql3.sql"
+          },
+          "ok": true,
+          "result_size": 171,
+          "result_unit": "characters",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "issue291"
+          },
+          "ok": true,
+          "result_size": 2,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "issue491"
+          },
+          "ok": true,
+          "result_size": 1,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "issue277"
+          },
+          "ok": true,
+          "result_size": 3,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "search_code",
+          "arguments": {
+            "query": "Name.Placeholder"
+          },
+          "ok": true,
+          "result_size": 6,
+          "result_unit": "lines",
+          "error": null
+        },
+        {
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/test_tokenize.py"
+          },
+          "ok": true,
+          "result_size": 6248,
+          "result_unit": "characters",
+          "error": null
+        }
+      ],
+      "exploration_truncated": false
+    }
+  ],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/test_parse.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "        t = sqlparse.split(\"\"\"\n        CREATE OR REPLACE FUNCTION testfunc1(integer) RETURNS integer AS $PROC_1$\n              ....\n        $PROC_1$ LANGUAGE plpgsql;\n        CREATE OR REPLACE FUNCTION testfunc2(integer) RETURNS integer AS $PROC_2$\n              ....\n        $PROC_2$ LANGUAGE plpgsql;\"\"\")\n        assert len(t) == 2\n    \n        # operators are valid infront of dollar quoted strings\n        t = sqlparse.split(\"\"\"UPDATE SET foo =$$bar;SELECT bar$$\"\"\")\n>       assert len(t) == 1\nE       AssertionError: assert 2 == 1\nE        +  where 2 = len(['UPDATE SET foo =$$bar;', 'SELECT bar$$'])\n\ntests/test_parse.py:185: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_parse.py::test_psql_quotation_marks - AssertionError: assert 2 == 1\n +  where 2 = len(['UPDATE SET foo =$$bar;', 'SELECT bar$$'])\n========================= 1 failed, 74 passed in 0.23s =========================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.054484686000250804,
+      "log_tail": "Installed Python 3.11.17 in 41ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.012937856999997166,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:test",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.4727611230000548,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 5 packages in 254ms\nInstalled 5 packages in 172ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.2.0",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 14.150983630000155,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 8 packages in 13.51s\n   Building sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\n      Built sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\nPrepared 1 package in 359ms\nInstalled 3 packages in 8ms\n + coverage==7.17.0\n + pytest-cov==7.1.0\n + sqlparse==0.5.0.dev0 (from file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse)",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nResolved 8 packages in 13.51s\n   Building sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\n      Built sqlparse @ file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse\nPrepared 1 package in 359ms\nInstalled 3 packages in 8ms\n + coverage==7.17.0\n + pytest-cov==7.1.0\n + sqlparse==0.5.0.dev0 (from file:///workspaces/Debuggernaut/workspace/andialbrecht__sqlparse)",
+      "log_truncated": false,
+      "duration_seconds": 14.623907896000219
+    },
+    "setup_duration_seconds": 14.775754088000213,
+    "cleanup_errors": []
+  }
+}

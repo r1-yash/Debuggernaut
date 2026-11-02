@@ -1,0 +1,289 @@
+{
+  "schema_version": 4,
+  "repository": "yukinarit/pyserde",
+  "issue": 435,
+  "commit": "76e919cc5e2692eb2ba7d194af0655af898191ae",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "failed",
+  "failure_class": "agent",
+  "status_reason": "Model exhausted the repository tool-call limit without a final response.",
+  "error": "Model exhausted the repository tool-call limit without a final response.",
+  "started_at": "2026-10-26T13:18:03.268586+00:00",
+  "finished_at": "2026-10-26T13:18:38.551712+00:00",
+  "duration_seconds": 35.2831264700003,
+  "attempts": 0,
+  "llm_calls": 4,
+  "input_tokens": 33200,
+  "output_tokens": 1500,
+  "total_tokens": 34700,
+  "estimated_input_tokens": 35753,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:18:23.213308Z",
+      "success": true,
+      "input_tokens": 1411,
+      "output_tokens": 86,
+      "total_tokens": 1497,
+      "latency_seconds": 1.9486646870000186,
+      "estimated_input_tokens": 2528,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:18:26.219888Z",
+      "success": true,
+      "input_tokens": 1817,
+      "output_tokens": 61,
+      "total_tokens": 1878,
+      "latency_seconds": 2.9998797719999857,
+      "estimated_input_tokens": 3339,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:18:29.235816Z",
+      "success": true,
+      "input_tokens": 10296,
+      "output_tokens": 117,
+      "total_tokens": 10413,
+      "latency_seconds": 3.0153131920001215,
+      "estimated_input_tokens": 18328,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:18:38.513643Z",
+      "success": true,
+      "input_tokens": 19676,
+      "output_tokens": 1236,
+      "total_tokens": 20912,
+      "latency_seconds": 9.271515957999782,
+      "estimated_input_tokens": 35753,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/test_union.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "\n--------------------------------------------------\n           Function references in scope\n--------------------------------------------------\nunion_se_FooWithString_BarWithDict: <function union_se_FooWithString_BarWithDict at 0x7531d89d89a0>\nto_iter: <function to_iter at 0x7531d89d8400>\nto_dict: <function to_dict at 0x7531d89d8b80>\ntypecheck: <function typecheck at 0x7531d8993240>\nunion_de_FooWithString_BarWithDict: <function union_de_FooWithString_BarWithDict at 0x7531d89d9580>\nliteral_de_: <function literal_de_ at 0x7531d89d99e0>\nfrom_iter: <function from_iter at 0x7531d89d85e0>\nfrom_dict: <function from_dict at 0x7531d89d9c60>\n\n--------------------------------------------------\n Type list by used for union serialize functions\n--------------------------------------------------\nunion_se_FooWithString_BarWithDict: [<class 'tests.test_union.test_union_with_any.<locals>.FooWithString'>, <class 'tests.test_union.test_union_with_any.<locals>.BarWithDict'>]\n=========================== short test summary info ============================\nFAILED tests/test_union.py::test_union_with_any - serde.compat.SerdeError: Can not serialize test_union_with_any.<locals>.BarWithDict(bar={'key': 'value'}) of type BarWithDict for Union[FooWithString, BarWithDict]\n========================= 1 failed, 24 passed in 2.27s =========================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.06934314199997971,
+      "log_tail": "Installed Python 3.11.17 in 51ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.011811640999894735,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:plain",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.03821942499962461,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv\nResolved 5 packages in 4ms\nInstalled 5 packages in 20ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.1.1",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 3.1498008580001624,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv\nResolved 7 packages in 2.15s\n   Building pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\n      Built pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\nPrepared 1 package in 825ms\nInstalled 7 packages in 4ms\n + casefy==1.1.0\n + jinja2==3.1.6\n + markupsafe==3.0.4\n + mypy-extensions==1.1.0\n + pyserde==0.0.0.post1.dev0+76e919c (from file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde)\n + typing-extensions==4.16.0\n + typing-inspect==0.9.0\nwarning: The package `pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde` does not have an extra named `test`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.4980754920002255,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv\nResolved 7 packages in 1.47s\n   Building pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\n      Built pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\nPrepared 1 package in 863ms\nUninstalled 1 package in 0.76ms\nInstalled 1 package in 1ms\n ~ pyserde==0.0.0.post1.dev0+76e919c (from file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde)\nwarning: The package `pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.4625478799998746,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv\nResolved 7 packages in 1.50s\n   Building pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\n      Built pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\nPrepared 1 package in 800ms\nUninstalled 1 package in 0.69ms\nInstalled 1 package in 1ms\n ~ pyserde==0.0.0.post1.dev0+76e919c (from file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde)\nwarning: The package `pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.631813606000378,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv\nResolved 7 packages in 1.49s\n   Building pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\n      Built pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\nPrepared 1 package in 971ms\nUninstalled 1 package in 0.74ms\nInstalled 1 package in 1ms\n ~ pyserde==0.0.0.post1.dev0+76e919c (from file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde)\nwarning: The package `pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde` does not have an extra named `dev`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:plain",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv/bin/python",
+            "-e",
+            "."
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.5449066539999876,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv\nResolved 7 packages in 1.53s\n   Building pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\n      Built pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\nPrepared 1 package in 846ms\nUninstalled 1 package in 0.64ms\nInstalled 1 package in 1ms\n ~ pyserde==0.0.0.post1.dev0+76e919c (from file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde)",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/yukinarit__pyserde__435/venv\nResolved 7 packages in 1.53s\n   Building pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\n      Built pyserde @ file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde\nPrepared 1 package in 846ms\nUninstalled 1 package in 0.64ms\nInstalled 1 package in 1ms\n ~ pyserde==0.0.0.post1.dev0+76e919c (from file:///workspaces/Debuggernaut/workspace/yukinarit__pyserde)",
+      "log_truncated": false,
+      "duration_seconds": 13.325902582000253
+    },
+    "setup_duration_seconds": 13.400971668999773,
+    "cleanup_errors": []
+  }
+}

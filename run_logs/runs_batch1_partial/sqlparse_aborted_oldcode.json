@@ -1,0 +1,111 @@
+{
+  "schema_version": 4,
+  "repository": "andialbrecht/sqlparse",
+  "issue": 763,
+  "commit": "f101546dafa921edfea5b3107731504665b758ea",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "could_not_install",
+  "failure_class": "infrastructure",
+  "status_reason": "could_not_install",
+  "error": "No installation attempt succeeded.",
+  "started_at": "2026-10-28T13:25:58.237277+00:00",
+  "finished_at": "2026-10-28T13:26:47.696839+00:00",
+  "duration_seconds": 49.45956634600009,
+  "attempts": 0,
+  "exploration_rounds": 0,
+  "llm_calls": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": null,
+  "estimated_input_tokens": null,
+  "input_token_limit": null,
+  "pr": null,
+  "calls": [],
+  "attempt_records": [],
+  "guard_events": [],
+  "test_patch": {
+    "applied": false,
+    "file_paths": []
+  },
+  "baseline": null,
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.13833455600001798,
+      "log_tail": "Installed Python 3.11.17 in 122ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.04981477800004086,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": false,
+      "successful_install": null,
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 2,
+          "succeeded": false,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 46.253759908999996,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nerror: Request failed after 3 retries in 46.1s\n  cause: Failed to fetch: https://pypi.org/simple/pytest/\n  cause: error sending request for url (https://pypi.org/simple/pytest/)\n  cause: client error (Connect)\n  cause: operation timed out",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/andialbrecht__sqlparse__763/venv\nerror: Request failed after 3 retries in 46.1s\n  cause: Failed to fetch: https://pypi.org/simple/pytest/\n  cause: error sending request for url (https://pypi.org/simple/pytest/)\n  cause: client error (Connect)\n  cause: operation timed out",
+      "log_truncated": false,
+      "duration_seconds": 46.253838546
+    },
+    "setup_duration_seconds": 47.72330447400009,
+    "cleanup_errors": []
+  }
+}

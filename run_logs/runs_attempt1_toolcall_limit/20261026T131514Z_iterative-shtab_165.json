@@ -1,0 +1,267 @@
+{
+  "schema_version": 4,
+  "repository": "iterative/shtab",
+  "issue": 165,
+  "commit": "2be59e41c1566446cc2a5a8dfefcad164cde8f15",
+  "provider": "tokenharbor",
+  "base_url_host": "tokenharbor.ai",
+  "model": "deepseek-v4.1-flash:free",
+  "status": "failed",
+  "failure_class": "agent",
+  "status_reason": "Model exhausted the repository tool-call limit without a final response.",
+  "error": "Model exhausted the repository tool-call limit without a final response.",
+  "started_at": "2026-10-26T13:15:14.864828+00:00",
+  "finished_at": "2026-10-26T13:15:54.392358+00:00",
+  "duration_seconds": 39.52753327900018,
+  "attempts": 0,
+  "llm_calls": 4,
+  "input_tokens": 26445,
+  "output_tokens": 758,
+  "total_tokens": 27203,
+  "estimated_input_tokens": 23417,
+  "input_token_limit": 120000,
+  "pr": null,
+  "calls": [
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 1,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:15:43.428895Z",
+      "success": true,
+      "input_tokens": 1178,
+      "output_tokens": 79,
+      "total_tokens": 1257,
+      "latency_seconds": 2.432198755999707,
+      "estimated_input_tokens": 2263,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 2,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:15:45.642747Z",
+      "success": true,
+      "input_tokens": 1963,
+      "output_tokens": 59,
+      "total_tokens": 2022,
+      "latency_seconds": 2.2084068140002273,
+      "estimated_input_tokens": 3655,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 3,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:15:51.423417Z",
+      "success": true,
+      "input_tokens": 11067,
+      "output_tokens": 530,
+      "total_tokens": 11597,
+      "latency_seconds": 5.779923875999884,
+      "estimated_input_tokens": 21293,
+      "input_token_limit": 120000
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "attempt": 1,
+      "call_number": 4,
+      "purpose": "exploration",
+      "timestamp": "2026-10-26T13:15:54.359125Z",
+      "success": true,
+      "input_tokens": 12237,
+      "output_tokens": 90,
+      "total_tokens": 12327,
+      "latency_seconds": 2.930354750999868,
+      "estimated_input_tokens": 23417,
+      "input_token_limit": 120000
+    }
+  ],
+  "attempt_records": [],
+  "guard_events": [],
+  "test_patch": {
+    "applied": true,
+    "file_paths": [
+      "tests/test_shtab.py"
+    ]
+  },
+  "baseline": {
+    "status": "fails_as_expected",
+    "detail": "The test command exited with code 1.",
+    "return_code": 1,
+    "output_tail": "--------------------------------------------------\nshtab/__init__.py      314     29    91%   28-34, 98, 109, 157, 185, 201-202, 226, 249, 254-255, 265-267, 478, 537-538, 697, 706, 750-753, 763\nshtab/__main__.py        6      6     0%   1-8\nshtab/_dist_ver.py       1      0   100%\nshtab/main.py           40      5    88%   45-49\n--------------------------------------------------\nTOTAL                  361     40    89%\nCoverage XML written to file coverage.xml\n============================== slowest durations ===============================\n0.03s call     tests/test_shtab.py::test_subparser_aliases[bash]\n0.02s call     tests/test_shtab.py::test_add_argument_to_positional[bash]\n0.02s call     tests/test_shtab.py::test_subparser_custom_complete[bash]\n0.01s call     tests/test_shtab.py::test_subparser_colons[bash]\n0.01s call     tests/test_shtab.py::test_prefix_override[bash]\n0.01s call     tests/test_shtab.py::test_complete[bash]\n0.01s call     tests/test_shtab.py::test_add_argument_to_optional[bash]\n0.01s call     tests/test_shtab.py::test_subparser_slashes[bash]\n\n(142 durations < 0.005s hidden.  Use -vv to show these durations.)\n========================= 2 failed, 48 passed in 0.46s =========================",
+    "output_truncated": false
+  },
+  "environment": {
+    "python_version": "3.11.17",
+    "uv_version": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "python_install": {
+      "name": "python:3.11",
+      "phase": "python",
+      "command": [
+        "uv",
+        "python",
+        "install",
+        "3.11"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.04874217199994746,
+      "log_tail": "Installed Python 3.11.17 in 36ms\n + cpython-3.11.17-linux-x86_64-gnu (python3.11)\nwarning: `/workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/home/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.",
+      "log_truncated": false
+    },
+    "venv": {
+      "name": "venv",
+      "phase": "venv",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv"
+      ],
+      "return_code": 0,
+      "succeeded": true,
+      "timed_out": false,
+      "accepted": true,
+      "missing_extra": false,
+      "deadline_exceeded": false,
+      "duration_seconds": 0.019770301000335166,
+      "log_tail": "Using CPython 3.11.17\nwarning: The requested interpreter resolved to Python 3.11.17, which is incompatible with the project's Python requirement: `>=3.13` (from `project.requires-python`)\nCreating virtual environment at: venv",
+      "log_truncated": false
+    },
+    "install": {
+      "succeeded": true,
+      "successful_install": "editable:dev",
+      "editable_skipped": false,
+      "attempts": [
+        {
+          "name": "pytest",
+          "phase": "pytest",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv/bin/python",
+            "pytest"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 0.03379818500025067,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv\nResolved 5 packages in 2ms\nInstalled 5 packages in 15ms\n + iniconfig==2.3.1\n + packaging==26.3\n + pluggy==1.7.0\n + pygments==2.21.0\n + pytest==9.1.1",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:test",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv/bin/python",
+            "-e",
+            ".[test]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 14.303417710999838,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv\nResolved 1 package in 13.26s\n   Building shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\n      Built shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\nPrepared 1 package in 871ms\nInstalled 1 package in 1ms\n + shtab==0.1.dev1+g2be59e41c (from file:///workspaces/Debuggernaut/workspace/iterative__shtab)\nwarning: The package `shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab` does not have an extra named `test`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:tests",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv/bin/python",
+            "-e",
+            ".[tests]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.9031774340000993,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv\nResolved 1 package in 1.85s\n   Building shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\n      Built shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\nPrepared 1 package in 860ms\nUninstalled 1 package in 0.80ms\nInstalled 1 package in 1ms\n ~ shtab==0.1.dev1+g2be59e41c (from file:///workspaces/Debuggernaut/workspace/iterative__shtab)\nwarning: The package `shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab` does not have an extra named `tests`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:testing",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv/bin/python",
+            "-e",
+            ".[testing]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": false,
+          "missing_extra": true,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.662757841000257,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv\nResolved 1 package in 1.63s\n   Building shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\n      Built shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\nPrepared 1 package in 836ms\nUninstalled 1 package in 0.79ms\nInstalled 1 package in 1ms\n ~ shtab==0.1.dev1+g2be59e41c (from file:///workspaces/Debuggernaut/workspace/iterative__shtab)\nwarning: The package `shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab` does not have an extra named `testing`",
+          "log_truncated": false
+        },
+        {
+          "name": "editable:dev",
+          "phase": "editable",
+          "command": [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            "/workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv/bin/python",
+            "-e",
+            ".[dev]"
+          ],
+          "return_code": 0,
+          "succeeded": true,
+          "timed_out": false,
+          "accepted": true,
+          "missing_extra": false,
+          "deadline_exceeded": false,
+          "duration_seconds": 2.940908274999856,
+          "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv\nResolved 9 packages in 1.87s\n   Building shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\n      Built shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\nPrepared 1 package in 849ms\nUninstalled 1 package in 0.86ms\nInstalled 4 packages in 4ms\n + coverage==7.17.0\n + pytest-cov==7.1.0\n + pytest-timeout==2.4.0\n ~ shtab==0.1.dev1+g2be59e41c (from file:///workspaces/Debuggernaut/workspace/iterative__shtab)",
+          "log_truncated": false
+        }
+      ],
+      "requirement_files": [],
+      "failed_requirements": [],
+      "log_tail": "Using Python 3.11.17 environment at: /workspaces/Debuggernaut/workspace/.environments/iterative__shtab__165/venv\nResolved 9 packages in 1.87s\n   Building shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\n      Built shtab @ file:///workspaces/Debuggernaut/workspace/iterative__shtab\nPrepared 1 package in 849ms\nUninstalled 1 package in 0.86ms\nInstalled 4 packages in 4ms\n + coverage==7.17.0\n + pytest-cov==7.1.0\n + pytest-timeout==2.4.0\n ~ shtab==0.1.dev1+g2be59e41c (from file:///workspaces/Debuggernaut/workspace/iterative__shtab)",
+      "log_truncated": false,
+      "duration_seconds": 22.844523752999976
+    },
+    "setup_duration_seconds": 22.942291865999778,
+    "cleanup_errors": []
+  }
+}

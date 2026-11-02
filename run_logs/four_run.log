@@ -1,0 +1,113 @@
+2026-11-02T14:04:51Z andialbrecht/sqlparse#763 started
+2026-11-02T14:08:40Z andialbrecht/sqlparse#763 finished status=failed failure_class=agent attempts=0 exploration_rounds=0 total_tokens=273196 duration_seconds=229.29 report=runs/20261102T140451Z_andialbrecht-sqlparse_763.json
+2026-11-02T14:08:40Z Fatal1ty/mashumaro#184 started
+2026-11-02T14:18:15Z Fatal1ty/mashumaro#184 finished status=failed failure_class=agent attempts=3 exploration_rounds=30 total_tokens=1087925 duration_seconds=575.05 report=runs/20261102T140840Z_Fatal1ty-mashumaro_184.json
+2026-11-02T14:18:15Z HBehrens/fixup_shaper_svg#2 started
+2026-11-02T14:19:01Z HBehrens/fixup_shaper_svg#2 finished status=could_not_install failure_class=infrastructure attempts=0 exploration_rounds=0 total_tokens=- duration_seconds=45.24 report=runs/20261102T141815Z_HBehrens-fixup_shaper_svg_2.json
+2026-11-02T14:19:01Z iterative/shtab#165 started
+2026-11-02T14:35:38Z iterative/shtab#165 finished status=failed failure_class=agent attempts=3 exploration_rounds=30 total_tokens=929589 duration_seconds=997.74 report=runs/20261102T141901Z_iterative-shtab_165.json
+Total entries: 4
+Succeeded: 0
+Failed: 3
+Test timeouts: 0
+Context too large: 0
+Could not install: 1
+Provider unavailable: 0
+Errored: 0
+andialbrecht/sqlparse#763: failed: Fix proposal failed schema validation after 3 attempt(s); the model did not return a complete, valid proposal: new_content: Field required; reasoning: Field required
+Fatal1ty/mashumaro#184: failed
+HBehrens/fixup_shaper_svg#2: could_not_install: could_not_install
+iterative/shtab#165: failed
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  andialbrecht/sqlparse
+Issue:       #763
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      FAILED
+Failure:     AGENT
+Baseline:    fails_as_expected
+Reason:      Fix proposal failed schema validation after 3 attempt(s); the model did not return a complete, valid proposal: new_content: Field required; reasoning: Field required
+Attempts:    0
+LLM calls:   12
+
+Input tokens:   256082
+Output tokens:  17114
+Total tokens:   273196
+Input token count: 34750 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  Fatal1ty/mashumaro
+Issue:       #184
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      FAILED
+Failure:     AGENT
+Baseline:    fails_as_expected
+Attempts:    3
+LLM calls:   35
+
+Input tokens:   1027377
+Output tokens:  60548
+Total tokens:   1087925
+Input token count: 73397 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  HBehrens/fixup_shaper_svg
+Issue:       #2
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      COULD_NOT_INSTALL
+Failure:     INFRASTRUCTURE
+Reason:      could_not_install
+Attempts:    0
+LLM calls:   0
+
+Input tokens:   UNKNOWN
+Output tokens:  UNKNOWN
+Total tokens:   UNKNOWN
+Input token count: UNKNOWN (method unknown)
+Input token limit: UNKNOWN
+
+PR:          NONE
+==================================================
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  iterative/shtab
+Issue:       #165
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      FAILED
+Failure:     AGENT
+Baseline:    fails_as_expected
+Attempts:    3
+LLM calls:   37
+
+Input tokens:   799059
+Output tokens:  130530
+Total tokens:   929589
+Input token count: 38762 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================

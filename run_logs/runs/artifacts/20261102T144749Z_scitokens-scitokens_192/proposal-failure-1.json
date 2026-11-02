@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "invalid_fix_proposal",
+  "repository": "scitokens/scitokens",
+  "issue": 192,
+  "commit": "2be3e7dc5781b8f24ed20b21a6b660c5cb80a814",
+  "attempt": 1,
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "valid": false,
+      "raw_response": "{\"type\": \"json_object\"}",
+      "parsed_proposal": {
+        "type": "json_object"
+      },
+      "validation_error": "file_path: Field required; new_content: Field required; reasoning: Field required"
+    },
+    {
+      "attempt": 2,
+      "valid": false,
+      "raw_response": "{\"type\": \"json_object\"}",
+      "parsed_proposal": {
+        "type": "json_object"
+      },
+      "validation_error": "file_path: Field required; new_content: Field required; reasoning: Field required"
+    },
+    {
+      "attempt": 3,
+      "valid": false,
+      "raw_response": "{\"type\": \"json_object\"}",
+      "parsed_proposal": {
+        "type": "json_object"
+      },
+      "validation_error": "file_path: Field required; new_content: Field required; reasoning: Field required"
+    }
+  ]
+}

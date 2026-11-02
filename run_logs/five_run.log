@@ -1,0 +1,139 @@
+2026-11-02T14:46:40Z pre-commit/pre-commit-hooks#1038 started
+2026-11-02T14:47:49Z pre-commit/pre-commit-hooks#1038 finished status=success failure_class=- attempts=1 exploration_rounds=8 total_tokens=80804 duration_seconds=69.14 report=runs/20261102T144640Z_pre-commit-pre-commit-hooks_1038.json
+2026-11-02T14:47:49Z scitokens/scitokens#192 started
+2026-11-02T14:49:03Z scitokens/scitokens#192 finished status=failed failure_class=agent attempts=0 exploration_rounds=0 total_tokens=180882 duration_seconds=73.85 report=runs/20261102T144749Z_scitokens-scitokens_192.json
+2026-11-02T14:49:03Z tobgu/pyrsistent#280 started
+2026-11-02T14:50:15Z tobgu/pyrsistent#280 finished status=success failure_class=- attempts=1 exploration_rounds=8 total_tokens=90429 duration_seconds=71.51 report=runs/20261102T144903Z_tobgu-pyrsistent_280.json
+2026-11-02T14:50:15Z twisted/towncrier#584 started
+2026-11-02T14:53:02Z twisted/towncrier#584 finished status=success failure_class=- attempts=1 exploration_rounds=10 total_tokens=144528 duration_seconds=167.52 report=runs/20261102T145015Z_twisted-towncrier_584.json
+2026-11-02T14:53:02Z yukinarit/pyserde#435 started
+2026-11-02T14:58:47Z yukinarit/pyserde#435 finished status=failed failure_class=agent attempts=3 exploration_rounds=30 total_tokens=899953 duration_seconds=344.57 report=runs/20261102T145302Z_yukinarit-pyserde_435.json
+Total entries: 5
+Succeeded: 3
+Failed: 2
+Test timeouts: 0
+Context too large: 0
+Could not install: 0
+Provider unavailable: 0
+Errored: 0
+pre-commit/pre-commit-hooks#1038: succeeded
+scitokens/scitokens#192: failed: Fix proposal failed schema validation after 3 attempt(s); the model did not return a complete, valid proposal: file_path: Field required; new_content: Field required; reasoning: Field required
+tobgu/pyrsistent#280: succeeded
+twisted/towncrier#584: succeeded
+yukinarit/pyserde#435: failed
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  pre-commit/pre-commit-hooks
+Issue:       #1038
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      SUCCESS
+Failure:     NONE
+Baseline:    fails_as_expected
+Attempts:    1
+LLM calls:   9
+
+Input tokens:   77320
+Output tokens:  3484
+Total tokens:   80804
+Input token count: 16972 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  scitokens/scitokens
+Issue:       #192
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      FAILED
+Failure:     AGENT
+Baseline:    fails_as_expected
+Reason:      Fix proposal failed schema validation after 3 attempt(s); the model did not return a complete, valid proposal: file_path: Field required; new_content: Field required; reasoning: Field required
+Attempts:    0
+LLM calls:   11
+
+Input tokens:   176365
+Output tokens:  4517
+Total tokens:   180882
+Input token count: 25930 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  tobgu/pyrsistent
+Issue:       #280
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      SUCCESS
+Failure:     NONE
+Baseline:    fails_as_expected
+Attempts:    1
+LLM calls:   9
+
+Input tokens:   85504
+Output tokens:  4925
+Total tokens:   90429
+Input token count: 20398 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  twisted/towncrier
+Issue:       #584
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      SUCCESS
+Failure:     NONE
+Baseline:    fails_as_expected
+Attempts:    1
+LLM calls:   11
+
+Input tokens:   130947
+Output tokens:  13581
+Total tokens:   144528
+Input token count: 18677 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================
+==================================================
+DEBUGGERNAUT RUN SUMMARY
+==================================================
+Repository:  yukinarit/pyserde
+Issue:       #435
+Provider:    tokenharbor
+Base URL host: tokenharbor.ai
+Model:       deepseek-v4.1-flash:free
+
+Status:      FAILED
+Failure:     AGENT
+Baseline:    fails_as_expected
+Attempts:    3
+LLM calls:   35
+
+Input tokens:   870515
+Output tokens:  29438
+Total tokens:   899953
+Input token count: 48146 (deepseek-v4.1-prompt-encoding)
+Input token limit: 120000
+
+PR:          NONE
+==================================================

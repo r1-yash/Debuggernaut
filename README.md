@@ -96,7 +96,7 @@ The candidates were sourced from [SWE-bench-Extra](https://huggingface.co/datase
 
 The selected entries in `benchmark/final_ids.txt` and `benchmark/repos.json` pin the pre-fix commits and apply the chosen test patches so each failure is reproduced before the agent runs.
 
-Thirteen candidates were configured and selected. Twelve were evaluated. One configured candidate was omitted before evaluation because its repository contained C code and dependencies outside the Python-focused benchmark scope; it is not counted as a failure.
+Thirteen candidates were configured and selected. Twelve were evaluated. One configured candidate was omitted before evaluation because its repository contained C code and dependencies, which was not that big of an issue. But the issue was having the context too large which was hitting the rate limit for free tier of tokenHarbor api ; it is not counted as a failure.
 
 Of the 12 attempted candidates, 6 succeeded, 5 failed for agent-related reasons, and 1 could not be installed because an infrastructure dependency download failed. The agent benchmark result is **6/11 resolved (54.5%)**, excluding the infrastructure failure from the agent success-rate denominator. Counting every attempted candidate gives **6/12 (50%)**; the extra non-pass in that denominator is the infrastructure failure.
 

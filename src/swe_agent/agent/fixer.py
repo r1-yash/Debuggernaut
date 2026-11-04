@@ -103,21 +103,14 @@ class ProposalValidationError(MalformedProviderResponse):
     """Every fix-generation response failed schema validation."""
 
     def __init__(
-        self, message: str, proposal_attempts: list[ProposalResponse]
+        self,
+        message: str,
+        proposal_attempts: list[ProposalResponse],
+        exploration_steps: list[ExplorationStep] | None = None,
     ) -> None:
         super().__init__(message)
         self.proposal_attempts = list(proposal_attempts)
-
-
-class FixResult(BaseModel):
-    """A complete, un-applied file rewrite proposed for an issue."""
-
-    file_path: str
-    original_content: str
-    new_content: str
-    reasoning: str
-    exploration_rounds: int = 0
-    proposal_attempts: list[ProposalResponse] = []
+        self.exploration_steps = list(exploration_steps or [])
 
 
 class ExplorationStep(BaseModel):
@@ -129,6 +122,28 @@ class ExplorationStep(BaseModel):
     result_size: int
     result_unit: Literal["characters", "entries", "lines"]
     error: str | None = None
+
+
+class FixResult(BaseModel):
+    """A complete, un-applied file rewrite proposed for an issue."""
+
+    file_path: str
+    original_content: str
+    new_content: str
+    reasoning: str
+    exploration_rounds: int = 0
+    exploration_steps: list[ExplorationStep] = []
+    proposal_attempts: list[ProposalResponse] = []
+
+
+def _attach_exploration(
+    error: Exception, steps: list[ExplorationStep]
+) -> None:
+    """Attach a snapshot of the current exploration trajectory to an error."""
+    try:
+        error.exploration_steps = list(steps)
+    except Exception:
+        pass
 
 
 def _record_exploration(
@@ -470,11 +485,15 @@ def propose_fix(
         )
         return matches
 
-    exploration, _, exploration_rounds = provider.explore(
-        _SYSTEM_INSTRUCTION,
-        f"Issue title: {issue_title}\n\nIssue body:\n{issue_body or '(No issue body was provided.)'}",
-        [repository_read_file, repository_list_directory, repository_search_code],
-    )
+    try:
+        exploration, _, exploration_rounds = provider.explore(
+            _SYSTEM_INSTRUCTION,
+            f"Issue title: {issue_title}\n\nIssue body:\n{issue_body or '(No issue body was provided.)'}",
+            [repository_read_file, repository_list_directory, repository_search_code],
+        )
+    except Exception as error:
+        _attach_exploration(error, steps)
+        raise
     if hasattr(exploration, "get_history"):
         contents = _history_without_unanswered_calls(exploration.get_history()) + [
             types.Content(role="user", parts=[types.Part.from_text(text=(
@@ -509,6 +528,7 @@ def propose_fix(
                     error.proposal_attempts = list(proposal_attempts)
                 except Exception:
                     pass
+            _attach_exploration(error, steps)
             raise
 
         raw_response = _response_text(response)
@@ -539,6 +559,7 @@ def propose_fix(
                 f"{response_number} attempt(s); the model did not return a "
                 f"complete, valid proposal: {last_error}",
                 proposal_attempts,
+                exploration_steps=list(steps),
             ) from error
 
         proposal_attempts.append(
@@ -561,6 +582,7 @@ def propose_fix(
                 proposal.file_path, kind, reason
             )
             rejection_error.proposal_attempts = list(proposal_attempts)
+            _attach_exploration(rejection_error, steps)
             raise rejection_error
 
         original_content = read_file(str(root), proposal.file_path)
@@ -571,6 +593,7 @@ def propose_fix(
             new_content=proposal.new_content,
             reasoning=proposal.reasoning,
             exploration_rounds=exploration_rounds,
+            exploration_steps=list(steps),
             proposal_attempts=proposal_attempts,
         )
     raise AssertionError("proposal attempts must include a final response")

@@ -109,6 +109,17 @@ def _proposal_attempt_summary(response: ProposalResponse) -> dict[str, Any]:
     }
 
 
+def _exploration_record(steps: list[Any]) -> dict[str, Any]:
+    """Serialize an attempt's exploration metadata within the existing cap."""
+    return {
+        "exploration": [
+            step.model_dump(mode="json")
+            for step in steps[:_EXPLORATION_MAX_STEPS]
+        ],
+        "exploration_truncated": len(steps) > _EXPLORATION_MAX_STEPS,
+    }
+
+
 def _new_artifact_directory(report_dir: Path, stem: str) -> Path:
     """Create a unique artifact directory without overwriting an earlier run."""
     base = report_dir / "artifacts"
@@ -237,13 +248,7 @@ def _attempt_record(
         "diagnosis_error": attempt.diagnosis_error,
         "avoid_file_paths_after": list(attempt.avoid_file_paths_after),
         "exploration_rounds": attempt.fix_result.exploration_rounds,
-        "exploration": [
-            step.model_dump(mode="json")
-            for step in attempt.exploration_steps[:_EXPLORATION_MAX_STEPS]
-        ],
-        "exploration_truncated": (
-            len(attempt.exploration_steps) > _EXPLORATION_MAX_STEPS
-        ),
+        **_exploration_record(attempt.exploration_steps),
         "proposal_attempts": [
             _proposal_attempt_summary(response)
             for response in attempt.fix_result.proposal_attempts
@@ -342,12 +347,13 @@ def write_run_report(
                 ["proposal_attempts"],
             )
         record = event.model_dump(
-            mode="json", exclude={"proposal_attempts"}
+            mode="json", exclude={"proposal_attempts", "exploration_steps"}
         )
         record["proposal_attempts"] = [
             _proposal_attempt_summary(response)
             for response in event.proposal_attempts
         ]
+        record.update(_exploration_record(event.exploration_steps))
         record["proposal_artifact"] = artifact_reference
         guard_records.append(record)
 
@@ -368,6 +374,7 @@ def write_run_report(
         proposal_failure_records.append(
             {
                 "attempt": failure.attempt,
+                **_exploration_record(failure.exploration_steps),
                 "proposal_attempts": [
                     _proposal_attempt_summary(response)
                     for response in failure.proposal_attempts

@@ -11,6 +11,7 @@ from unittest.mock import Mock, patch
 
 from swe_agent.agent.executor import TestOutcome
 from swe_agent.agent.fixer import (
+    ExplorationStep,
     FixResult,
     ProposalResponse,
     ProposalValidationError,
@@ -397,6 +398,55 @@ class BenchmarkRunnerTests(unittest.TestCase):
         self.assertEqual(outcome.status, "provider_unavailable")
         self.assertEqual(payload["attempts"], 1)
         self.assertEqual(payload["attempt_records"][0]["file_path"], "parser.py")
+
+    def test_interruption_before_a_valid_proposal_preserves_exploration(self) -> None:
+        steps = [
+            ExplorationStep(
+                tool="read_file",
+                arguments={"path": "parser.py"},
+                ok=True,
+                result_size=4,
+                result_unit="characters",
+            ),
+            ExplorationStep(
+                tool="search_code",
+                arguments={"query": "def parse"},
+                ok=False,
+                result_size=0,
+                result_unit="lines",
+                error="Code search failed.",
+            ),
+        ]
+        failure = ProposalFailure(attempt=1, exploration_steps=steps)
+        outcome, _harness = self._run_harness(
+            resolve_error=ResolutionInterrupted(
+                ProviderUnavailable("rate limited"),
+                [],
+                [],
+                proposal_failures=[failure],
+                exploration_steps=steps,
+            )
+        )
+        payload = json.loads(Path(outcome.report_path).read_text())
+
+        self.assertEqual(outcome.status, "provider_unavailable")
+        self.assertEqual(outcome.loop_result.exploration_steps, steps)
+        self.assertEqual(len(payload["proposal_failures"]), 1)
+        record = payload["proposal_failures"][0]
+        self.assertEqual(record["attempt"], 1)
+        self.assertEqual(
+            [step["tool"] for step in record["exploration"]],
+            ["read_file", "search_code"],
+        )
+        self.assertEqual(
+            record["exploration"][0]["arguments"], {"path": "parser.py"}
+        )
+        self.assertEqual(record["exploration"][1]["result_unit"], "lines")
+        self.assertFalse(record["exploration"][1]["ok"])
+        self.assertEqual(
+            record["exploration"][1]["error"], "Code search failed."
+        )
+        self.assertFalse(record["exploration_truncated"])
 
     def test_cleanup_errors_appear_in_written_run_report(self) -> None:
         environment = FakeEnvironment(

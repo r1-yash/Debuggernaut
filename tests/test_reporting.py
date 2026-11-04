@@ -324,6 +324,99 @@ def test_report_writes_artifact_for_exhausted_invalid_proposals(
     )
 
 
+def test_report_records_exploration_for_failed_and_guarded_proposals(
+    tmp_path: Path,
+) -> None:
+    steps = [
+        ExplorationStep(
+            tool="read_file",
+            arguments={"path": f"file_{number}.py"},
+            ok=True,
+            result_size=number,
+            result_unit="characters",
+        )
+        for number in range(101)
+    ]
+    failure = ProposalFailure(attempt=1, exploration_steps=steps)
+    guard_step = ExplorationStep(
+        tool="search_code",
+        arguments={"query": "def add"},
+        ok=False,
+        result_size=0,
+        result_unit="lines",
+        error="Code search failed.",
+    )
+    event = GuardEvent(
+        attempt=2,
+        file_path="tests/test_calc.py",
+        kind="test_file",
+        reason="Test files are protected.",
+        exploration_steps=[guard_step],
+    )
+
+    payload = _write(
+        tmp_path,
+        LoopResult(
+            succeeded=False,
+            final_attempt=None,
+            attempts=[],
+            proposal_failures=[failure],
+            guard_events=[event],
+        ),
+    )
+
+    failure_record = payload["proposal_failures"][0]
+    assert len(failure_record["exploration"]) == 100
+    assert failure_record["exploration"][0]["arguments"] == {
+        "path": "file_0.py"
+    }
+    assert failure_record["exploration"][-1]["arguments"] == {
+        "path": "file_99.py"
+    }
+    assert failure_record["exploration_truncated"] is True
+    assert "exploration_steps" not in failure_record
+
+    guard_record = payload["guard_events"][0]
+    assert guard_record["exploration"] == [guard_step.model_dump(mode="json")]
+    assert guard_record["exploration"][0]["ok"] is False
+    assert guard_record["exploration"][0]["error"] == "Code search failed."
+    assert guard_record["exploration_truncated"] is False
+    assert "exploration_steps" not in guard_record
+
+
+def test_older_failure_records_without_exploration_remain_compatible(
+    tmp_path: Path,
+) -> None:
+    failure = ProposalFailure.model_validate(
+        {"attempt": 1, "proposal_attempts": []}
+    )
+    event = GuardEvent.model_validate(
+        {
+            "attempt": 2,
+            "file_path": "tests/test_calc.py",
+            "kind": "test_file",
+            "reason": "Test files are protected.",
+        }
+    )
+
+    payload = _write(
+        tmp_path,
+        LoopResult(
+            succeeded=False,
+            final_attempt=None,
+            attempts=[],
+            proposal_failures=[failure],
+            guard_events=[event],
+        ),
+    )
+
+    assert payload["schema_version"] == 4
+    assert payload["proposal_failures"][0]["exploration"] == []
+    assert payload["proposal_failures"][0]["exploration_truncated"] is False
+    assert payload["guard_events"][0]["exploration"] == []
+    assert payload["guard_events"][0]["exploration_truncated"] is False
+
+
 def test_report_writes_artifact_for_guard_rejected_proposal(
     tmp_path: Path,
 ) -> None:

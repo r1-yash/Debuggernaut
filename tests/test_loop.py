@@ -351,9 +351,17 @@ class LoopTests(unittest.TestCase):
             parsed_proposal={"file_path": "parser.py", "new_content": None},
             validation_error="new_content: Input should be a valid string",
         )
+        step = ExplorationStep(
+            tool="read_file",
+            arguments={"path": "parser.py"},
+            ok=True,
+            result_size=9,
+            result_unit="characters",
+        )
         error = ProposalValidationError(
             "Fix proposal failed schema validation after 3 attempt(s).",
             [invalid],
+            exploration_steps=[step],
         )
         propose.side_effect = error
 
@@ -367,6 +375,7 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(len(partial.proposal_failures), 1)
         failure = partial.proposal_failures[0]
         self.assertEqual(failure.attempt, 1)
+        self.assertEqual(failure.exploration_steps, [step])
         self.assertEqual(len(failure.proposal_attempts), 1)
         self.assertFalse(failure.proposal_attempts[0].valid)
         self.assertEqual(
@@ -374,6 +383,180 @@ class LoopTests(unittest.TestCase):
         )
         apply_and_test.assert_not_called()
         diagnose.assert_not_called()
+
+    @patch("swe_agent.agent.loop.diagnose_failure")
+    @patch("swe_agent.agent.loop.apply_and_test")
+    @patch("swe_agent.agent.loop.propose_fix")
+    def test_invalid_proposal_failure_preserves_exploration(
+        self, propose: Mock, apply_and_test: Mock, diagnose: Mock,
+    ) -> None:
+        invalid = ProposalResponse(
+            attempt=1,
+            valid=False,
+            raw_response='{"file_path": "parser.py", "new_content": null}',
+            validation_error="new_content: Input should be a valid string",
+        )
+        error = ProposalValidationError(
+            "Fix proposal failed schema validation after 3 attempt(s).",
+            [invalid],
+        )
+        steps = [
+            ExplorationStep(
+                tool="read_file",
+                arguments={"path": "parser.py"},
+                ok=True,
+                result_size=9,
+                result_unit="characters",
+            ),
+            ExplorationStep(
+                tool="search_code",
+                arguments={"query": "def parse"},
+                ok=False,
+                result_size=0,
+                result_unit="lines",
+                error="Code search failed.",
+            ),
+        ]
+
+        def propose_with_steps(
+            repo_path: str,
+            issue_title: str,
+            issue_body: str,
+            client: object,
+            *,
+            test_command: list[str] | None = None,
+            protected_paths: list[str] | None = None,
+            exploration_steps: list[ExplorationStep],
+        ) -> FixResult:
+            exploration_steps.extend(steps)
+            raise error
+
+        propose.side_effect = propose_with_steps
+
+        with self.assertRaises(ResolutionInterrupted) as raised:
+            resolve_issue(
+                "repository", "Broken parser", "Details", ["pytest"], Mock()
+            )
+
+        partial = raised.exception.loop_result([])
+        self.assertEqual(partial.exploration_steps, steps)
+        self.assertEqual(len(partial.proposal_failures), 1)
+        failure = partial.proposal_failures[0]
+        self.assertEqual(failure.exploration_steps, steps)
+        self.assertEqual(
+            [step.tool for step in failure.exploration_steps],
+            ["read_file", "search_code"],
+        )
+        self.assertEqual(
+            failure.exploration_steps[1].arguments, {"query": "def parse"}
+        )
+        self.assertFalse(failure.exploration_steps[1].ok)
+        self.assertEqual(len(failure.proposal_attempts), 1)
+
+    @patch("swe_agent.agent.loop.diagnose_failure")
+    @patch("swe_agent.agent.loop.apply_and_test")
+    @patch("swe_agent.agent.loop.propose_fix")
+    def test_interruption_before_a_valid_proposal_preserves_exploration(
+        self, propose: Mock, apply_and_test: Mock, diagnose: Mock,
+    ) -> None:
+        step = ExplorationStep(
+            tool="list_directory",
+            arguments={"dir_path": "."},
+            ok=True,
+            result_size=4,
+            result_unit="entries",
+        )
+
+        def propose_with_steps(
+            repo_path: str,
+            issue_title: str,
+            issue_body: str,
+            client: object,
+            *,
+            test_command: list[str] | None = None,
+            protected_paths: list[str] | None = None,
+            exploration_steps: list[ExplorationStep],
+        ) -> FixResult:
+            exploration_steps.append(step)
+            raise ProviderUnavailable("rate limited")
+
+        propose.side_effect = propose_with_steps
+
+        with self.assertRaises(ResolutionInterrupted) as raised:
+            resolve_issue(
+                "repository", "Broken parser", "Details", ["pytest"], Mock()
+            )
+
+        partial = raised.exception.loop_result([])
+        self.assertEqual(partial.exploration_steps, [step])
+        self.assertEqual(len(partial.proposal_failures), 1)
+        failure = partial.proposal_failures[0]
+        self.assertEqual(failure.exploration_steps, [step])
+        self.assertEqual(failure.proposal_attempts, [])
+        apply_and_test.assert_not_called()
+        diagnose.assert_not_called()
+
+    @patch("swe_agent.agent.loop.diagnose_failure")
+    @patch("swe_agent.agent.loop.apply_and_test")
+    @patch("swe_agent.agent.loop.propose_fix")
+    def test_exploration_from_separate_attempts_stays_separated(
+        self, propose: Mock, apply_and_test: Mock, diagnose: Mock,
+    ) -> None:
+        rejected_step = ExplorationStep(
+            tool="read_file",
+            arguments={"path": "tests/test_parser.py"},
+            ok=True,
+            result_size=20,
+            result_unit="characters",
+        )
+        successful_step = ExplorationStep(
+            tool="search_code",
+            arguments={"query": "def parse"},
+            ok=True,
+            result_size=1,
+            result_unit="lines",
+        )
+        fix_result = self._fix_result(1)
+        calls = 0
+
+        def propose_with_steps(
+            repo_path: str,
+            issue_title: str,
+            issue_body: str,
+            client: object,
+            *,
+            test_command: list[str] | None = None,
+            protected_paths: list[str] | None = None,
+            exploration_steps: list[ExplorationStep],
+        ) -> FixResult:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                exploration_steps.append(rejected_step)
+                raise RejectedProposalError(
+                    "tests/test_parser.py",
+                    "test_file",
+                    "Test files are protected.",
+                )
+            exploration_steps.append(successful_step)
+            return fix_result
+
+        propose.side_effect = propose_with_steps
+        apply_and_test.return_value = self._test_outcome(True, 1)
+
+        result = resolve_issue(
+            "repository", "Broken parser", "Details", ["pytest"], Mock()
+        )
+
+        self.assertTrue(result.succeeded)
+        self.assertEqual(len(result.guard_events), 1)
+        self.assertEqual(
+            result.guard_events[0].exploration_steps, [rejected_step]
+        )
+        self.assertEqual(len(result.attempts), 1)
+        self.assertEqual(
+            result.attempts[0].exploration_steps, [successful_step]
+        )
 
     def test_retry_prompt_caps_output_and_keeps_empty_timeout_evidence(self) -> None:
         outcome = TestOutcome(

@@ -52,6 +52,7 @@ class GuardEvent(BaseModel):
     kind: Literal["test_file", "nonexistent_path", "test_patch_file"]
     reason: str
     proposal_attempts: list[ProposalResponse] = []
+    exploration_steps: list[ExplorationStep] = []
 
 
 class ProposalFailure(BaseModel):
@@ -59,6 +60,7 @@ class ProposalFailure(BaseModel):
 
     attempt: int
     proposal_attempts: list[ProposalResponse] = []
+    exploration_steps: list[ExplorationStep] = []
 
 
 class LoopResult(BaseModel):
@@ -70,6 +72,7 @@ class LoopResult(BaseModel):
     llm_calls: list[LLMCall] = []
     guard_events: list[GuardEvent] = []
     proposal_failures: list[ProposalFailure] = []
+    exploration_steps: list[ExplorationStep] = []
 
 
 class ResolutionInterrupted(RuntimeError):
@@ -81,12 +84,14 @@ class ResolutionInterrupted(RuntimeError):
         attempts: list[Attempt],
         guard_events: list[GuardEvent],
         proposal_failures: list[ProposalFailure] | None = None,
+        exploration_steps: list[ExplorationStep] | None = None,
     ) -> None:
         super().__init__(str(cause))
         self.cause = cause
         self.attempts = list(attempts)
         self.guard_events = list(guard_events)
         self.proposal_failures = list(proposal_failures or [])
+        self.exploration_steps = list(exploration_steps or [])
 
     def loop_result(self, llm_calls: list[LLMCall]) -> LoopResult:
         return LoopResult(
@@ -96,6 +101,7 @@ class ResolutionInterrupted(RuntimeError):
             llm_calls=llm_calls,
             guard_events=self.guard_events,
             proposal_failures=self.proposal_failures,
+            exploration_steps=self.exploration_steps,
         )
 
 
@@ -207,9 +213,12 @@ def _explore_and_propose(
             exploration_steps=exploration_steps,
         )
     except RejectedProposalError as error:
+        recorded_steps = list(exploration_steps) or list(
+            getattr(error, "exploration_steps", []) or []
+        )
         return {
             "proposed_fix": None,
-            "exploration_steps": exploration_steps,
+            "exploration_steps": recorded_steps,
             "guard_events": [
                 *state["guard_events"],
                 GuardEvent(
@@ -220,17 +229,28 @@ def _explore_and_propose(
                     proposal_attempts=list(
                         getattr(error, "proposal_attempts", [])
                     ),
+                    exploration_steps=recorded_steps,
                 ),
             ],
         }
     except Exception as error:
         proposal_attempts = getattr(error, "proposal_attempts", None)
+        recorded_steps = list(exploration_steps) or list(
+            getattr(error, "exploration_steps", []) or []
+        )
         proposal_failures: list[ProposalFailure] = []
-        if isinstance(proposal_attempts, list) and proposal_attempts:
+        if (
+            isinstance(proposal_attempts, list) and proposal_attempts
+        ) or recorded_steps:
             proposal_failures.append(
                 ProposalFailure(
                     attempt=len(state["attempts"]) + 1,
-                    proposal_attempts=proposal_attempts,
+                    proposal_attempts=(
+                        list(proposal_attempts)
+                        if isinstance(proposal_attempts, list)
+                        else []
+                    ),
+                    exploration_steps=recorded_steps,
                 )
             )
         raise ResolutionInterrupted(
@@ -238,6 +258,7 @@ def _explore_and_propose(
             state["attempts"],
             state["guard_events"],
             proposal_failures=proposal_failures,
+            exploration_steps=recorded_steps,
         ) from error
     return {"proposed_fix": fix_result, "exploration_steps": exploration_steps}
 
@@ -258,7 +279,10 @@ def _apply_and_test(state: _LoopState) -> dict[str, list[Attempt] | bool]:
         )
     except Exception as error:
         raise ResolutionInterrupted(
-            error, state["attempts"], state["guard_events"],
+            error,
+            state["attempts"],
+            state["guard_events"],
+            exploration_steps=list(state["exploration_steps"]),
         ) from error
     return {
         "attempts": [
@@ -267,7 +291,10 @@ def _apply_and_test(state: _LoopState) -> dict[str, list[Attempt] | bool]:
                 fix_result=fix_result,
                 outcome=outcome,
                 avoid_file_paths_after=list(state["avoid_file_paths"]),
-                exploration_steps=state["exploration_steps"],
+                exploration_steps=(
+                    list(state["exploration_steps"])
+                    or list(fix_result.exploration_steps)
+                ),
             ),
         ],
         "succeeded": outcome.passed,

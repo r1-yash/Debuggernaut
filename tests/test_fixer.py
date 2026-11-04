@@ -94,7 +94,7 @@ class FixerTests(unittest.TestCase):
 
             chat.send_message.side_effect = send_message
 
-            propose_fix(
+            result = propose_fix(
                 str(repository), "Parser returns None", "Details", client,
                 exploration_steps=steps,
             )
@@ -103,6 +103,7 @@ class FixerTests(unittest.TestCase):
                 [step.tool for step in steps],
                 ["read_file", "list_directory", "search_code"],
             )
+            self.assertEqual(result.exploration_steps, steps)
             self.assertTrue(all(step.ok for step in steps))
             self.assertGreater(steps[0].result_size, 0)
             self.assertEqual(steps[0].result_unit, "characters")
@@ -340,7 +341,16 @@ class FixerTests(unittest.TestCase):
             repository = Path(temporary_dir)
             (repository / "parser.py").write_text("def parse():\n    return None\n")
             client = Mock()
-            client.chats.create.return_value.get_history.return_value = []
+            chat = client.chats.create.return_value
+            chat.get_history.return_value = []
+            steps: list[ExplorationStep] = []
+
+            def send_message(prompt: str) -> Mock:
+                tools = client.chats.create.call_args.kwargs["config"].tools
+                tools[0]("parser.py")
+                return Mock()
+
+            chat.send_message.side_effect = send_message
             invalid = SimpleNamespace(
                 parsed={
                     "file_path": "parser.py",
@@ -367,10 +377,13 @@ class FixerTests(unittest.TestCase):
             client.models.generate_content.side_effect = [invalid, valid]
 
             result = propose_fix(
-                str(repository), "Parser returns None", "Details", client
+                str(repository), "Parser returns None", "Details", client,
+                exploration_steps=steps,
             )
 
             self.assertEqual(client.models.generate_content.call_count, 2)
+            self.assertEqual([step.tool for step in steps], ["read_file"])
+            self.assertEqual(result.exploration_steps, steps)
             self.assertEqual(len(result.proposal_attempts), 2)
             first, second = result.proposal_attempts
             self.assertFalse(first.valid)
@@ -420,6 +433,43 @@ class FixerTests(unittest.TestCase):
             self.assertTrue(all(attempt.raw_response for attempt in attempts))
             self.assertIn("schema validation", str(raised.exception))
             self.assertIn("3 attempt", str(raised.exception))
+
+    def test_exhausted_invalid_proposals_keep_exploration_steps(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            repository = Path(temporary_dir)
+            (repository / "parser.py").write_text("def parse():\n    return None\n")
+            client = Mock()
+            chat = client.chats.create.return_value
+            chat.get_history.return_value = []
+            client.models.generate_content.return_value = SimpleNamespace(
+                parsed={
+                    "file_path": "parser.py",
+                    "new_content": None,
+                    "reasoning": "Still invalid.",
+                },
+                text='{"file_path": "parser.py", "new_content": null}',
+            )
+            steps: list[ExplorationStep] = []
+
+            def send_message(prompt: str) -> Mock:
+                tools = client.chats.create.call_args.kwargs["config"].tools
+                tools[0]("parser.py")
+                return Mock()
+
+            chat.send_message.side_effect = send_message
+
+            with self.assertRaises(ProposalValidationError) as raised:
+                propose_fix(
+                    str(repository), "Parser returns None", "Details", client,
+                    exploration_steps=steps,
+                )
+
+            self.assertEqual([step.tool for step in steps], ["read_file"])
+            self.assertEqual(raised.exception.exploration_steps, steps)
+            self.assertEqual(
+                raised.exception.exploration_steps[0].arguments,
+                {"path": "parser.py"},
+            )
 
     def test_does_not_retry_provider_rejections_as_invalid_proposals(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_dir:

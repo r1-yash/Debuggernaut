@@ -5,8 +5,8 @@ Debuggernaut is an autonomous Python bug-fixing agent. Given a GitHub repository
 ## How it works
 
 1. Fetch the issue title and body from GitHub.
-2. Explore the repository with read, list-directory, and code-search tools.
-3. Propose a schema-validated full rewrite of one existing file.
+2. Explore the repository with read, list-directory, and code-search tools. Long files can be read by line range.
+3. Propose targeted edits to one existing file. Each edit replaces a piece of text that must match exactly once. The file is written only if every edit is valid and, for Python files, the result parses.
 4. Apply the fix and run the configured test command.
 5. If the tests fail, revert the change, diagnose the attempt as `wrong_file` or `wrong_fix`, and retry. The default limit is three attempts.
 6. Keep a passing fix and optionally open a pull request.
@@ -73,6 +73,8 @@ A config maps `owner/repository` to an issue number, the full 40-character commi
 
 ## Results on a toy repo
 
+> These results come from the previous version of the agent, which rewrote whole files.
+
 [`r1-yash/toy-bug-repo`](https://github.com/r1-yash/toy-bug-repo) contains four isolated single-file bugs, each with a pytest file and a GitHub issue. The agent resolved all 4/4 issues, and all four pull requests have been merged.
 
 | Issue | Outcome | File changed | Proposed solution |
@@ -83,6 +85,10 @@ A config maps `owner/repository` to an issue number, the full 40-character commi
 | #4 Reorder check uses the wrong threshold | Resolved ([PR #6](https://github.com/r1-yash/toy-bug-repo/pull/6), merged) | `inventory.py` | Corrected the condition from `stock_level > threshold` to `stock_level <= threshold`, triggering reordering when stock reaches or falls below the threshold. |
 
 ## Benchmark
+
+> All benchmark results below come from the previous version of the agent, which rewrote whole files.
+>
+> The current targeted-edit version passes the test suite, and its live benchmark has not been run yet.
 
 The benchmark is a separate evaluation harness in `benchmark/`, driven by the `--config` flow. It is not the Streamlit UI workflow. Each candidate is pinned to the commit before the fix, its test patch is applied before the agent runs, and the baseline tests must fail before the agent starts. The agent can read the test patch but cannot modify it. A candidate is resolved only when the configured benchmark tests pass, not when the entire repository test suite passes; this is not hidden-test evaluation. The reported runs used a free DeepSeek model via Token Harbor.
 
@@ -138,7 +144,7 @@ These metrics cover only the six successful runs, not the total cost of the full
 | `pyserde#435` | Agent failure | Malformed proposal output and incomplete full-file replacement caused syntax/name errors. |
 | `fixup_shaper_svg#2` | Infrastructure failure | Dependency installation failed because fetching pytest from PyPI timed out; this is not an agent reasoning failure. |
 
-### Combined results
+### Combined results (previous version)
 
 | Evaluation | Resolved |
 | --- | --- |
@@ -176,6 +182,9 @@ src/swe_agent/
   agent/
     loop.py                Propose, test, diagnose, and retry loop
     fixer.py               Exploration tools and fix proposal
+    edits.py               Match and apply targeted edits in memory
+    structured.py          Parse and validate structured model replies
+    diagnose.py            Classify failed attempts
     executor.py            Apply, test, and revert fixes
     guardrails.py          Test-file and proposal guardrails
     pr.py                  Fork, commit, push, and PR creation
@@ -189,10 +198,15 @@ src/swe_agent/
     test_patch.py          Test patch application
     validate.py            Zero-LLM reproduction checks
     runner.py              Entry lifecycle, resume, and statuses
-    reporting.py           Run records and summaries
+    reporting.py           Run records, failure labels, and summaries
 benchmark/
   repos.json               Committed benchmark config
   final_ids.txt            Selected benchmark entries
   patches/                 Test patches used by the config
-  tools/                   Candidate builder and benchmark tooling
+  results/                 Saved validation results
+  tools/                   Candidate builder, version comparison, and tooling
+docs/
+  edit-redesign.md         Design of the targeted-edit approach
+run_logs/                  Logs and records from the previous version's runs
+tests/                     Test suite
 ```

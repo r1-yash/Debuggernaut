@@ -17,3 +17,6 @@ benchmark/candidates/
 
 # Loose local gold-answer dumps
 gold_all.txt
+
+# macOS folder metadata
+.DS_Store

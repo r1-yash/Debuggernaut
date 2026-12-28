@@ -117,6 +117,9 @@ def test_report_contains_complete_attempt_record(tmp_path: Path) -> None:
     assert payload["model"] == "gemini-test"
     assert payload["status"] == "failed"
     assert payload["failure_class"] == "agent"
+    assert payload["failure_label"] == "wrong_fix"
+    assert payload["failure_label_basis"] == "diagnosis"
+    assert "Cause:       wrong_fix (from diagnosis)" in format_run_summary(payload)
     assert payload["status_reason"] is None
     assert payload["error"] is None
     assert payload["baseline"] is None

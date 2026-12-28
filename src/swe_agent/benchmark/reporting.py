@@ -12,11 +12,17 @@ from pydantic import BaseModel
 
 from swe_agent.agent.executor import TestOutcome
 from swe_agent.agent.fixer import FixResult, ProposalResponse
-from swe_agent.agent.loop import Attempt, LoopResult, ProposalFailure
+from swe_agent.agent.loop import (
+    MAX_GUARD_REJECTIONS,
+    Attempt,
+    LoopResult,
+    ProposalFailure,
+)
 from swe_agent.benchmark.baseline import BaselineResult
 from swe_agent.benchmark.config import BenchmarkEntry
 from swe_agent.benchmark.environment import EnvironmentSummary
 from swe_agent.benchmark.test_patch import TestPatchResult
+from swe_agent.llm import CUT_OFF_FINISH_REASONS
 
 
 SCHEMA_VERSION = 4
@@ -37,6 +43,25 @@ RunStatus = Literal[
     "errored",
 ]
 FailureClass = Literal["agent", "infrastructure"]
+FailureLabel = Literal[
+    "bad_reply",
+    "edit_did_not_match",
+    "syntax_error",
+    "output_cut_off",
+    "wrong_file",
+    "wrong_fix",
+    "context_too_large",
+    "infrastructure",
+]
+# What the label rests on, so that an assumption is never read as a finding.
+FailureLabelBasis = Literal[
+    "run_status",
+    "proposal_error",
+    "rejected_paths",
+    "diagnosis",
+    "earlier_diagnosis",
+    "tests_failed",
+]
 
 RUN_STATUS_FAILURE_CLASS: dict[RunStatus, FailureClass | None] = {
     "success": None,
@@ -57,13 +82,60 @@ class RunTiming(BaseModel):
     duration_seconds: float
 
 
+def failure_label(
+    status: RunStatus,
+    failure_class: FailureClass | None,
+    loop_result: LoopResult,
+) -> tuple[FailureLabel | None, FailureLabelBasis | None]:
+    """Return why a run failed and what that conclusion is based on."""
+    if status == "success":
+        return None, None
+    if status == "context_too_large":
+        return "context_too_large", "run_status"
+    if failure_class == "infrastructure":
+        return "infrastructure", "run_status"
+
+    attempts = loop_result.attempts
+    failures = loop_result.proposal_failures
+    # Reaching the guard limit ends a run at once, so it is always the last word.
+    if len(loop_result.guard_events) >= MAX_GUARD_REJECTIONS:
+        return "wrong_file", "rejected_paths"
+    ended_without_fix = bool(failures) and failures[-1].attempt > len(attempts)
+    if ended_without_fix and failures[-1].proposal_attempts:
+        kind = failures[-1].proposal_attempts[-1].error_kind
+        if kind is None or kind == "no_change":
+            return "bad_reply", "proposal_error"
+        return kind, "proposal_error"
+    if ended_without_fix or not attempts:
+        # The exploration ended before the model was asked for a proposal.
+        calls = loop_result.llm_calls
+        if calls and calls[-1].finish_reason in CUT_OFF_FINISH_REASONS:
+            return "output_cut_off", "run_status"
+        return "bad_reply", "run_status"
+
+    # The loop does not diagnose its last attempt, so an earlier diagnosis of
+    # the same file is the best evidence available for it.
+    last = attempts[-1]
+    for attempt in reversed(attempts):
+        diagnosis = attempt.diagnosis
+        if (
+            attempt.fix_result.file_path != last.fix_result.file_path
+            or diagnosis is None
+            or diagnosis.reason == "unknown"
+        ):
+            continue
+        basis = "diagnosis" if attempt is last else "earlier_diagnosis"
+        return diagnosis.reason, basis
+    return "wrong_fix", "tests_failed"
+
+
 def _token_total(calls: list[Any], field: str) -> int | None:
     values = [getattr(call, field) for call in calls]
     return sum(values) if values and all(value is not None for value in values) else None
 
 
 def _diff(fix_result: FixResult) -> tuple[str, bool]:
-    """Return a size-capped unified diff of one proposed rewrite."""
+    """Return a size-capped unified diff of one proposed fix."""
     diff = "".join(difflib.unified_diff(
         fix_result.original_content.splitlines(keepends=True),
         fix_result.new_content.splitlines(keepends=True),
@@ -106,6 +178,7 @@ def _proposal_attempt_summary(response: ProposalResponse) -> dict[str, Any]:
         "validation_error": (
             _bounded_text(error, _PROPOSAL_ERROR_MAX_CHARS) if error else None
         ),
+        "error_kind": response.error_kind,
     }
 
 
@@ -137,10 +210,10 @@ def _write_json_artifact(
 ) -> Path:
     """Write one complete artifact as pretty JSON."""
     path = artifact_dir / filename
-    path.write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    # A model can send half of a surrogate pair. ``backslashreplace`` turns it
+    # back into its JSON escape instead of losing the whole report.
+    path.write_bytes(text.encode("utf-8", errors="backslashreplace"))
     return path
 
 
@@ -174,6 +247,9 @@ def _proposal_artifact_payload(
         "exploration_rounds": attempt.fix_result.exploration_rounds,
         "original_content": attempt.fix_result.original_content,
         "new_content": attempt.fix_result.new_content,
+        "edits": [
+            edit.model_dump(mode="json") for edit in attempt.fix_result.edits
+        ],
         "proposal_attempts": [
             response.model_dump(mode="json")
             for response in attempt.fix_result.proposal_attempts
@@ -304,6 +380,9 @@ def write_run_report(
         if failure_class is not None
         else RUN_STATUS_FAILURE_CLASS[status]
     )
+    label, label_basis = failure_label(
+        status, resolved_failure_class, loop_result
+    )
     target = Path(report_dir)
     target.mkdir(parents=True, exist_ok=True)
     slug = re.sub(r"[^A-Za-z0-9_.-]+", "-", f"{entry.owner}-{entry.repository}")
@@ -393,6 +472,8 @@ def write_run_report(
         "model": model,
         "status": status,
         "failure_class": resolved_failure_class,
+        "failure_label": label,
+        "failure_label_basis": label_basis,
         "status_reason": status_reason,
         "error": error,
         "started_at": timing.started_at.isoformat(),
@@ -519,6 +600,11 @@ def format_run_summary(report: dict[str, Any]) -> str:
         f"Status:      {report['status'].upper()}",
         f"Failure:     {str(report.get('failure_class') or 'NONE').upper()}",
     ]
+    if report.get("failure_label"):
+        lines.append(
+            f"Cause:       {report['failure_label']} "
+            f"(from {report['failure_label_basis']})"
+        )
     baseline = report.get("baseline")
     if baseline is not None:
         lines.append(f"Baseline:    {baseline['status']}")

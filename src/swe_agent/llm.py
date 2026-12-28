@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 from google.genai import types
 from pydantic import BaseModel, ValidationError
 
-from swe_agent.token_count import count_input_tokens
+from swe_agent.token_count import count_input_tokens, is_deepseek_v41_flash
 
 
 QWEN_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
@@ -48,6 +48,14 @@ _TEXT_JSON_FALLBACK_INSTRUCTION = (
     "and do not add any text before or after the JSON."
 )
 _TEXT_JSON_FALLBACK = "text_mode_with_json_instruction"
+# The official DeepSeek V4.1 prompt template turns
+# ``response_format={"type": "json_object"}`` into the sentence "You MUST
+# strictly adhere to the following schema to reply: {"type": "json_object"}".
+# The model can obey that literally and answer {"type": "json_object"}, so fix
+# proposals, which need a specific shape, send their own schema instead.
+# Diagnosis keeps JSON mode; its two-key replies have not shown the problem.
+_SCHEMA_IN_PROMPT_PURPOSES = frozenset({"fix_generation", "fix_generation_repair"})
+CUT_OFF_FINISH_REASONS = frozenset({"length", "max_tokens"})
 
 
 def _usable_final_text(message: Any) -> tuple[str | None, str]:
@@ -280,6 +288,7 @@ class LLMCall(BaseModel):
     error: dict[str, Any] | None = None
     compatibility: dict[str, Any] | None = None
     validation: dict[str, Any] | None = None
+    finish_reason: str | None = None
 
 
 class UsageTracker:
@@ -321,6 +330,7 @@ class UsageTracker:
             error=error,
             compatibility=compatibility,
             validation=validation,
+            finish_reason=finish_reason(response),
         ))
 
     def annotate(
@@ -365,6 +375,38 @@ def normalize_usage(response: Any) -> LLMUsage:
         output_tokens=value("candidates_token_count", "output_tokens", "completion_tokens"),
         total_tokens=value("total_token_count", "total_tokens"),
     )
+
+
+def finish_reason(response: Any) -> str | None:
+    """Return the provider's lowercase stop reason, when it reported one."""
+    for name in ("choices", "candidates"):
+        items = getattr(response, name, None)
+        if isinstance(items, (list, tuple)) and items:
+            reason = getattr(items[0], "finish_reason", None)
+            reason = getattr(reason, "value", reason)
+            if isinstance(reason, str) and reason:
+                return reason.lower()
+    return None
+
+
+def reply_was_cut_off(response: Any) -> bool:
+    """Return whether the output-token limit ended the reply."""
+    return finish_reason(response) in CUT_OFF_FINISH_REASONS
+
+
+def _tool_result_text(result: Any) -> str:
+    """Render a tool result for the model without escaping source text.
+
+    JSON-encoding source doubles backslashes and escapes quotes and newlines.
+    An edit has to repeat that source exactly, so text is sent unchanged.
+    """
+    if isinstance(result, str):
+        return result
+    if isinstance(result, list) and result and all(
+        isinstance(item, str) for item in result
+    ):
+        return "\n".join(result)
+    return json.dumps(result, ensure_ascii=False)
 
 
 _ACTIVE_TRACKER: contextvars.ContextVar[UsageTracker | None] = contextvars.ContextVar("usage_tracker", default=None)
@@ -1154,7 +1196,7 @@ class OpenAICompatibleProvider(LLMProvider):
             for call in message.tool_calls:
                 try:
                     result = functions[call.function.name](**json.loads(call.function.arguments or "{}"))
-                    content = json.dumps(result)
+                    content = _tool_result_text(result)
                 except Exception as error:
                     content = json.dumps({"error": str(error)})
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": content})
@@ -1207,6 +1249,21 @@ class OpenAICompatibleProvider(LLMProvider):
                 original_error=None,
                 confirmed_unsupported=True,
             )
+        if purpose in _SCHEMA_IN_PROMPT_PURPOSES and is_deepseek_v41_flash(self.model):
+            return self._text_json_fallback(
+                messages,
+                schema,
+                purpose,
+                decision="schema_in_prompt",
+                reason=(
+                    "This model's prompt template presents JSON mode as a "
+                    "literal schema, which the model can echo back; the real "
+                    "schema was sent in the prompt instead."
+                ),
+                original_call_number=None,
+                original_error=None,
+                confirmed_unsupported=False,
+            )
         try:
             return self._call(
                 purpose,
@@ -1250,7 +1307,7 @@ class OpenAICompatibleProvider(LLMProvider):
         original_error: Exception | None,
         confirmed_unsupported: bool,
     ) -> Any:
-        """Retry once without JSON mode and validate the returned text locally."""
+        """Ask for JSON as plain text and validate the returned text locally."""
         compatibility: dict[str, Any] = {
             "feature": "json_mode",
             "decision": decision,
@@ -1279,6 +1336,10 @@ class OpenAICompatibleProvider(LLMProvider):
             )
         except Exception as fallback_error:
             if isinstance(fallback_error, ContextTooLarge):
+                raise
+            if decision == "schema_in_prompt":
+                # Nothing was rejected before this request, so its own error
+                # is the whole story.
                 raise
             fallback_call_number = _last_call_number()
             _annotate_call(

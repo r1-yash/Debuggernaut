@@ -1,0 +1,80 @@
+[
+  {
+    "repo": "andialbrecht/sqlparse",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "asottile/pyupgrade",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "childsish/dynamic-yaml",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "facelessuser/pymdown-extensions",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "Fatal1ty/mashumaro",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "HBehrens/fixup_shaper_svg",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "iterative/shtab",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "pre-commit/pre-commit-hooks",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "scitokens/scitokens",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "tobgu/pyrsistent",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "tobymao/sqlglot",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "twisted/towncrier",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  },
+  {
+    "repo": "yukinarit/pyserde",
+    "status": "fails_as_expected",
+    "failure_class": null,
+    "return_code": 1
+  }
+]

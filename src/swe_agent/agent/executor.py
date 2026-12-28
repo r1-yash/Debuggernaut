@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Callable
 
 from pydantic import BaseModel
@@ -48,13 +49,22 @@ class TestOutcome(BaseModel):
         )
 
 
+def _write_exact(path: Path, content: str) -> None:
+    """Write text with its own line endings.
+
+    Encoding comes first: opening the file for writing empties it, so text that
+    cannot be encoded must fail before that.
+    """
+    path.write_bytes(content.encode("utf-8"))
+
+
 def apply_fix(
     repo_path: str,
     fix_result: FixResult,
     test_command: list[str] | None = None,
     protected_paths: list[str] | None = None,
 ) -> None:
-    """Overwrite the proposed file, refusing missing and protected test files."""
+    """Write the edited file, refusing missing and protected test files."""
     rejection = proposal_rejection(
         repo_path, fix_result.file_path, test_command, protected_paths
     )
@@ -62,13 +72,13 @@ def apply_fix(
         kind, reason = rejection
         raise RejectedProposalError(fix_result.file_path, kind, reason)
     path = resolve_repository_path(repo_path, fix_result.file_path)
-    path.write_text(fix_result.new_content, encoding="utf-8")
+    _write_exact(path, fix_result.new_content)
 
 
 def revert_fix(repo_path: str, fix_result: FixResult) -> None:
     """Restore the original contents for a previously applied proposed fix."""
     path = resolve_repository_path(repo_path, fix_result.file_path)
-    path.write_text(fix_result.original_content, encoding="utf-8")
+    _write_exact(path, fix_result.original_content)
 
 
 def run_tests(
@@ -126,12 +136,17 @@ def apply_and_test(
 ) -> TestOutcome:
     """Apply a fix, reverting it whenever its test command does not pass."""
     apply_fix(repo_path, fix_result, test_command, protected_paths)
-    outcome = run_tests(
-        repo_path,
-        test_command,
-        timeout_seconds=timeout_seconds,
-        test_runner=test_runner,
-    )
+    try:
+        outcome = run_tests(
+            repo_path,
+            test_command,
+            timeout_seconds=timeout_seconds,
+            test_runner=test_runner,
+        )
+    except BaseException:
+        # An untested edit must not stay in the repository.
+        revert_fix(repo_path, fix_result)
+        raise
     if not outcome.passed:
         revert_fix(repo_path, fix_result)
     return outcome

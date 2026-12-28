@@ -65,6 +65,32 @@ class ExecutorTests(unittest.TestCase):
             self.assertFalse(outcome.passed)
             self.assertEqual(target.read_text(), "return None\n")
 
+    def test_fix_is_reverted_when_the_test_step_raises(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            target = Path(temporary_dir) / "parser.py"
+            target.write_text("return None\n")
+
+            with self.assertRaises(RuntimeError):
+                apply_and_test(
+                    temporary_dir,
+                    self._fix_result(),
+                    ["pytest"],
+                    test_runner=Mock(side_effect=RuntimeError("lost")),
+                )
+
+            self.assertEqual(target.read_text(), "return None\n")
+
+    def test_text_that_can_not_be_encoded_leaves_the_file_intact(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            target = Path(temporary_dir) / "parser.py"
+            target.write_text("return None\n")
+            fix = self._fix_result().model_copy(update={"new_content": "\ud83d"})
+
+            with self.assertRaises(UnicodeEncodeError):
+                apply_fix(temporary_dir, fix)
+
+            self.assertEqual(target.read_text(), "return None\n")
+
     def test_timeout_returns_failed_outcome_without_raising(self) -> None:
         test_runner = Mock(
             return_value=CommandResult(

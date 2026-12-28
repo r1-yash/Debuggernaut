@@ -32,7 +32,9 @@ class FixerTests(unittest.TestCase):
             chat.get_history.return_value = []
             client.models.generate_content.return_value.parsed = {
                 "file_path": "parser.py",
-                "new_content": "def parse():\n    return {}\n",
+                "edits": [
+                    {"old_text": "return None", "new_text": "return {}"}
+                ],
                 "reasoning": "Return an empty mapping instead of None.",
             }
 
@@ -80,7 +82,9 @@ class FixerTests(unittest.TestCase):
             chat.get_history.return_value = []
             client.models.generate_content.return_value.parsed = {
                 "file_path": "parser.py",
-                "new_content": "def parse():\n    return {}\n",
+                "edits": [
+                    {"old_text": "return None", "new_text": "return {}"}
+                ],
                 "reasoning": "Return an empty mapping instead of None.",
             }
             steps: list[ExplorationStep] = []
@@ -121,8 +125,8 @@ class FixerTests(unittest.TestCase):
             chat.get_history.return_value = []
             client.models.generate_content.return_value.parsed = {
                 "file_path": "parser.py",
-                "new_content": "",
-                "reasoning": "No-op.",
+                "edits": [{"old_text": "return None", "new_text": "return {}"}],
+                "reasoning": "Return a mapping.",
             }
             steps: list[ExplorationStep] = []
 
@@ -153,7 +157,12 @@ class FixerTests(unittest.TestCase):
             client.chats.create.return_value.get_history.return_value = []
             client.models.generate_content.return_value.parsed = {
                 "file_path": "tests/test_parser.py",
-                "new_content": "def test_x():\n    assert False\n",
+                "edits": [
+                    {
+                        "old_text": "def test_x():\n",
+                        "new_text": "def test_x():\n    assert False\n",
+                    }
+                ],
                 "reasoning": "Change the test.",
             }
 
@@ -182,7 +191,7 @@ class FixerTests(unittest.TestCase):
             client.chats.create.return_value.get_history.return_value = []
             client.models.generate_content.return_value.parsed = {
                 "file_path": "fixtures/helper.py",
-                "new_content": "VALUE = 2\n",
+                "edits": [{"old_text": "VALUE = 1", "new_text": "VALUE = 2"}],
                 "reasoning": "Change the fixture.",
             }
 
@@ -205,7 +214,7 @@ class FixerTests(unittest.TestCase):
             client.chats.create.return_value.get_history.return_value = []
             client.models.generate_content.return_value.parsed = {
                 "file_path": "missing.py",
-                "new_content": "",
+                "edits": [{"old_text": "a", "new_text": "b"}],
                 "reasoning": "Guess.",
             }
 
@@ -314,7 +323,9 @@ class FixerTests(unittest.TestCase):
             ]
             client.models.generate_content.return_value.parsed = {
                 "file_path": "parser.py",
-                "new_content": "def parse():\n    return {}\n",
+                "edits": [
+                    {"old_text": "return None", "new_text": "return {}"}
+                ],
                 "reasoning": "Return an empty mapping instead of None.",
             }
 
@@ -354,23 +365,25 @@ class FixerTests(unittest.TestCase):
             invalid = SimpleNamespace(
                 parsed={
                     "file_path": "parser.py",
-                    "new_content": None,
+                    "edits": None,
                     "reasoning": "Forgot the content.",
                 },
                 text=(
-                    '{"file_path": "parser.py", "new_content": null, '
+                    '{"file_path": "parser.py", "edits": null, '
                     '"reasoning": "Forgot the content."}'
                 ),
             )
             valid = SimpleNamespace(
                 parsed={
                     "file_path": "parser.py",
-                    "new_content": "def parse():\n    return {}\n",
+                    "edits": [
+                        {"old_text": "return None", "new_text": "return {}"}
+                    ],
                     "reasoning": "Return a mapping.",
                 },
                 text=(
-                    '{"file_path": "parser.py", "new_content": '
-                    '"def parse():\\n    return {}\\n", '
+                    '{"file_path": "parser.py", "edits": '
+                    '[{"old_text": "return None", "new_text": "return {}"}], '
                     '"reasoning": "Return a mapping."}'
                 ),
             )
@@ -387,10 +400,10 @@ class FixerTests(unittest.TestCase):
             self.assertEqual(len(result.proposal_attempts), 2)
             first, second = result.proposal_attempts
             self.assertFalse(first.valid)
-            self.assertIn("new_content", first.validation_error)
+            self.assertIn("edits", first.validation_error)
             self.assertNotIn("input_value", first.validation_error)
             self.assertEqual(first.raw_response, invalid.text)
-            self.assertEqual(first.parsed_proposal["new_content"], None)
+            self.assertEqual(first.parsed_proposal["edits"], None)
             self.assertTrue(second.valid)
             self.assertIsNone(second.validation_error)
             self.assertEqual(result.new_content, "def parse():\n    return {}\n")
@@ -400,7 +413,7 @@ class FixerTests(unittest.TestCase):
             )
             repair_prompt = repair_contents[-1].parts[0].text
             self.assertIn("could not be validated", repair_prompt)
-            self.assertIn("new_content", repair_prompt)
+            self.assertIn("edits", repair_prompt)
             self.assertIn("must not be null", repair_prompt)
 
     def test_exhausts_bounded_retries_for_invalid_proposals(self) -> None:
@@ -412,10 +425,10 @@ class FixerTests(unittest.TestCase):
             client.models.generate_content.return_value = SimpleNamespace(
                 parsed={
                     "file_path": "parser.py",
-                    "new_content": None,
+                    "edits": None,
                     "reasoning": "Still invalid.",
                 },
-                text='{"file_path": "parser.py", "new_content": null}',
+                text='{"file_path": "parser.py", "edits": null}',
             )
 
             with self.assertRaises(ProposalValidationError) as raised:
@@ -444,10 +457,10 @@ class FixerTests(unittest.TestCase):
             client.models.generate_content.return_value = SimpleNamespace(
                 parsed={
                     "file_path": "parser.py",
-                    "new_content": None,
+                    "edits": None,
                     "reasoning": "Still invalid.",
                 },
-                text='{"file_path": "parser.py", "new_content": null}',
+                text='{"file_path": "parser.py", "edits": null}',
             )
             steps: list[ExplorationStep] = []
 
@@ -498,10 +511,10 @@ class FixerTests(unittest.TestCase):
                 SimpleNamespace(
                     parsed={
                         "file_path": "parser.py",
-                        "new_content": None,
+                        "edits": None,
                         "reasoning": "Invalid.",
                     },
-                    text='{"file_path": "parser.py", "new_content": null}',
+                    text='{"file_path": "parser.py", "edits": null}',
                 ),
                 ProviderUnavailable("HTTP 400"),
             ]

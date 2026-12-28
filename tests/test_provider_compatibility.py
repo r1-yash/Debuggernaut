@@ -478,7 +478,12 @@ class ProviderCompatibilityTests(unittest.TestCase):
                     json.dumps(
                         {
                             "file_path": "parser.py",
-                            "new_content": "def parse():\n    return {}\n",
+                            "edits": [
+                                {
+                                    "old_text": "return None",
+                                    "new_text": "return {}",
+                                }
+                            ],
                             "reasoning": "Return an empty mapping instead.",
                         }
                     )

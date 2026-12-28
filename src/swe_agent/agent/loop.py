@@ -19,16 +19,26 @@ from swe_agent.agent.executor import (
     apply_and_test,
 )
 from swe_agent.agent.fixer import (
+    EditsRejectedError,
     ExplorationStep,
     FixResult,
     ProposalResponse,
     propose_fix,
 )
 from swe_agent.agent.guardrails import RejectedProposalError
-from swe_agent.llm import LLMCall, UsageTracker, usage_run
+from swe_agent.llm import (
+    LLMCall,
+    MalformedProviderResponse,
+    UsageTracker,
+    usage_run,
+)
 
 
-_MAX_GUARD_REJECTIONS = 3
+MAX_GUARD_REJECTIONS = 3
+# Proposals whose edits stayed unusable after their own repair budget. The
+# first one gets a fresh exploration; no test attempt is used up.
+_MAX_REJECTED_EDIT_PROPOSALS = 2
+_REJECTED_EDIT_REASON_CHARS = 1_000
 _FAILED_OUTPUT_TAIL_LINES = 40
 _FAILED_OUTPUT_TAIL_CHARS = 4_000
 
@@ -120,6 +130,7 @@ class _LoopState(TypedDict):
     proposed_fix: FixResult | None
     exploration_steps: list[ExplorationStep]
     guard_events: list[GuardEvent]
+    proposal_failures: list[ProposalFailure]
     protected_paths: list[str]
     test_runner: TestCommandRunner | None
     test_timeout_seconds: float
@@ -138,6 +149,7 @@ def _issue_body_with_failed_attempts(
     attempts: list[Attempt],
     avoid_file_paths: list[str] | None = None,
     guard_events: list[GuardEvent] | None = None,
+    proposal_failures: list[ProposalFailure] | None = None,
 ) -> str:
     """Append prior failure details and file-targeting guidance to an issue."""
     additions: list[str] = []
@@ -175,11 +187,10 @@ def _issue_body_with_failed_attempts(
     if guard_events:
         rejections = []
         for event in guard_events:
-            label = (
-                "is a test file and may not be modified"
-                if event.kind == "test_file"
-                else "does not exist in the repository"
-            )
+            label = {
+                "test_file": "is a test file and may not be modified",
+                "test_patch_file": "is protected and may not be modified",
+            }.get(event.kind, "does not exist in the repository")
             rejections.append(
                 f"Proposal for attempt {event.attempt} was rejected: "
                 f"{event.file_path} {label}."
@@ -188,12 +199,39 @@ def _issue_body_with_failed_attempts(
             "Some proposals were rejected before any file was modified; do not "
             "repeat them.\n\n" + "\n".join(rejections)
         )
+    # Only failures since the last test run are still news to the model.
+    reasons = []
+    for failure in proposal_failures or []:
+        if failure.attempt <= len(attempts) or not failure.proposal_attempts:
+            continue
+        last = failure.proposal_attempts[-1]
+        proposal = last.parsed_proposal
+        path = proposal.get("file_path") if isinstance(proposal, dict) else None
+        reasons.append(
+            f"File: {path or 'unknown'}\n"
+            + (last.validation_error or "unknown reason")[
+                :_REJECTED_EDIT_REASON_CHARS
+            ]
+        )
+    if reasons:
+        additions.append(
+            "Earlier proposed edits could not be applied, so no file was "
+            "changed and no test was run. Read the exact lines you want to "
+            "change again before proposing edits.\n\n" + "\n\n".join(reasons)
+        )
     return issue_body if not additions else f"{issue_body}\n\n" + "\n\n".join(additions)
 
 
 def _explore_and_propose(
     state: _LoopState,
-) -> dict[str, FixResult | list[ExplorationStep] | list[GuardEvent] | None]:
+) -> dict[
+    str,
+    FixResult
+    | list[ExplorationStep]
+    | list[GuardEvent]
+    | list[ProposalFailure]
+    | None,
+]:
     """Propose a fix, or record a rejected proposal for a retry."""
     state["usage_tracker"].set_attempt(len(state["attempts"]) + 1)
     exploration_steps: list[ExplorationStep] = []
@@ -206,6 +244,7 @@ def _explore_and_propose(
                 state["attempts"],
                 state["avoid_file_paths"],
                 state["guard_events"],
+                state["proposal_failures"],
             ),
             state["client"],
             test_command=state["test_command"],
@@ -238,10 +277,12 @@ def _explore_and_propose(
         recorded_steps = list(exploration_steps) or list(
             getattr(error, "exploration_steps", []) or []
         )
-        proposal_failures: list[ProposalFailure] = []
+        proposal_failures = list(state["proposal_failures"])
         if (
-            isinstance(proposal_attempts, list) and proposal_attempts
-        ) or recorded_steps:
+            (isinstance(proposal_attempts, list) and proposal_attempts)
+            or recorded_steps
+            or isinstance(error, MalformedProviderResponse)
+        ):
             proposal_failures.append(
                 ProposalFailure(
                     attempt=len(state["attempts"]) + 1,
@@ -253,6 +294,15 @@ def _explore_and_propose(
                     exploration_steps=recorded_steps,
                 )
             )
+        if (
+            isinstance(error, EditsRejectedError)
+            and len(proposal_failures) < _MAX_REJECTED_EDIT_PROPOSALS
+        ):
+            return {
+                "proposed_fix": None,
+                "exploration_steps": recorded_steps,
+                "proposal_failures": proposal_failures,
+            }
         raise ResolutionInterrupted(
             error,
             state["attempts"],
@@ -282,6 +332,7 @@ def _apply_and_test(state: _LoopState) -> dict[str, list[Attempt] | bool]:
             error,
             state["attempts"],
             state["guard_events"],
+            proposal_failures=state["proposal_failures"],
             exploration_steps=list(state["exploration_steps"]),
         ) from error
     return {
@@ -364,7 +415,7 @@ def _after_explore_and_propose(state: _LoopState) -> str:
     """Apply a proposal, retry after a rejection, or stop at the guard cap."""
     if state["proposed_fix"] is not None:
         return "apply"
-    if len(state["guard_events"]) >= _MAX_GUARD_REJECTIONS:
+    if len(state["guard_events"]) >= MAX_GUARD_REJECTIONS:
         return "fail"
     return "retry"
 
@@ -433,6 +484,7 @@ def resolve_issue(
                 "proposed_fix": None,
                 "exploration_steps": [],
                 "guard_events": [],
+                "proposal_failures": [],
                 "protected_paths": protected_paths or [],
                 "test_runner": test_runner,
                 "test_timeout_seconds": test_timeout_seconds,
@@ -446,4 +498,5 @@ def resolve_issue(
         attempts=attempts,
         llm_calls=tracker.calls,
         guard_events=final_state["guard_events"],
+        proposal_failures=final_state["proposal_failures"],
     )

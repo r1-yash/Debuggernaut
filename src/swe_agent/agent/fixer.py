@@ -1,26 +1,46 @@
-"""Explore a cloned repository and propose a full-file bug fix with Gemini."""
+"""Explore a cloned repository and propose targeted edits that fix a bug."""
 
 from __future__ import annotations
 
 import json
+import re
 import subprocess
+from pathlib import Path
 from typing import Any, Literal
 
 from google.genai import types
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
-from swe_agent.llm import MalformedProviderResponse, coerce_provider
+from swe_agent.llm import (
+    MalformedProviderResponse,
+    coerce_provider,
+    normalize_usage,
+    reply_was_cut_off,
+)
+from swe_agent.agent.edits import (
+    EditRejected,
+    TextEdit,
+    build_new_content,
+    numbered_line,
+)
 from swe_agent.agent.guardrails import RejectedProposalError, proposal_rejection
 from swe_agent.agent.paths import repository_root, resolve_repository_path
-from swe_agent.agent.structured import parse_structured_response
+from swe_agent.agent.structured import parse_structured_response, reply_json
 
 DEFAULT_TOOL_RESULT_MAX_CHARS = 20_000
 DEFAULT_PROPOSAL_VALIDATION_RETRIES = 2
+# Repairs of edits that could not be applied. No test has run at that point,
+# so they are counted apart from the loop's test attempts.
+DEFAULT_EDIT_REPAIRS = 3
 _TOOL_RESULT_INPUT_FRACTION = 0.10
-# The provider's conservative estimate budgets two bytes per input token.
+# Measured with the DeepSeek V4.1 tokenizer on 11 benchmark files: raw source
+# has 3.1-4.5 characters per token, and the least dense file with line numbers
+# and JSON escaping has 2.4. Two is therefore a safe floor. Raising it would
+# only make each read larger; the rest of a file is reachable by line range.
 _CHARS_PER_ESTIMATED_TOKEN = 2
 _PROPOSAL_REPLY_MAX_CHARS = 4_000
 _PROPOSAL_ERROR_MAX_CHARS = 1_000
+_EDIT_ERROR_MAX_CHARS = 8_000
 
 #BUG FIX - Prompt
 _SYSTEM_INSTRUCTION = """You are a senior software engineer working in an unfamiliar production
@@ -42,6 +62,14 @@ UNDERSTAND BEFORE MODIFYING
 - Trace the relevant execution path and identify the root cause.
 - Do not patch based solely on the issue description or an assumption.
 - Prefer: search → inspect → understand → modify → test.
+
+READING FILES
+- Reads show each line as `L12|code`. The `L12|` prefix is only a line number;
+  the file's own text starts right after the `|`.
+- Long files are returned in parts. When the output says a file continues,
+  request the range it names before relying on code you have not seen.
+- Search results include line numbers. Use them to read just the range you need.
+- Read the exact lines you intend to change before proposing a fix.
 
 MINIMAL DIFF
 - Make the smallest change that correctly fixes the root cause.
@@ -89,6 +117,15 @@ Produce the smallest, safest, maintainable patch that an experienced
 open-source maintainer would reasonably accept."""
 
 
+ProposalErrorKind = Literal[
+    "bad_reply",
+    "output_cut_off",
+    "edit_did_not_match",
+    "no_change",
+    "syntax_error",
+]
+
+
 class ProposalResponse(BaseModel):
     """One fix-generation response and the result of validating it."""
 
@@ -97,6 +134,7 @@ class ProposalResponse(BaseModel):
     raw_response: str | None = None
     parsed_proposal: Any | None = None
     validation_error: str | None = None
+    error_kind: ProposalErrorKind | None = None
 
 
 class ProposalValidationError(MalformedProviderResponse):
@@ -113,6 +151,10 @@ class ProposalValidationError(MalformedProviderResponse):
         self.exploration_steps = list(exploration_steps or [])
 
 
+class EditsRejectedError(ProposalValidationError):
+    """Well-formed proposals whose edits never produced a usable file."""
+
+
 class ExplorationStep(BaseModel):
     """One repository tool call made while exploring for a fix."""
 
@@ -125,12 +167,13 @@ class ExplorationStep(BaseModel):
 
 
 class FixResult(BaseModel):
-    """A complete, un-applied file rewrite proposed for an issue."""
+    """Validated, un-applied edits to one file, with its text before and after."""
 
     file_path: str
     original_content: str
     new_content: str
     reasoning: str
+    edits: list[TextEdit] = []
     exploration_rounds: int = 0
     exploration_steps: list[ExplorationStep] = []
     proposal_attempts: list[ProposalResponse] = []
@@ -212,11 +255,42 @@ def _history_without_unanswered_calls(history: list[Any]) -> list[Any]:
 
 
 class _FixProposal(BaseModel):
-    """The fields Gemini must return before local file content is attached."""
+    """The fields the model must return before local file content is attached."""
 
     file_path: str
-    new_content: str
+    edits: list[TextEdit] = Field(min_length=1)
     reasoning: str
+
+
+_PROPOSAL_EXAMPLE = json.dumps(
+    {
+        "file_path": "shapes/area.py",
+        "edits": [
+            {
+                "old_text": "def area(width, height):\n    return width + height\n",
+                "new_text": "def area(width, height):\n    return width * height\n",
+            }
+        ],
+        "reasoning": "The area is the product of the sides, not their sum.",
+    }
+)
+_PROPOSAL_FORMAT = f"""Reply with one JSON object that has exactly these keys:
+- `file_path`: the one existing, non-test file to change, relative to the
+  repository root.
+- `edits`: a non-empty list of objects with `old_text` and `new_text`.
+- `reasoning`: a short explanation of the root cause and the fix.
+
+Rules for `edits`:
+- `old_text` is copied exactly from the current file, with its indentation, and
+  must occur exactly once in it. Add neighbouring lines if it is not unique.
+- `new_text` replaces `old_text`. Repeat any copied lines you want to keep.
+- Never include the `L12|` line-number prefixes.
+- Include only the lines around the change. Never return the whole file.
+- Every edit is matched against the current file, so edits must not overlap.
+
+Example of a valid reply (an invented file, shown only for its format):
+{_PROPOSAL_EXAMPLE}"""
+_PROPOSAL_REQUEST = "Now output your proposed fix as JSON.\n\n" + _PROPOSAL_FORMAT
 
 
 def read_file(
@@ -230,6 +304,93 @@ def read_file(
     if not path.is_file():
         raise ValueError(f"File does not exist: {file_path}")
     return _truncated_text(path.read_text(encoding="utf-8"), _max_chars)
+
+
+def _read_exact_text(path: Path) -> str:
+    """Read UTF-8 text without translating its line endings."""
+    try:
+        return path.read_bytes().decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise EditRejected(
+            "edit_did_not_match",
+            f"{path.name} is not UTF-8 text and cannot be edited.",
+        ) from error
+
+
+def _line_argument(name: str, value: Any) -> int | None:
+    """Accept a whole number, also as text, for one line argument."""
+    if value is None or value == "":
+        return None
+    try:
+        if isinstance(value, bool) or int(value) != float(value):
+            raise ValueError
+        return int(value)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError(f"{name} must be a whole line number.") from None
+
+
+def read_file_lines(
+    repo_path: str,
+    file_path: str,
+    start_line: int | None = None,
+    end_line: int | None = None,
+    *,
+    _max_chars: int | None = None,
+) -> str:
+    """Return numbered lines of a file and say how to read the rest.
+
+    ``start_line`` and ``end_line`` are 1-based and inclusive. ``_max_chars``
+    caps the numbered lines; output is cut between lines, and the header names
+    the exact range to request next.
+    """
+    text = read_file(repo_path, file_path)
+    lines = text.split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    total = len(lines)
+    start_line = _line_argument("start_line", start_line)
+    end_line = _line_argument("end_line", end_line)
+    if total == 0:
+        return f"[{file_path}: the file is empty (0 lines)]"
+    first = 1 if start_line is None else start_line
+    last = total if end_line is None else min(end_line, total)
+    if first < 1:
+        raise ValueError("start_line must be at least 1.")
+    if first > total:
+        raise ValueError(
+            f"start_line {first} is past the end of {file_path}, which has "
+            f"{total} lines. Request a range within 1-{total}."
+        )
+    if end_line is not None and end_line < first:
+        raise ValueError(
+            f"end_line {end_line} is before start_line {first}."
+        )
+
+    shown: list[str] = []
+    used_chars = 0
+    for number in range(first, last + 1):
+        line = numbered_line(number, lines[number - 1])
+        if _max_chars is not None and used_chars + len(line) > _max_chars:
+            if shown:
+                break
+            # One line larger than the whole budget still has to make progress.
+            hidden = len(line) - _max_chars
+            shown.append(
+                f"{line[:_max_chars]}[line {number} cut: {hidden} more chars]"
+            )
+            break
+        shown.append(line)
+        used_chars += len(line) + 1
+    shown_last = first + len(shown) - 1
+    header = f"[{file_path}: lines {first}-{shown_last} of {total}"
+    if shown_last < last:
+        header += (
+            f"; output was cut. To continue, read start_line={shown_last + 1}, "
+            f"end_line={last}"
+        )
+    elif shown_last < total:
+        header += f"; the file continues at start_line={shown_last + 1}"
+    return header + "]\n" + "\n".join(shown)
 
 
 def list_directory(
@@ -359,55 +520,101 @@ def _parsed_proposal_value(response: Any) -> Any | None:
     if parsed is not None:
         return _json_safe(parsed)
     text = _response_text(response)
-    if text:
-        try:
-            return json.loads(text)
-        except (TypeError, ValueError):
-            return None
-    return None
+    return reply_json(text) if text else None
 
 
-def _proposal_retry_prompt(response: Any, error: str) -> str:
-    """Explain one validation failure and demand a complete, valid proposal."""
-    previous = _bounded_text(
-        _response_text(response) or "(no response text)",
-        _PROPOSAL_REPLY_MAX_CHARS,
+def _reply_error(response: Any, error: Exception) -> tuple[ProposalErrorKind, str]:
+    """Classify an unusable reply and describe what is wrong with it."""
+    detail = _validation_error_text(error)
+    # Without a stop reason, only JSON that had really begun counts as cut off.
+    unfinished = "EOF while parsing" in detail and re.search(
+        r'\{\s*"', _response_text(response) or ""
     )
-    reason = _bounded_text(error, _PROPOSAL_ERROR_MAX_CHARS)
+    if reply_was_cut_off(response) or unfinished:
+        tokens = normalize_usage(response).output_tokens
+        amount = f" after {tokens} output tokens" if tokens else ""
+        return "output_cut_off", (
+            f"The reply was cut off{amount}, before the JSON was complete "
+            f"({detail})"
+        )
+    value = _parsed_proposal_value(response)
+    if isinstance(value, dict):
+        if set(value) == {"type"}:
+            detail += (
+                ". The reply repeated the response-format setting instead of "
+                "answering with a proposal"
+            )
+        elif "new_content" in value and "edits" not in value:
+            detail += (
+                ". `new_content` is not accepted; whole-file replacements were "
+                "replaced by `edits`"
+            )
+        else:
+            keys = ", ".join(sorted(str(key) for key in value)[:10])
+            detail += f". The reply had only these keys: {keys or 'none'}"
+    return "bad_reply", detail
+
+
+def _proposal_retry_prompt(kind: ProposalErrorKind, error: str) -> str:
+    """Explain one rejected proposal and what a valid one looks like."""
+    if kind == "output_cut_off":
+        reason = _bounded_text(error, _PROPOSAL_ERROR_MAX_CHARS)
+        return (
+            f"Your previous response could not be validated: {reason}\n\n"
+            "Think briefly and answer with a much shorter reply: only the few "
+            "lines that change, never the whole file.\n\n" + _PROPOSAL_FORMAT
+        )
+    if kind == "bad_reply":
+        reason = _bounded_text(error, _PROPOSAL_ERROR_MAX_CHARS)
+        return (
+            "Your previous response could not be validated as a fix proposal: "
+            f"{reason}\n\n"
+            "`file_path`, `edits`, and `reasoning` are all required and must "
+            "not be null, empty, or omitted.\n\n" + _PROPOSAL_FORMAT
+        )
     return (
-        "Your previous response could not be validated as a fix proposal: "
-        f"{reason}\n\n"
-        f"Previous response:\n{previous}\n\n"
-        "Return only a JSON object with exactly these keys: `file_path` "
-        "(string), `new_content` (string containing the complete new file "
-        "contents; it must not be null, empty, or omitted), and `reasoning` "
-        "(string). Verify that `file_path` exists in the repository and is not "
-        "a test file, then return the complete valid proposal."
+        "Your proposed edits were rejected and no file was changed. The file "
+        "still has its original text.\n\n"
+        f"{_bounded_text(error, _EDIT_ERROR_MAX_CHARS)}\n\n"
+        "Return the complete corrected proposal, including the edits that were "
+        "already fine.\n\n" + _PROPOSAL_FORMAT
     )
 
 
 def _proposal_retry_contents(
-    contents: Any, response: Any, error: str
+    contents: Any,
+    response: Any,
+    kind: ProposalErrorKind,
+    error: str,
+    proposal: _FixProposal | None = None,
 ) -> Any:
-    """Append the failed answer and corrective instruction to a request history."""
-    instruction = _proposal_retry_prompt(response, error)
-    previous = _bounded_text(
-        _response_text(response) or "(no response text)",
-        _PROPOSAL_REPLY_MAX_CHARS,
-    )
+    """Append corrective instructions, and the failed answer if it is useful.
+
+    A cut-off or unrelated answer is described but not repeated: showing it as
+    the model's own turn invites the same answer again. A proposal that parsed
+    is shown in full, because the model is asked to correct it.
+    """
+    instruction = _proposal_retry_prompt(kind, error)
+    value = _parsed_proposal_value(response)
+    previous = None
+    if proposal is not None:
+        previous = proposal.model_dump_json()
+    elif kind != "output_cut_off" and isinstance(value, dict) and "edits" in value:
+        previous = _bounded_text(
+            _response_text(response) or "", _PROPOSAL_REPLY_MAX_CHARS
+        )
     if isinstance(contents, list) and contents and isinstance(contents[0], dict):
-        return [
-            *contents,
-            {"role": "assistant", "content": previous},
-            {"role": "user", "content": instruction},
-        ]
+        replay = [{"role": "assistant", "content": previous}] if previous else []
+        return [*contents, *replay, {"role": "user", "content": instruction}]
     if isinstance(contents, list):
+        replay = (
+            [types.Content(role="model", parts=[types.Part.from_text(text=previous)])]
+            if previous
+            else []
+        )
         return [
             *contents,
-            types.Content(
-                role="model",
-                parts=[types.Part.from_text(text=previous)],
-            ),
+            *replay,
             types.Content(
                 role="user",
                 parts=[types.Part.from_text(text=instruction)],
@@ -426,30 +633,55 @@ def propose_fix(
     protected_paths: list[str] | None = None,
     exploration_steps: list[ExplorationStep] | None = None,
     max_validation_retries: int = DEFAULT_PROPOSAL_VALIDATION_RETRIES,
+    max_edit_repairs: int = DEFAULT_EDIT_REPAIRS,
 ) -> FixResult:
-    """Use llm tool calling to propose, but not apply, a bug fix."""
+    """Use llm tool calling to propose, but not apply, a bug fix.
+
+    Replies that are not a proposal and proposals whose edits cannot be applied
+    have separate, small retry budgets. Neither runs the test command.
+    """
     root = repository_root(repo_path)
     if not issue_title.strip():
         raise ValueError("Issue title must be provided.")
     if max_validation_retries < 0:
         raise ValueError("max_validation_retries must not be negative.")
+    if max_edit_repairs < 0:
+        raise ValueError("max_edit_repairs must not be negative.")
 
     provider = coerce_provider(client)
     max_result_chars = _tool_result_char_limit(provider)
     steps = exploration_steps if exploration_steps is not None else []
 
-    def repository_read_file(file_path: str) -> str:
-        """Read a file relative to the repository being investigated."""
+    def repository_read_file(
+        file_path: str,
+        start_line: int | None = None,
+        end_line: int | None = None,
+    ) -> str:
+        """Read a file, or part of it, relative to the repository being investigated.
+
+        start_line and end_line are optional, 1-based, and inclusive; omit both
+        to read from the top. Each line is shown as `L12|code`, where `L12|` is
+        a line number and not part of the file. The first output line gives the
+        total line count and, when output was cut, the range to request next.
+        """
+        arguments = {"path": file_path}
+        if start_line is not None:
+            arguments["start_line"] = str(start_line)
+        if end_line is not None:
+            arguments["end_line"] = str(end_line)
         try:
-            content = read_file(str(root), file_path, _max_chars=max_result_chars)
+            content = read_file_lines(
+                str(root), file_path, start_line, end_line,
+                _max_chars=max_result_chars,
+            )
         except Exception as error:
             _record_exploration(
-                steps, "read_file", {"path": file_path}, 0, "characters",
+                steps, "read_file", arguments, 0, "characters",
                 error=str(error),
             )
             raise
         _record_exploration(
-            steps, "read_file", {"path": file_path}, len(content), "characters"
+            steps, "read_file", arguments, len(content), "characters"
         )
         return content
 
@@ -496,18 +728,18 @@ def propose_fix(
         raise
     if hasattr(exploration, "get_history"):
         contents = _history_without_unanswered_calls(exploration.get_history()) + [
-            types.Content(role="user", parts=[types.Part.from_text(text=(
-                "Now output your proposed fix as structured JSON matching "
-                "_FixProposal: file_path, new_content, reasoning."
-            ))])
+            types.Content(
+                role="user", parts=[types.Part.from_text(text=_PROPOSAL_REQUEST)]
+            )
         ]
     else:
-        contents = exploration + [{"role": "user", "content": (
-            "Now output your proposed fix as JSON with file_path, new_content, reasoning."
-        )}]
+        contents = exploration + [{"role": "user", "content": _PROPOSAL_REQUEST}]
 
     proposal_attempts: list[ProposalResponse] = []
-    for response_number in range(1, max_validation_retries + 2):
+    bad_replies = 0
+    rejected_edits = 0
+    while True:
+        response_number = len(proposal_attempts) + 1
         purpose = (
             "fix_generation"
             if response_number == 1
@@ -531,24 +763,24 @@ def propose_fix(
             _attach_exploration(error, steps)
             raise
 
-        raw_response = _response_text(response)
-        parsed_proposal = _parsed_proposal_value(response)
+        record = ProposalResponse(
+            attempt=response_number,
+            valid=True,
+            raw_response=_response_text(response),
+            parsed_proposal=_parsed_proposal_value(response),
+        )
+        proposal_attempts.append(record)
         try:
             proposal = _parse_proposal(response)
         except ValueError as error:
-            validation_error = _validation_error_text(error)
-            proposal_attempts.append(
-                ProposalResponse(
-                    attempt=response_number,
-                    valid=False,
-                    raw_response=raw_response,
-                    parsed_proposal=parsed_proposal,
-                    validation_error=validation_error,
-                )
-            )
-            if response_number <= max_validation_retries:
+            kind, validation_error = _reply_error(response, error)
+            record.valid = False
+            record.error_kind = kind
+            record.validation_error = validation_error
+            bad_replies += 1
+            if bad_replies <= max_validation_retries:
                 contents = _proposal_retry_contents(
-                    contents, response, validation_error
+                    contents, response, kind, validation_error
                 )
                 continue
             last_error = _bounded_text(
@@ -556,26 +788,21 @@ def propose_fix(
             )
             raise ProposalValidationError(
                 "Fix proposal failed schema validation after "
-                f"{response_number} attempt(s); the model did not return a "
+                f"{bad_replies} attempt(s); the model did not return a "
                 f"complete, valid proposal: {last_error}",
                 proposal_attempts,
                 exploration_steps=list(steps),
             ) from error
 
-        proposal_attempts.append(
-            ProposalResponse(
-                attempt=response_number,
-                valid=True,
-                raw_response=raw_response,
-                parsed_proposal=parsed_proposal,
-            )
-        )
-
         # Local validation: reject hallucinated paths and protected test files
         # before any repository content is read into a proposal.
-        rejection = proposal_rejection(
-            str(root), proposal.file_path, test_command, protected_paths
-        )
+        try:
+            rejection = proposal_rejection(
+                str(root), proposal.file_path, test_command, protected_paths
+            )
+        except (ValueError, OSError) as error:
+            # Outside the repository, or not a usable path at all.
+            rejection = ("nonexistent_path", f"Invalid file path: {error}")
         if rejection is not None:
             kind, reason = rejection
             rejection_error = RejectedProposalError(
@@ -585,15 +812,38 @@ def propose_fix(
             _attach_exploration(rejection_error, steps)
             raise rejection_error
 
-        original_content = read_file(str(root), proposal.file_path)
+        try:
+            original_content = _read_exact_text(
+                resolve_repository_path(str(root), proposal.file_path)
+            )
+            new_content = build_new_content(
+                proposal.file_path, original_content, proposal.edits
+            )
+        except EditRejected as error:
+            record.valid = False
+            record.error_kind = error.kind
+            record.validation_error = str(error)
+            rejected_edits += 1
+            if rejected_edits <= max_edit_repairs:
+                contents = _proposal_retry_contents(
+                    contents, response, error.kind, str(error), proposal
+                )
+                continue
+            raise EditsRejectedError(
+                f"Proposed edits to {proposal.file_path} were rejected "
+                f"{rejected_edits} time(s) and no file was changed: "
+                f"{_bounded_text(str(error), _PROPOSAL_ERROR_MAX_CHARS)}",
+                proposal_attempts,
+                exploration_steps=list(steps),
+            ) from error
 
         return FixResult(
             file_path=proposal.file_path,
             original_content=original_content,
-            new_content=proposal.new_content,
+            new_content=new_content,
             reasoning=proposal.reasoning,
+            edits=proposal.edits,
             exploration_rounds=exploration_rounds,
             exploration_steps=list(steps),
             proposal_attempts=proposal_attempts,
         )
-    raise AssertionError("proposal attempts must include a final response")

@@ -35,28 +35,28 @@ _FAILED_OUTPUT_TAIL_CHARS = 4_000
 
 class Attempt(BaseModel):
     """A proposed fix and the outcome of testing it."""
-
-    fix_result: FixResult
+    
+    fix_result: FixResult #stores the proposed fix and reasoning
     outcome: TestOutcome
-    diagnosis: Diagnosis | None = None
-    diagnosis_error: str | None = None
-    avoid_file_paths_after: list[str] = []
-    exploration_steps: list[ExplorationStep] = []
+    diagnosis: Diagnosis | None = None #stores the diagnosis of the failed attempt
+    diagnosis_error: str | None = None #stores the error message if diagnosis failed
+    avoid_file_paths_after: list[str] = [] #in next attempts what files to avoid
+    exploration_steps: list[ExplorationStep] = [] #stores the steps taken to explore the fix
 
 
 class GuardEvent(BaseModel):
     """A proposal rejected before any repository file was modified."""
 
     attempt: int
-    file_path: str
+    file_path: str #the file path that was rejected
     kind: Literal["test_file", "nonexistent_path", "test_patch_file"]
     reason: str
-    proposal_attempts: list[ProposalResponse] = []
+    proposal_attempts: list[ProposalResponse] = [] #stores the proposal attempts that led to the rejection
     exploration_steps: list[ExplorationStep] = []
 
 
 class ProposalFailure(BaseModel):
-    """A loop attempt whose model responses never produced a valid proposal."""
+    """llm did not produce a valid proposal for a fix, but did not raise an error."""
 
     attempt: int
     proposal_attempts: list[ProposalResponse] = []
